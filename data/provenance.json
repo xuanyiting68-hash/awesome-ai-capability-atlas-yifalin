@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T03:31:42.707094+00:00",
+  "generated_at_utc": "2026-12-07T03:32:13.480517+00:00",
   "total": 5000,
   "curated": 133,
   "public_candidates": 4867,
@@ -13,21 +13,21 @@
     "wshobson-skills": 164,
     "n8n-workflows": 950,
     "sickn33-skills": 1100,
-    "official-mcp-registry": 200,
+    "official-mcp-registry": 201,
     "github-mcp": 215,
-    "openclaw": 1279
+    "openclaw": 1278
   },
   "source_failures": {},
   "sources_successful": [
     "anthropics/skills",
-    "microsoft/skills",
     "openai/skills",
+    "microsoft/skills",
     "github/awesome-copilot",
     "wshobson/agents",
     "Zie619/n8n-workflows",
     "official-mcp-registry",
-    "openclaw",
     "sickn33/agentic-awesome-skills",
+    "openclaw",
     "github-mcp"
   ],
   "reviewed_for_safety": 0,
