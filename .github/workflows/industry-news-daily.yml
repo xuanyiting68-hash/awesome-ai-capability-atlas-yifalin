@@ -1,0 +1,33 @@
+name: Daily industry news and policy (artifact only)
+on:
+  schedule:
+    - cron: '20 23 * * *' # 07:20 in China
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'industry-atlas/news*'
+      - 'industry-atlas/*news*.py'
+      - '.github/workflows/industry-news-daily.yml'
+permissions:
+  contents: read
+concurrency:
+  group: industry-news-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect headlines from public sources
+        working-directory: industry-atlas
+        run: python news_fetch.py --output "$RUNNER_TEMP/news_data.json" --previous news_data.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: industry-news
+          path: ${{ runner.temp }}/news_data.json
+          retention-days: 14
