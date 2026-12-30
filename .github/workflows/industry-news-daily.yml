@@ -1,0 +1,69 @@
+name: Daily industry news and policy
+# Collects headlines every morning and keeps them as a run artifact.
+# The publish job changes the live site, so it stays off unless the owner sets the
+# repository variable NEWS_AUTO_PUBLISH to "true".
+on:
+  schedule:
+    - cron: '20 23 * * *' # 07:20 in China
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'industry-atlas/news*'
+      - 'industry-atlas/*_news.py'
+      - '.github/workflows/industry-news-daily.yml'
+permissions:
+  contents: read
+concurrency:
+  group: industry-news-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: industry-atlas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the rules and parsers offline
+        run: python -m unittest -v test_news
+      - name: Collect headlines from public sources
+        run: python news_fetch.py --previous news_data.json --output "$RUNNER_TEMP/news_data.json"
+      - name: Validate the collected file
+        run: python test_news.py "$RUNNER_TEMP/news_data.json"
+      - name: Show the collected file
+        run: cat "$RUNNER_TEMP/news_data.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: industry-news
+          path: ${{ runner.temp }}/news_data.json
+          retention-days: 14
+
+  publish:
+    needs: collect
+    if: vars.NEWS_AUTO_PUBLISH == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: industry-news
+          path: industry-atlas
+      - name: Commit the data file and start the site deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- industry-atlas/news_data.json; then echo "No change"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data(industry-atlas): daily industry news' -- industry-atlas/news_data.json
+          git push
+          # A push made with this token does not trigger other workflows, so start it explicitly.
+          gh workflow run pages.yml --ref main

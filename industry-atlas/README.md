@@ -262,3 +262,11 @@ User-facing improvements:
 - 工具、Skills 和工作流默认已配好，自选部分收在折叠区。研究项目先显示 3 个。原有功能、四个人工审核节点、验收条件和 E5 授权都保留。
 - `start.html` 的例子链接只带固定编号（如 `#ex-contract`），打开后立即从地址栏清除，不含用户输入。
 - `check_newcomer_path.py` 只跟着指引点击，从首页走到方案审核通过，并核对五个例子的识别结果。
+
+## 每日行业资讯与政策（news.html）
+
+- `news_sources.json`：公开来源清单。抓取前检查 robots.txt；拒绝自动访问的网站不收录，也不绕过。
+- `news_fetch.py`：只保存标题、链接、来源、日期和最多 80 字摘录，保留 14 天；没有日期的条目丢弃；来源失败时沿用未过期的旧条目并在页面标明。对征求意见和申报类通知，另读一次原文以找出期限，并附原句。
+- `news_rules.py`：行业归类、类型判断和排序都是固定关键词规则，没有使用大模型。页面把“可能意味着 / 可以做”与来源事实分开，并标明未经人工核对。
+- `.github/workflows/industry-news-daily.yml`：定时任务只在默认分支生效，每天北京时间约 07:20 收集并保存为运行附件，不改网站。只有仓库变量 `NEWS_AUTO_PUBLISH` 设为 `true` 时，才会把 `news_data.json` 提交到 main 并触发部署；默认关闭。
+- 手动更新：`python news_fetch.py`，然后 `python test_news.py news_data.json`。

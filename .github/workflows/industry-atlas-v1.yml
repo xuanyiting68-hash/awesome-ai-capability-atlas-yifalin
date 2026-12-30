@@ -32,7 +32,7 @@ jobs:
           python validate.py
           python check_workflows.py
           python validate_career.py
-          python -m unittest -v test_discovery_review test_discovery_lifecycle test_provider_contract_v174 test_rag_retrieval_v175 test_source_governance_v176 test_evidence_eval_v176 test_safe_provider_policy_v176 test_coverage_review_v177 test_sector_gap_briefs_v178 test_external_leads_v179 test_license_evidence_v180 test_source_monitor_v180 test_supply_chain_review_v181 test_supply_chain_tree_monitor_v181
+          python -m unittest -v test_discovery_review test_discovery_lifecycle test_provider_contract_v174 test_rag_retrieval_v175 test_source_governance_v176 test_evidence_eval_v176 test_safe_provider_policy_v176 test_coverage_review_v177 test_sector_gap_briefs_v178 test_external_leads_v179 test_license_evidence_v180 test_source_monitor_v180 test_supply_chain_review_v181 test_supply_chain_tree_monitor_v181 test_news
           python discovery_review.py --mode offline --limit 80 --output /tmp/yifalin_discovery_offline.json
           python discovery_lifecycle.py --current /tmp/yifalin_discovery_offline.json --output /tmp/yifalin_discovery_delta.json
           python build_advisor_v15.py
@@ -97,4 +97,5 @@ jobs:
           node --test test_task_journey_core.cjs
           python check_task_journey.py
           python check_newcomer_path.py
+          python check_news.py
           python check_intelligence_ui.py
