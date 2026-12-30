@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#08243a">
+<meta name="description" content="输入职业、行业和任务，确认识别结果后获得工具、Skills 和工作流候选，再进入语义检索生成任务方案。">
+<title>从任务到方案 · YIFALIN Atlas V1.8.2</title><link rel="stylesheet" href="task_journey.css"></head><body>
+<header><nav aria-label="站内导航"><b>YIFALIN · AI CAPABILITY ATLAS</b><a href="start.html">任务入口</a><a href="advisor_v181.html">V1.8.1 工作台</a><a href="expert.html">行业工作流</a></nav>
+<h1>说清楚一件工作，得到一份可执行的 AI 方案</h1><p>先确认系统理解得对不对，再挑选工具、Skills 和工作流。任务只需填写一次。</p></header>
+<main>
+<section aria-labelledby="h1in"><h2 id="h1in">1. 描述你的工作</h2><p class="hint">请勿填写客户姓名、账号、密钥或内部链接。识别在本机完成，不会上传。</p>
+<form id="taskForm" autocomplete="off"><div class="fields">
+<label class="f">职业<input id="role" maxlength="30" list="roleList" placeholder="例如：律师"></label><datalist id="roleList"></datalist>
+<label class="f">行业<select id="sector"><option value="">根据描述自动识别</option></select></label>
+<label class="f wide">要完成的任务<textarea id="task" maxlength="240" required placeholder="例如：审核供应商合同，找出与标准条款的差异，并保留人工复核"></textarea></label>
+</div><div id="sensitive" class="warn" role="alert" hidden><span id="sensitiveText"></span><div class="row"><button type="button" class="alt" id="redact">替换为占位符</button></div></div>
+<div class="row"><button class="go" id="analyze" disabled>识别我的需求</button></div></form><p id="status" class="status" role="status">正在加载行业目录…</p></section>
+
+<section id="understanding" aria-labelledby="h2un" hidden><h2 id="h2un" tabindex="-1">2. 确认识别结果</h2><p id="basis"></p><div id="why" class="chips"></div>
+<div class="fields"><label class="f">专业方向<select id="domain"></select></label><label class="f">任务类型<select id="intent"></select></label></div>
+<div id="alternatives" class="row"></div></section>
+
+<div id="choices" hidden>
+<section aria-labelledby="h3t"><h2 id="h3t">3. 选择 AI 工具和 Skills</h2>
+<p><span class="source industry">114 个行业候选</span></p><p class="hint">以下工具来自行业候选目录，与下一页的 133 个研究目录项目是两份不同的数据。所有工具均未实测，最多选 5 个。</p>
+<div id="tools" class="grid"></div>
+<h3>Skill 模板（本站编写，只供阅读）</h3><p class="hint">模板提供步骤和验收指标，不会自动执行，最多选 3 个。</p><div id="skills" class="grid"></div>
+<div id="externalBlock"><h3>第三方 Skills 来源</h3><p class="hint">只提供来源链接，不会安装或运行，也不会带入方案。</p><ul id="externalSkills"></ul></div></section>
+<section aria-labelledby="h4w"><h2 id="h4w">4. 选择工作流</h2><div id="workflows" class="grid" role="radiogroup" aria-label="可执行工作流"></div></section>
+<section aria-labelledby="h5g"><h2 id="h5g">5. 进入语义检索并生成方案</h2>
+<p>下一页会自动带入以下内容，无需重新输入：</p><pre id="preview"></pre>
+<p class="hint">内容只在当前标签页临时保存，对方页面读取一次后立即删除，10 分钟未读取则失效。不会写入网址，也不包含工作台里的笔记和对话。</p>
+<div class="row"><button type="button" class="go" id="handoff">确认任务，进入语义检索</button></div><p id="handoffStatus" class="status" role="status"></p></section>
+</div>
+<noscript><section>此页面需要启用 JavaScript。</section></noscript>
+</main><footer>规则匹配与编辑目录，不是大模型推理。研究原型，未获生产发布批准。</footer>
+<script src="task_journey_core.js"></script><script src="task_journey_ui.js"></script></body></html>

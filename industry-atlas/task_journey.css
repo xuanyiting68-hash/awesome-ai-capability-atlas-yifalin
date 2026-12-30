@@ -1,0 +1,27 @@
+:root{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:#17354b;background:#f5f9fb;line-height:1.65;--line:#d8e6ec;--soft:#557186;--go:#0a7d6c}
+*{box-sizing:border-box}body{margin:0;font-size:15px}[hidden]{display:none!important}a{color:#12617c}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #12ab9c;outline-offset:2px}
+header{background:linear-gradient(122deg,#08243a,#10465a);color:#fff;padding:18px max(20px,calc((100% - 1080px)/2)) 34px}
+header nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-bottom:24px}header nav b{margin-right:auto}header nav a{color:#d5eef2}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.25;margin:0 0 10px}header p{margin:0;color:#cae4ed;max-width:760px}
+main{max-width:1120px;margin:-16px auto 60px;padding:0 20px;display:grid;gap:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+h2{font-size:19px;margin:0 0 6px}h3{font-size:16px;margin:18px 0 8px}h4{font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}p{margin:0 0 10px}
+.hint{font-size:13px;color:var(--soft)}.status{font-size:14px;min-height:1.6em;margin:10px 0 0}.warn{background:#fff7e8;border:1px solid #efd9ac;color:#6f4a10;border-radius:10px;padding:11px 14px;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}label.f{display:block;font-weight:700;font-size:14px}
+.f :is(input,select,textarea),.in{display:block;width:100%;margin-top:5px;border:1px solid #b9cdd8;border-radius:10px;padding:10px 12px;background:#fff;font-weight:400;min-height:44px}textarea{min-height:88px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.go,.alt{border-radius:10px;padding:10px 17px;min-height:44px;font-weight:700;border:1px solid var(--go)}.go{background:var(--go);color:#fff}.alt{background:#fff;color:#0c6256;border-color:#a9cfc9}.alt[aria-pressed=true]{background:#dcf5ee}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.chip{font-size:13px;background:#edf5f8;border-radius:8px;padding:3px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;background:#fbfdfe}.card.on{border-color:var(--go);background:#f0faf7}.card p{font-size:14px;margin:4px 0;overflow-wrap:anywhere}
+.pick{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer;min-height:32px;overflow-wrap:anywhere}.pick input{width:19px;height:19px;margin:3px 0 0;flex:none;accent-color:var(--go)}
+.source{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:2px 9px}.source.industry{background:#dff3ec;color:#0b5d50}.source.research{background:#e6e9fb;color:#363f8c}
+details summary{cursor:pointer;font-size:14px;min-height:32px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;background:#f3f8fa;border-radius:9px;padding:12px;margin:6px 0 0}
+ol.plan{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}ol.plan>li{border:1px solid var(--line);border-radius:12px;padding:14px}ol.plan>li.gate{background:#fff9ec;border-color:#ecd6a2}ol.plan>li.locked{opacity:.68}ol.plan>li.finished{background:#f0faf7;border-color:#a7d8cb}ol.plan>li.rejected{background:#fdf0ee;border-color:#e5b3aa}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin:6px 0}.meta dt{color:var(--soft)}.meta dd{margin:0;overflow-wrap:anywhere}
+.criterion{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.criterion small{display:block;color:var(--soft)}
+footer{max-width:1080px;margin:auto;padding:0 20px 34px;font-size:13px;color:var(--soft)}
+@media(max-width:680px){main{padding:0 12px}section{padding:16px}.fields,.grid{grid-template-columns:minmax(0,1fr)}.criterion{grid-template-columns:minmax(0,1fr)}.go,.alt{width:100%}}
+#choices{display:grid;gap:16px;min-width:0}
+#work{display:grid;gap:16px;min-width:0}

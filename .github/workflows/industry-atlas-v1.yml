@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'industry-atlas/**'
+      - 'mission-engine.js'
+      - 'semantic-core.js'
+      - 'semantic-worker.js'
       - '.github/workflows/industry-atlas-v1.yml'
   workflow_dispatch:
 permissions:
@@ -89,4 +92,6 @@ jobs:
           python check_advisor_v180.py
           python check_advisor_v181.py
           python check_start_task_first.py
+          node --test test_task_journey_core.cjs
+          python check_task_journey.py
           python check_intelligence_ui.py
