@@ -36,3 +36,4 @@ html{scroll-padding-top:120px}.next{outline:3px solid #f0a21c!important;outline-
 details.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;min-width:0}details.panel>summary{font-weight:700;font-size:15px}
 #askBox{max-width:420px;margin-top:10px}ol.plan>li.now{border:2px solid var(--go)}ol.plan>li .chip{display:inline-block;margin-bottom:5px;background:#0a7d6c;color:#fff}
 @media(max-width:680px){.guide{padding:8px 10px;flex-wrap:nowrap;font-size:13px;line-height:1.5}.guide b{display:none}.guide #guideText{flex:1 1 0}.guide-actions{flex:none;gap:6px}.steps li{font-size:13px}details.panel{padding:14px 16px}}
+.keep{border:1px dashed #a9cfc9;border-radius:12px;padding:2px 14px 10px;margin:12px 0}.keep .hint{margin:8px 0 0}#savedBox p{margin:0}

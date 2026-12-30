@@ -8,9 +8,9 @@
 <h1>最后一步：拿到你的任务方案</h1><p>任务已从上一步带入，可以直接生成方案。也可以先挑几个开源项目一起放进去。</p><ol id="steps" class="steps" aria-label="进度"><li>说一件工作</li><li>核对一下</li><li>拿到方案</li></ol></header>
 <main>
 <div id="guide" class="guide" hidden><b>新手指引</b><span id="guideText" role="status"></span><span class="guide-actions"><button type="button" id="guideGo">带我去</button><button type="button" id="guideOff">关闭</button></span></div>
-<section id="empty" hidden><h2>没有可用的任务</h2><p id="emptyReason"></p><p><a href="task_journey.html">去填写任务</a></p></section>
+<section id="empty" hidden><h2>没有可用的任务</h2><p id="emptyReason"></p><p><a href="task_journey.html">去填写任务</a></p><div class="row"><button type="button" class="alt" id="dropBroken" hidden>从本机清除保存的方案</button></div></section>
 <div id="work" hidden>
-<section aria-labelledby="h1c"><h2 id="h1c">你的任务</h2><dl id="confirmed" class="meta"></dl><p class="hint">临时交接记录已删除。刷新或关闭本页后任务会消失，需要保留请导出方案。</p><div class="row"><button type="button" class="go" id="quickPlan">直接生成方案</button><button type="button" class="alt" id="back">返回修改任务</button></div></section>
+<section aria-labelledby="h1c"><h2 id="h1c">你的任务</h2><dl id="confirmed" class="meta"></dl><p class="hint">临时交接记录已删除。刷新或关闭本页后任务会消失，需要保留请导出，或在方案里点「保存在本机」。</p><div class="row"><button type="button" class="go" id="quickPlan">直接生成方案</button><button type="button" class="alt" id="back">返回修改任务</button></div></section>
 <section aria-labelledby="h2s"><h2 id="h2s">可选：加入开源研究项目</h2><p><span class="source research">133 个研究目录项目</span> <span class="source research">68 个行业补充项目</span></p>
 <p class="hint">研究目录为编辑精选；行业补充面向制造、能源、医疗、法律、财会、人力等行业，单独标注。两者都与上一步的 114 个行业候选相互独立。最多选 3 个项目加入方案，也可以不选。</p>
 <details id="queryBox"><summary>修改检索内容或业务方向</summary><div class="fields"><label class="f wide">检索内容（已自动带入）<textarea id="query" maxlength="280" autocomplete="off"></textarea></label><label class="f">业务方向<select id="area"></select></label></div>
@@ -23,9 +23,11 @@
 <div class="row"><button type="button" class="go" id="generate">生成任务方案</button></div><p id="stale" class="warn" role="status" hidden>选择已变化。重新生成后才会更新方案，已填写的进度会清空。</p>
 <div id="plan" hidden><p id="planState" class="status" role="status"></p>
 <div class="row"><button type="button" class="go" id="download">导出方案（Markdown）</button><button type="button" class="alt" id="copy">复制方案</button></div><p id="exportStatus" class="status" role="status"></p>
+<div class="keep"><div class="row"><button type="button" class="alt" id="save">保存在本机</button><button type="button" class="alt" id="unsave" hidden>停止保存并清除</button></div>
+<p class="hint">默认不保存。开启后，任务、进度和目标值只存在这台设备的这个浏览器里，不会上传，下次可以接着做。30 天没有更新，会在下次打开时清除。公用电脑请不要开启。</p><p id="saveStatus" class="status" role="status"></p></div>
 <h3>一步一步做</h3><p class="hint">从亮起的那一步开始，做完就点「标记完成」。黄色步骤必须由真人核对后才能继续。</p><ol id="items" class="plan"></ol>
 <h3 id="criteriaHead">验收条件</h3><p class="hint">目标值由负责人根据人工基线填写。全部达标后，最后一个审核节点才能批准。</p><div id="criteria"></div>
 <h3>方案引用的候选</h3><div class="grid"><div class="card"><span class="source industry">行业候选 · 114</span><ul id="planTools"></ul></div><div class="card"><span class="source research">研究目录 133 + 行业补充 68</span><ul id="planResearch"></ul></div></div></div></section>
 </div><noscript><section>此页面需要启用 JavaScript。</section></noscript>
 </main><footer>本站不会执行任何第三方工具或 Skill。审核结论由你在本页记录，不构成安全、法律或专业认证。</footer>
-<script src="../mission-engine.js"></script><script src="../semantic-core.js"></script><script src="task_journey_core.js"></script><script src="task_guide.js"></script><script src="task_solution_ui.js"></script></body></html>
+<script src="../mission-engine.js"></script><script src="../semantic-core.js"></script><script src="task_journey_core.js"></script><script src="task_saved.js"></script><script src="task_guide.js"></script><script src="task_solution_ui.js"></script></body></html>
