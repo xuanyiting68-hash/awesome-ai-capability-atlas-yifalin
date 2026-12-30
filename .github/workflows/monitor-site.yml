@@ -17,6 +17,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Cloudflare builds main on its own schedule, so a Pages run verifies only the site it has just published.
+        site: ${{ fromJSON(inputs.expected_commit && '["github-pages"]' || '["github-pages","atlasai"]') }}
     runs-on: ubuntu-24.04
     env:
       ATLAS_BROWSER_CHANNEL: chrome
@@ -38,7 +43,7 @@ jobs:
         run: google-chrome --version
       - name: Verify published website
         env:
-          ATLAS_BASE_URL: https://xuanyiting68-hash.github.io/awesome-ai-capability-atlas-yifalin/
+          ATLAS_BASE_URL: ${{ matrix.site == 'atlasai' && 'https://atlasai.yifalin.com/' || 'https://xuanyiting68-hash.github.io/awesome-ai-capability-atlas-yifalin/' }}
           EXPECTED_COMMIT: ${{ inputs.expected_commit || '' }}
         run: |
           for attempt in 1 2 3; do
@@ -50,6 +55,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: atlas-online-smoke
+          name: atlas-online-smoke-${{ matrix.site }}
           path: test-results/
           if-no-files-found: ignore
