@@ -30,7 +30,10 @@ with sync_playwright() as p:
         assert page.locator("html").get_attribute("lang")=="en"
         assert "What do you do" in page.locator("h1").inner_text()
         assert "primarily in Chinese" in page.locator(".disclosure").inner_text()
-        assert page.locator(".routes > a.route").count()==3
+        assert page.locator(".routes > a.route").count()==4
+        assert page.locator("#openSemantic").get_attribute("href")=="../semantic-studio.html"
+        assert "133" in page.locator("#semanticDisclaimer").inner_text()
+        assert "100 MB" in page.locator("#semanticDisclaimer").inner_text()
         assert not page.locator("#researchMore").get_attribute("open")
         assert not page.locator("#historyMore").get_attribute("open")
         assert page.locator(".links a").count()>=12
