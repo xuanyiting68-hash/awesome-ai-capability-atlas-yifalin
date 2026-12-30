@@ -79,6 +79,8 @@ try:
             # Main path.
             fill(page,"律师",TASK)
             assert page.locator("#domain").input_value()=="s21-d01"
+            assert page.locator("#tools").is_hidden() and page.locator("#handoff").is_visible()
+            page.locator("#customize > summary").click()
             assert page.locator("#tools .card").count()>=3
             assert page.locator("#skills input[value='contract-review-draft']").is_checked()
             assert "114 个行业候选" in page.locator("#choices").inner_text()
@@ -119,8 +121,10 @@ try:
             expect(page.locator('#method')).to_contain_text('E5')
             assert len(worker())==1
             assert page.locator("#results .card").first.get_attribute("data-repo")!=before
-            page.locator("#rule").click()
+            page.locator("#queryBox > summary").click(); page.locator("#rule").click()
             assert page.locator("#results .card").first.get_attribute("data-repo")==before
+            assert page.locator("#results .card:visible").count()==3; page.locator("#more").click()
+            assert page.locator("#results .card:visible").count()==12
             for i in range(3): page.locator("#results input").nth(i).check()
             page.locator("#results input").nth(3).click()
             assert page.locator("#results input:checked").count()==3

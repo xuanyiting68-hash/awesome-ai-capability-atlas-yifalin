@@ -4,26 +4,28 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#08243a">
 <meta name="description" content="用已确认的任务检索 133 个研究目录项目和 41 个行业补充项目，并生成带验收条件和人工审核节点的任务方案。">
 <title>语义检索与任务方案 · YIFALIN Atlas V1.8.2</title><link rel="stylesheet" href="task_journey.css"></head><body>
-<header><nav aria-label="站内导航"><b>YIFALIN · AI CAPABILITY ATLAS</b><a href="start.html">任务入口</a><a href="task_journey.html">填写新任务</a></nav>
-<h1>检索研究项目，生成任务方案</h1><p>任务已从上一步带入。先用规则检索，需要时再启用本地语义模型。</p></header>
+<header><nav aria-label="站内导航"><b>YIFALIN · AI CAPABILITY ATLAS</b><a href="start.html">任务入口</a><a href="task_journey.html">填写新任务</a><button type="button" id="guideOn" hidden>打开新手指引</button></nav>
+<h1>最后一步：拿到你的任务方案</h1><p>任务已从上一步带入，可以直接生成方案。也可以先挑几个开源项目一起放进去。</p><ol id="steps" class="steps" aria-label="进度"><li>说一件工作</li><li>核对一下</li><li>拿到方案</li></ol></header>
 <main>
+<div id="guide" class="guide" hidden><b>新手指引</b><span id="guideText" role="status"></span><span class="guide-actions"><button type="button" id="guideGo">带我去</button><button type="button" id="guideOff">关闭</button></span></div>
 <section id="empty" hidden><h2>没有可用的任务</h2><p id="emptyReason"></p><p><a href="task_journey.html">去填写任务</a></p></section>
 <div id="work" hidden>
-<section aria-labelledby="h1c"><h2 id="h1c">1. 已确认的任务</h2><dl id="confirmed" class="meta"></dl><p class="hint">临时交接记录已删除。刷新或关闭本页后任务会消失，需要保留请导出方案。</p><div class="row"><button type="button" class="alt" id="back">返回修改任务</button></div></section>
-<section aria-labelledby="h2s"><h2 id="h2s">2. 检索研究项目</h2><p><span class="source research">133 个研究目录项目</span> <span class="source research">41 个行业补充项目</span></p>
+<section aria-labelledby="h1c"><h2 id="h1c">你的任务</h2><dl id="confirmed" class="meta"></dl><p class="hint">临时交接记录已删除。刷新或关闭本页后任务会消失，需要保留请导出方案。</p><div class="row"><button type="button" class="go" id="quickPlan">直接生成方案</button><button type="button" class="alt" id="back">返回修改任务</button></div></section>
+<section aria-labelledby="h2s"><h2 id="h2s">可选：加入开源研究项目</h2><p><span class="source research">133 个研究目录项目</span> <span class="source research">41 个行业补充项目</span></p>
 <p class="hint">研究目录为编辑精选；行业补充面向制造、能源、农业、医疗等行业，单独标注。两者都与上一步的 114 个行业候选相互独立。最多选 3 个项目加入方案，也可以不选。</p>
-<div class="fields"><label class="f wide">检索内容（已自动带入）<textarea id="query" maxlength="280" autocomplete="off"></textarea></label><label class="f">业务方向<select id="area"></select></label></div>
-<div class="row"><button type="button" class="alt" id="rule">用规则重新检索</button></div>
+<details id="queryBox"><summary>修改检索内容或业务方向</summary><div class="fields"><label class="f wide">检索内容（已自动带入）<textarea id="query" maxlength="280" autocomplete="off"></textarea></label><label class="f">业务方向<select id="area"></select></label></div>
+<div class="row"><button type="button" class="alt" id="rule">用规则重新检索</button></div></details>
 <details id="modelBox"><summary>可选：启用本地 E5 语义重排</summary><p>启用后，浏览器会从 jsDelivr 和 Hugging Face 下载公开模型，首次可能超过 100 MB。检索内容只在本机计算，不会上传；下载方能看到你的网络地址。模型只对规则选出的前 32 个项目重新排序。</p>
 <label class="pick"><input type="checkbox" id="consent" autocomplete="off"><span>我同意在本次访问中下载并运行该模型</span></label>
 <div class="row"><button type="button" class="go" id="neural" disabled>启用语义重排</button><button type="button" class="alt" id="cancel" hidden>停止</button></div></details>
-<p id="status" class="status" role="status"></p><p id="method"></p><div id="results" class="grid"></div></section>
-<section aria-labelledby="h3p"><h2 id="h3p" tabindex="-1">3. 任务方案</h2><p id="planIntro">方案会合并已选工作流、工具、Skill 模板和研究项目，并列出验收条件与人工审核节点。</p>
+<p id="status" class="status" role="status"></p><p id="method"></p><div id="results" class="grid"></div><div class="row"><button type="button" class="alt" id="more"></button></div></section>
+<section aria-labelledby="h3p"><h2 id="h3p" tabindex="-1">任务方案</h2><p id="planIntro">方案会合并已选工作流、工具、Skill 模板和研究项目，并列出验收条件与人工审核节点。</p>
 <div class="row"><button type="button" class="go" id="generate">生成任务方案</button></div><p id="stale" class="warn" role="status" hidden>选择已变化。重新生成后才会更新方案，已填写的进度会清空。</p>
-<div id="plan" hidden><p id="planState" class="status" role="status"></p><ol id="items" class="plan"></ol>
+<div id="plan" hidden><p id="planState" class="status" role="status"></p>
+<div class="row"><button type="button" class="go" id="download">导出方案（Markdown）</button><button type="button" class="alt" id="copy">复制方案</button></div><p id="exportStatus" class="status" role="status"></p>
+<h3>一步一步做</h3><p class="hint">从亮起的那一步开始，做完就点「标记完成」。黄色步骤必须由真人核对后才能继续。</p><ol id="items" class="plan"></ol>
 <h3 id="criteriaHead">验收条件</h3><p class="hint">目标值由负责人根据人工基线填写。全部达标后，最后一个审核节点才能批准。</p><div id="criteria"></div>
-<h3>方案引用的候选</h3><div class="grid"><div class="card"><span class="source industry">行业候选 · 114</span><ul id="planTools"></ul></div><div class="card"><span class="source research">研究目录 133 + 行业补充 41</span><ul id="planResearch"></ul></div></div>
-<div class="row"><button type="button" class="go" id="download">导出方案（Markdown）</button><button type="button" class="alt" id="copy">复制方案</button></div><p id="exportStatus" class="status" role="status"></p></div></section>
+<h3>方案引用的候选</h3><div class="grid"><div class="card"><span class="source industry">行业候选 · 114</span><ul id="planTools"></ul></div><div class="card"><span class="source research">研究目录 133 + 行业补充 41</span><ul id="planResearch"></ul></div></div></div></section>
 </div><noscript><section>此页面需要启用 JavaScript。</section></noscript>
 </main><footer>本站不会执行任何第三方工具或 Skill。审核结论由你在本页记录，不构成安全、法律或专业认证。</footer>
-<script src="../mission-engine.js"></script><script src="../semantic-core.js"></script><script src="task_journey_core.js"></script><script src="task_solution_ui.js"></script></body></html>
+<script src="../mission-engine.js"></script><script src="../semantic-core.js"></script><script src="task_journey_core.js"></script><script src="task_guide.js"></script><script src="task_solution_ui.js"></script></body></html>

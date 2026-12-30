@@ -417,12 +417,15 @@ const errors=[];
     assert.deepEqual(unreached,['industry-atlas/task_solution.html'],'Atlas pages not reachable from the homepage');
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:844});
-      await page.goto(new URL('industry-atlas/start.html',base).href);
+      await page.goto(base);
+      await page.locator('#newcomer a').click();
+      assert.equal(page.url(),new URL('industry-atlas/start.html',base).href,'Homepage newcomer entry');
       await page.locator('#openJourney').click();
       await page.waitForSelector('#analyze:enabled');
       await page.locator('#role').fill('律师');
       await page.locator('#task').fill('审核供应商合同，找出与标准条款的差异，并保留人工复核');
       await page.locator('#analyze').click();
+      await page.locator('#customize > summary').click();
       await page.waitForSelector('#tools .card');
       await page.locator('#skills details summary').first().click();
       await page.waitForFunction(()=>document.querySelector('#skills pre').textContent.includes('验收指标'));

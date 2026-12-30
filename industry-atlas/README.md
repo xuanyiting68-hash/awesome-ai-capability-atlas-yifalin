@@ -252,3 +252,11 @@ User-facing improvements:
 - 这些数字由 `scripts/test_industry_supplement.py` 和 `test_task_journey_core.cjs` 与实际数据核对。
 - 主站的方案匹配和独立语义检索页仍只使用 133 个编辑精选。
 - 仍没有对口项目的行业包括法律、人力资源、会计审计、咨询、政务、媒体和电信等。
+
+## 新手路径（2026-12-30）
+
+- 主站首页第一屏和侧栏直达 `start.html`，再进入 `task_journey.html`。三步：说一件工作、核对一下、拿到方案。
+- `task_guide.js` 在页面上方用一句话说明现在该做什么，并圈出要点的按钮。它不遮挡操作，可以关闭，`localStorage` 里只存一个开关，不存任务内容。
+- 工具、Skills 和工作流默认已配好，自选部分收在折叠区。研究项目先显示 3 个。原有功能、四个人工审核节点、验收条件和 E5 授权都保留。
+- `start.html` 的例子链接只带固定编号（如 `#ex-contract`），打开后立即从地址栏清除，不含用户输入。
+- `check_newcomer_path.py` 只跟着指引点击，从首页走到方案审核通过，并核对五个例子的识别结果。

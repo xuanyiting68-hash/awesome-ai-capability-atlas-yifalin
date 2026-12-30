@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'industry-atlas/**'
+      - 'index.html'
       - 'mission-engine.js'
       - 'data/industry_supplement*.json'
       - 'semantic-core.js'
@@ -95,4 +96,5 @@ jobs:
           python check_start_task_first.py
           node --test test_task_journey_core.cjs
           python check_task_journey.py
+          python check_newcomer_path.py
           python check_intelligence_ui.py

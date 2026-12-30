@@ -3,9 +3,19 @@
 const C=window.AtlasTaskJourney,M=window.AtlasMissionEngine,S=window.AtlasSemantic,$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const link=(url,text)=>{const a=el("a",text);if(/^https:\/\//.test(url)){a.href=url;a.target="_blank";a.rel="noopener noreferrer"}return a};
-let handoff,x,curated,meta,briefs,extra,extraMeta,ranked=[],shown=[],method="",picks=new Map(),plan=null,worker=null,runId=0;
+let handoff,x,curated,meta,briefs,extra,extraMeta,ranked=[],shown=[],method="",picks=new Map(),plan=null,expanded=false,worker=null,runId=0;
 const say=t=>{$("status").textContent=t};
-function fail(reason){$("emptyReason").textContent=reason;$("empty").hidden=false;$("work").hidden=true}
+const TOP=3;
+function guide(){
+ if(!plan)return AtlasGuide.show(3,picks.size?"已选 "+picks.size+" 个项目。点「生成任务方案」。":"任务已经带过来了。点「直接生成方案」就行，下面的项目可以不选。",$(picks.size?"generate":"quickPlan"));
+ if(!$("stale").hidden)return AtlasGuide.show(3,"你改了选择。点「重新生成方案」更新，进度会清空。",$("generate"));
+ const i=C.openIndex(plan),it=plan.items[i];
+ if(!it)return AtlasGuide.show(3,"全部通过了。导出方案存一份。",$("download"));
+ if(it.state==="rejected")return AtlasGuide.show(3,"审核没有通过，先不要继续使用。改好后点「撤回，从这里重做」。",$("item"+i+"-pending"));
+ if(it.id==="release"&&!C.criteriaReady(plan)){const c=plan.criteria.find(c=>!c.met);return AtlasGuide.show(3,"最后一关：把验收条件逐条填好并勾选。",$((c.measured&&!c.target.trim()?"target-":"met-")+c.id))}
+ AtlasGuide.show(3,i===0?"方案好了，建议先导出一份。然后从第 1 步做起，做完点「标记完成」。":it.kind==="gate"?"这一步要由"+it.owner+"核对，确认后再点批准。":"现在做第 "+it.index+" 步，做完点「标记完成」。",$("item"+i+(it.kind==="gate"?"-approved":"-done")));
+}
+function fail(reason){$("emptyReason").textContent=reason;$("empty").hidden=false;$("work").hidden=true;$("steps").hidden=true}
 
 try{handoff=C.takeHandoff(sessionStorage,"solution")}catch(e){fail("任务未能带入："+e.message+"。请重新确认一次。");return}
 if(!handoff){fail("任务只能带入一次。直接打开或刷新本页时，需要先在上一步确认任务。");return}
@@ -24,11 +34,11 @@ for(const [id,p] of [["auto",{name:"自动识别"}],...Object.entries(M.PROFILES
 $("area").value=C.researchArea(x.sector.id,x.intent.id);
 $("work").hidden=false;
 
-function markStale(){if(plan)$("stale").hidden=false}
+function markStale(){if(plan)$("stale").hidden=false;guide()}
 function readQuery(){
  const q=$("query").value.trim(),check=C.screenSensitive(q);
- if(q.length<3){say("请至少输入 3 个字。");return null}
- if(!check.clean){say("检索内容含疑似"+check.kinds.join("、")+"，请先删除。");return null}
+ if(q.length<3){$("queryBox").open=true;say("请至少输入 3 个字。");return null}
+ if(!check.clean){$("queryBox").open=true;say("检索内容含疑似"+check.kinds.join("、")+"，请先删除。");return null}
  return q;
 }
 function ruleSearch(){
@@ -39,8 +49,9 @@ function ruleSearch(){
 function render(){
  $("method").textContent="当前排序："+(method==="规则检索"?"规则检索（默认）":"本地 E5 语义重排。相似度只表示文字接近程度，不代表质量、安全或许可。");
  const byRepo=new Map(ranked.map(r=>[r.repo,r]));
- $("results").replaceChildren(...shown.map(s=>{
-  const r=byRepo.get(s.repo),card=el("div",undefined,"card"),label=el("label",undefined,"pick"),box=el("input");card.dataset.repo=r.repo;
+ const rest=shown.length-TOP;$("more").parentElement.hidden=rest<=0;$("more").textContent=expanded?"收起":"再看 "+rest+" 个项目";$("more").setAttribute("aria-expanded",String(expanded));
+ $("results").replaceChildren(...shown.map((s,i)=>{
+  const r=byRepo.get(s.repo),card=el("div",undefined,"card"),label=el("label",undefined,"pick"),box=el("input");card.dataset.repo=r.repo;card.hidden=!expanded&&i>=TOP&&!picks.has(r.repo);
   box.type="checkbox";box.checked=picks.has(r.repo);label.append(box,el("span",r.repo));card.classList.toggle("on",box.checked);
   card.append(label,el("p","来源："+r.origin+(r.sectorMatch?"，属于你的行业":"")),el("p",r.description||r.useCase),r.origin==="行业补充"?el("p","用途："+r.useCase):"",el("p",s.cosine===null?(r.taskWords.length?"命中任务词："+r.taskWords.join("、")+"。":"未直接命中任务词。")+"规则匹配分 "+r.fit+"："+r.reasons.join("；"):"语义相似度 "+s.cosine.toFixed(3)),el("p","许可证快照："+r.evidence.license+"。"+r.blockers.join("；")));
   if(industryUrls.has(norm(r.url)))card.append(el("p","你已从行业候选中选过同一项目。"));card.append(link(r.url,"查看仓库"));
@@ -71,6 +82,8 @@ $("neural").addEventListener("click",()=>{
  worker.postMessage({action:"run",id,query,items});
 });
 $("cancel").addEventListener("click",()=>stopModel("已停止模型，保留规则结果。"));
+$("more").addEventListener("click",()=>{expanded=!expanded;render()});
+$("quickPlan").addEventListener("click",()=>$("generate").click());
 $("rule").addEventListener("click",()=>{if(worker)stopModel();ruleSearch()});
 $("area").addEventListener("change",()=>{if(worker)stopModel();ruleSearch()});
 $("back").addEventListener("click",()=>{
@@ -79,15 +92,17 @@ $("back").addEventListener("click",()=>{
 window.addEventListener("pageshow",e=>{if(e.persisted)try{sessionStorage.removeItem(C.HANDOFF_KEY)}catch{}});
 
 const LABEL={pending:"待处理",done:"已完成",approved:"人工批准",rejected:"人工否决"};
-function act(fn,focusId){try{fn();renderPlan();if(focusId)$(focusId)?.focus()}catch(e){$("planState").textContent=e.message}}
+function act(fn,focusId){try{fn();renderPlan();guide();if(focusId)$(focusId)?.focus()}catch(e){$("planState").textContent=e.message}}
 function renderPlan(){
  $("plan").hidden=false;$("planState").textContent=C.planState(plan).label;const open=C.openIndex(plan);
  $("items").replaceChildren(...plan.items.map((it,i)=>{
-  const gate=it.kind==="gate",finished=it.state==="done"||it.state==="approved",li=el("li",undefined,[gate?"gate":"step",finished?"finished":it.state==="rejected"?"rejected":i>open?"locked":""].join(" ").trim()),dl=el("dl",undefined,"meta");
+  const gate=it.kind==="gate",finished=it.state==="done"||it.state==="approved",li=el("li",undefined,[gate?"gate":"step",finished?"finished":it.state==="rejected"?"rejected":i>open?"locked":"now"].join(" ").trim()),dl=el("dl",undefined,"meta");
   li.dataset.item=gate?it.id:"step-"+it.index;
+  if(i===open&&it.state==="pending")li.append(el("span","现在做这一步","chip"));
   li.append(el("h4",it.index+". "+(gate?"人工审核 · ":"")+it.title));
   for(const [k,v] of gate?[["审核人",it.owner],["核对内容",it.check]]:[["操作",it.action],["负责人",it.owner],["建议候选",it.tool||"人工完成"],["完成证据",it.evidence]])dl.append(el("dt",k),el("dd",v));
-  dl.append(el("dt","状态"),el("dd",LABEL[it.state]));li.append(dl);
+  dl.append(el("dt","状态"),el("dd",LABEL[it.state]));
+  if(i===open)li.append(dl);else{const d=el("details");d.append(el("summary",LABEL[it.state]+"，查看详情"),dl);li.append(d)}
   const row=el("div",undefined,"row"),button=(text,state,cls)=>{const b=el("button",text,cls);b.type="button";b.id="item"+i+"-"+state;b.addEventListener("click",()=>act(()=>C.setItem(plan,i,state),state==="pending"?"item"+i+"-"+(gate?"approved":"done"):"item"+(i+1)+"-"+(plan.items[i+1]?.kind==="gate"?"approved":"done")));row.append(b);return b};
   if(it.state!=="pending")button("撤回，从这里重做","pending","alt");
   else if(i===open){
@@ -98,8 +113,8 @@ function renderPlan(){
  }));
  $("criteria").replaceChildren(...plan.criteria.map(c=>{
   const row=el("div",undefined,"criterion"),name=el("div",c.text),label=el("label",undefined,"pick"),box=el("input");name.append(el("small",c.source));row.append(name);
-  if(c.measured){const t=el("input",undefined,"in");t.id="target-"+c.id;t.value=c.target;t.maxLength=80;t.placeholder="填写目标值";t.autocomplete="off";t.setAttribute("aria-label","目标值："+c.text);
-   t.addEventListener("input",()=>{const before=c.met;C.setCriterion(plan,c.id,{target:t.value});box.disabled=!c.target.trim();box.checked=c.met;if(before!==c.met)act(()=>{},t.id)});row.append(t)}
+  if(c.measured){const t=el("input",undefined,"in");t.id="target-"+c.id;t.value=c.target;t.maxLength=80;t.placeholder="例如：不低于人工水平";t.autocomplete="off";t.setAttribute("aria-label","目标值："+c.text);
+   t.addEventListener("input",()=>{const before=c.met;C.setCriterion(plan,c.id,{target:t.value});box.disabled=!c.target.trim();box.checked=c.met;if(before!==c.met)act(()=>{},t.id);else guide()});row.append(t)}
   else row.append(el("span","有完整记录即可","hint"));
   box.type="checkbox";box.id="met-"+c.id;box.checked=c.met;box.disabled=c.measured&&!c.target.trim();box.addEventListener("change",()=>act(()=>C.setCriterion(plan,c.id,{met:box.checked}),box.id));
   label.append(box,el("span","已达标"));row.append(label);return row;
@@ -112,7 +127,7 @@ $("generate").addEventListener("click",async()=>{
  try{
   const skillDocs={};for(const s of x.skills){const r=await fetch("skills/"+s.id+"/SKILL.md");if(!r.ok)throw Error("Skill 模板读取失败");skillDocs[s.id]=C.parseSkill(await r.text())}
   plan=C.buildPlan({selection:x,research:[...picks.values()],skillDocs,metadataTime:meta.generated_at_utc});
-  $("stale").hidden=true;$("exportStatus").textContent="";$("generate").textContent="重新生成方案";renderPlan();$("h3p").focus();
+  $("stale").hidden=true;$("exportStatus").textContent="";$("generate").textContent="重新生成方案";$("generate").className="alt";$("quickPlan").hidden=true;renderPlan();guide();$("h3p").focus({preventScroll:true});$("h3p").scrollIntoView();
  }catch(e){$("planIntro").textContent="方案生成失败："+e.message+"。请重试。"}
  $("generate").disabled=false;
 });
@@ -121,5 +136,5 @@ $("download").addEventListener("click",()=>{
  $("exportStatus").textContent="已导出。文件包含你的任务内容，分享前请检查。";
 });
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(C.toMarkdown(plan));$("exportStatus").textContent="已复制。内容包含你的任务，粘贴前请检查。"}catch{$("exportStatus").textContent="浏览器不允许复制，请改用导出。"}});
-ruleSearch();
+ruleSearch();guide();
 })();

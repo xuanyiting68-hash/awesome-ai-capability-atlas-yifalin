@@ -25,3 +25,14 @@ footer{max-width:1080px;margin:auto;padding:0 20px 34px;font-size:13px;color:var
 @media(max-width:680px){main{padding:0 12px}section{padding:16px}.fields,.grid{grid-template-columns:minmax(0,1fr)}.criterion{grid-template-columns:minmax(0,1fr)}.go,.alt{width:100%}}
 #choices{display:grid;gap:16px;min-width:0}
 #work{display:grid;gap:16px;min-width:0}
+/* newcomer path */
+header nav button{font:inherit;color:#d5eef2;background:none;border:1px solid #b5e7e755;border-radius:8px;padding:3px 10px}
+.steps{list-style:none;display:flex;gap:8px;margin:20px 0 0;padding:0;counter-reset:s}.steps li{counter-increment:s;flex:1;min-width:0;border-top:3px solid #ffffff33;padding-top:7px;font-size:14px;color:#b9d3dc}.steps li::before{content:counter(s)". "}
+.steps li.past{border-color:#11bc9f;color:#e2f4f1}.steps li[aria-current]{border-color:#9ef1dd;color:#fff;font-weight:800}
+.guide{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#d9f7ec;border:1px solid #7fd1bb;border-radius:12px;padding:10px 14px;font-size:14px;color:#0b4a40;box-shadow:0 6px 16px #08243a1f}
+.guide #guideText{flex:1 1 260px}.guide-actions{display:flex;gap:8px}.guide button{border:1px solid #7fbfae;background:#fff;color:#0c6256;border-radius:8px;padding:5px 11px;min-height:36px;font-weight:700;font-size:13px}
+html{scroll-padding-top:120px}.next{outline:3px solid #f0a21c!important;outline-offset:3px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.examples .alt{min-height:38px;padding:6px 13px;font-size:14px;width:auto}
+details.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;min-width:0}details.panel>summary{font-weight:700;font-size:15px}
+#askBox{max-width:420px;margin-top:10px}ol.plan>li.now{border:2px solid var(--go)}ol.plan>li .chip{display:inline-block;margin-bottom:5px;background:#0a7d6c;color:#fff}
+@media(max-width:680px){.guide{padding:8px 10px;flex-wrap:nowrap;font-size:13px;line-height:1.5}.guide b{display:none}.guide #guideText{flex:1 1 0}.guide-actions{flex:none;gap:6px}.steps li{font-size:13px}details.panel{padding:14px 16px}}
