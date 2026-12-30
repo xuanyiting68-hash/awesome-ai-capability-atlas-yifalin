@@ -396,6 +396,50 @@ const errors=[];
     assert.equal(await page.locator('#cards .card').count(),1);
     assert.equal(new URL(page.url()).searchParams.get('domain'),'视频工厂');
     console.log('PASS all 30 source-linked bilingual dossiers, 30-URL link checks, three viewport widths and 10 blueprint domains');
+    // Industry atlas: every published page is reachable by clicking from the homepage and opens cleanly.
+    assert.ok(manifest.industry_atlas_pages.includes('industry-atlas/task_journey.html'));
+    const missing=[];
+    page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().endsWith('/favicon.ico'))missing.push(r.status()+' '+r.url())});
+    const queue=[base],seen=new Set(queue);
+    await page.setViewportSize({width:1440,height:900});
+    while(queue.length){
+      const url=queue.shift();
+      const opened=await page.goto(url,{waitUntil:'load'});
+      assert.equal(opened.status(),200,'Broken local link '+url);
+      const links=await page.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.href.split('#')[0]));
+      for(const link of links){
+        const clean=link.split('?')[0];
+        if(clean.startsWith(base)&&clean.endsWith('.html')&&!seen.has(clean)){seen.add(clean);queue.push(clean)}
+      }
+    }
+    // The solution page has no plain link by design: it opens through the one-time handoff exercised below.
+    const unreached=manifest.industry_atlas_pages.filter(name=>!seen.has(new URL(name,base).href));
+    assert.deepEqual(unreached,['industry-atlas/task_solution.html'],'Atlas pages not reachable from the homepage');
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:844});
+      await page.goto(base);
+      await page.locator('#newcomer a').click();
+      assert.equal(page.url(),new URL('industry-atlas/start.html',base).href,'Homepage newcomer entry');
+      await page.locator('#openJourney').click();
+      await page.waitForSelector('#analyze:enabled');
+      await page.locator('#role').fill('律师');
+      await page.locator('#task').fill('审核供应商合同，找出与标准条款的差异，并保留人工复核');
+      await page.locator('#analyze').click();
+      await page.locator('#customize > summary').click();
+      await page.waitForSelector('#tools .card');
+      await page.locator('#skills details summary').first().click();
+      await page.waitForFunction(()=>document.querySelector('#skills pre').textContent.includes('验收指标'));
+      await page.locator('#handoff').click();
+      await page.waitForSelector('#results .card');
+      assert.equal(page.url(),new URL('industry-atlas/task_solution.html',base).href,'Task text must never reach the URL');
+      assert.match(await page.locator('#method').innerText(),/规则检索/,'Rules are the default, no model download');
+      await page.locator('#generate').click();
+      await page.waitForSelector('#items li.gate');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Task plan overflow '+width);
+      await page.screenshot({path:'test-results/industry-task-plan-'+width+'.png'});
+    }
+    assert.deepEqual(missing,[],'No missing page, data or script');
+    console.log('PASS '+manifest.industry_atlas_pages.length+' industry atlas pages reachable from the homepage; task-to-plan journey runs on the published files');
     assert.deepEqual(errors,[],'No browser runtime errors');
     console.log('PASS deployed manifest, revision, bilingual data, comparison, bookmarks, filters, mobile width, homepage, zero runtime errors');
     console.log(JSON.stringify(manifest,null,2));

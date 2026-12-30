@@ -10,7 +10,7 @@ class PublishBoundaryTests(unittest.TestCase):
             destination = Path(directory) / 'site'
             manifest = build(destination, commit='a' * 40)
             self.assertEqual(set(p.name for p in destination.iterdir()),
-                             {'index.html', 'top30.html', 'project.html', 'blueprints.html', 'network.html', 'adoption.html', 'pilot-lab.html', 'recipes.html', 'demos.html', 'mission-studio.html', 'mission-engine.js', 'semantic-studio.html', 'semantic-core.js', 'semantic-worker.js', 'runtime-evidence.html', 'data', 'docs', 'examples', 'LICENSE', 'README.md', 'deployment.json'})
+                             {'index.html', 'top30.html', 'project.html', 'blueprints.html', 'network.html', 'adoption.html', 'pilot-lab.html', 'recipes.html', 'demos.html', 'mission-studio.html', 'mission-engine.js', 'semantic-studio.html', 'semantic-core.js', 'semantic-worker.js', 'runtime-evidence.html', 'data', 'docs', 'examples', 'industry-atlas', 'LICENSE', 'README.md', 'deployment.json'})
             self.assertEqual(json.loads((destination / 'deployment.json').read_text()), manifest)
             self.assertEqual(manifest['source_commit'], 'a' * 40)
             self.assertEqual(manifest['catalog_count'], 5000)
@@ -81,6 +81,54 @@ class PublishBoundaryTests(unittest.TestCase):
             self.assertIn('adoption.html', (destination / 'index.html').read_text())
             self.assertIn('pilot-lab.html', (destination / 'index.html').read_text())
             self.assertIn('data/top30_evaluation.csv', (destination / 'network.html').read_text())
+
+    def test_industry_atlas_publishes_pages_and_runtime_data_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / 'site'
+            manifest = build(destination, commit='a' * 40)
+            atlas = destination / 'industry-atlas'
+            files = {p.relative_to(atlas).as_posix() for p in atlas.rglob('*') if p.is_file()}
+            pages = {p.name for p in (ROOT / 'industry-atlas').glob('*.html') if not p.name.endswith('_template.html')}
+            skills = {p.relative_to(ROOT / 'industry-atlas').as_posix() for p in (ROOT / 'industry-atlas').glob('skills/*/SKILL.md')}
+            self.assertEqual(files, pages | skills | {'task_journey.css', 'task_guide.js', 'task_journey_core.js', 'task_journey_ui.js',
+                             'task_solution_ui.js', 'advisor_v16_data.json', 'discovery_seed.json'})
+            self.assertEqual(set(manifest['industry_atlas_pages']), {'industry-atlas/' + p for p in pages})
+            self.assertEqual(manifest['industry_atlas_skill_templates'], 14)
+            for name in files:
+                self.assertEqual((atlas / name).read_bytes(), (ROOT / 'industry-atlas' / name).read_bytes(), name)
+
+    def test_unpublished_atlas_reference_preserves_previous_site(self):
+        breaks = {
+            'start.html': lambda t: t + '<a href="advisor_v17_template.html">x</a>',
+            'task_solution_ui.js': lambda t: t.replace('../data/curated.json', '../data/absent.json'),
+            'task_journey.html': lambda t: t.replace('src="task_journey_ui.js"', 'src="absent.js"'),
+        }
+        for name, change in breaks.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / 'source'
+                build(source, commit='a' * 40)
+                target = Path(directory) / 'previous'
+                target.mkdir()
+                (target / 'marker').write_text('keep last good')
+                path = source / 'industry-atlas' / name
+                before = path.read_text('utf-8')
+                self.assertNotEqual(before, change(before))
+                path.write_text(change(before), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'refers to unpublished'):
+                    build(target, source=source, commit='b' * 40)
+                self.assertEqual((target / 'marker').read_text(), 'keep last good')
+
+    def test_missing_atlas_page_preserves_previous_site(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'source'
+            build(source, commit='a' * 40)
+            target = Path(directory) / 'previous'
+            target.mkdir()
+            (target / 'marker').write_text('keep last good')
+            (source / 'industry-atlas/task_solution.html').unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing site asset'):
+                build(target, source=source, commit='b' * 40)
+            self.assertEqual((target / 'marker').read_text(), 'keep last good')
 
     def test_pilot_failed_expectation_cannot_replace_previous_site(self):
         with tempfile.TemporaryDirectory() as directory:

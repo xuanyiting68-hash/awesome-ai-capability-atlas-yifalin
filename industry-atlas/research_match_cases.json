@@ -1,0 +1,477 @@
+{
+ "schema_version": "1.0",
+ "scope": "synthetic everyday-wording regressions used while tuning the matching rules, not field accuracy",
+ "cases": [
+  {
+   "sector_id": "s10",
+   "task": "焊点外观检查",
+   "acceptable_first": [
+    "open-edge-platform/anomalib"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "轴承温度异常提前报警",
+   "acceptable_first": [
+    "yzhao062/pyod"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "注塑机为什么老是停机",
+   "acceptable_first": [
+    "nasa/progpy"
+   ]
+  },
+  {
+   "sector_id": "s19",
+   "task": "钻孔资料推断矿体",
+   "acceptable_first": [
+    "gempy-project/gempy",
+    "simpeg/simpeg"
+   ]
+  },
+  {
+   "sector_id": "s18",
+   "task": "明天变电站用电高峰",
+   "acceptable_first": [
+    "OpenSTEF/openstef"
+   ]
+  },
+  {
+   "sector_id": "s12",
+   "task": "写字楼空调太费电",
+   "acceptable_first": [
+    "NatLabRockies/EnergyPlus"
+   ]
+  },
+  {
+   "sector_id": "s15",
+   "task": "冷链车明天怎么排",
+   "acceptable_first": [
+    "google/or-tools",
+    "VROOM-Project/vroom"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "电机声音不对劲，想早点知道要坏",
+   "acceptable_first": [
+    "nasa/progpy",
+    "yzhao062/pyod"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "零件表面有划痕要自动挑出来",
+   "acceptable_first": [
+    "open-edge-platform/anomalib"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "三条产线订单怎么安排先后",
+   "acceptable_first": [
+    "PyJobShop/PyJobShop",
+    "frePPLe/frepple"
+   ]
+  },
+  {
+   "sector_id": "s10",
+   "task": "新车型外壳想先画个三维图",
+   "acceptable_first": [
+    "FreeCAD/FreeCAD"
+   ]
+  },
+  {
+   "sector_id": "s11",
+   "task": "两家设计院的图纸对不上",
+   "acceptable_first": [
+    "IfcOpenShell/IfcOpenShell",
+    "specklesystems/speckle-server"
+   ]
+  },
+  {
+   "sector_id": "s12",
+   "task": "业主报电梯坏了没人跟进",
+   "acceptable_first": [
+    "Grashjs/cmms"
+   ]
+  },
+  {
+   "sector_id": "s15",
+   "task": "二十个客户一天送完怎么走最省油",
+   "acceptable_first": [
+    "google/or-tools",
+    "VROOM-Project/vroom"
+   ]
+  },
+  {
+   "sector_id": "s13",
+   "task": "下周该进多少牛奶",
+   "acceptable_first": [
+    "Nixtla/statsforecast"
+   ]
+  },
+  {
+   "sector_id": "s16",
+   "task": "路口早高峰太堵想改红绿灯",
+   "acceptable_first": [
+    "eclipse-sumo/sumo"
+   ]
+  },
+  {
+   "sector_id": "s17",
+   "task": "玉米叶上有斑点是什么病",
+   "acceptable_first": [
+    "Project-AgML/AgML",
+    "danforthcenter/plantcv"
+   ]
+  },
+  {
+   "sector_id": "s18",
+   "task": "屋顶太阳能一年能发多少电",
+   "acceptable_first": [
+    "pvlib/pvlib-python"
+   ]
+  },
+  {
+   "sector_id": "s20",
+   "task": "台风对沿海厂房损失多大",
+   "acceptable_first": [
+    "CLIMADA-project/climada_python"
+   ]
+  },
+  {
+   "sector_id": "s04",
+   "task": "把病人姓名从材料里抹掉",
+   "acceptable_first": [
+    "data-privacy-stack/presidio"
+   ]
+  },
+  {
+   "sector_id": "s21",
+   "task": "租房协议里有没有坑",
+   "acceptable_first": [
+    "Open-Source-Legal/OpenContracts"
+   ]
+  },
+  {
+   "sector_id": "s21",
+   "task": "找以前类似官司怎么判的",
+   "acceptable_first": [
+    "freelawproject/courtlistener"
+   ]
+  },
+  {
+   "sector_id": "s22",
+   "task": "一堆电子发票要录进表格",
+   "acceptable_first": [
+    "invoice-x/invoice2data"
+   ]
+  },
+  {
+   "sector_id": "s22",
+   "task": "小公司每月记账对账",
+   "acceptable_first": [
+    "beancount/beancount",
+    "frappe/erpnext"
+   ]
+  },
+  {
+   "sector_id": "s23",
+   "task": "三百份简历先挑一遍",
+   "acceptable_first": [
+    "opencats/OpenCATS",
+    "srbhr/Resume-Matcher"
+   ]
+  },
+  {
+   "sector_id": "s23",
+   "task": "员工请假和发工资",
+   "acceptable_first": [
+    "frappe/hrms"
+   ]
+  },
+  {
+   "sector_id": "s03",
+   "task": "车险赔款准备金要留多少",
+   "acceptable_first": [
+    "casact/chainladder-python"
+   ]
+  },
+  {
+   "sector_id": "s01",
+   "task": "客户是不是在制裁名单上",
+   "acceptable_first": [
+    "opensanctions/opensanctions"
+   ]
+  },
+  {
+   "sector_id": "s24",
+   "task": "报销流程为什么总卡住",
+   "acceptable_first": [
+    "process-intelligence-solutions/pm4py"
+   ]
+  },
+  {
+   "sector_id": "s25",
+   "task": "把部门数据公开给市民下载",
+   "acceptable_first": [
+    "ckan/ckan"
+   ]
+  },
+  {
+   "sector_id": "s26",
+   "task": "网上的视频证据怕被删",
+   "acceptable_first": [
+    "bellingcat/auto-archiver"
+   ]
+  },
+  {
+   "sector_id": "s29",
+   "task": "客人在线订桌子",
+   "acceptable_first": [
+    "tastyigniter/TastyIgniter"
+   ]
+  },
+  {
+   "sector_id": "s29",
+   "task": "民宿房间在线预订",
+   "acceptable_first": [
+    "Qloapps/QloApps"
+   ]
+  },
+  {
+   "sector_id": "s31",
+   "task": "机房设备和IP地址太乱",
+   "acceptable_first": [
+    "netbox-community/netbox"
+   ]
+  },
+  {
+   "sector_id": "s14",
+   "task": "想自己搭一个网店",
+   "acceptable_first": [
+    "medusajs/medusa"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "水泵最近抖得厉害",
+   "acceptable_first": [
+    "nasa/progpy",
+    "yzhao062/pyod"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "药瓶盖子有没有拧歪",
+   "acceptable_first": [
+    "open-edge-platform/anomalib"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "哪台机床先干哪个活",
+   "acceptable_first": [
+    "PyJobShop/PyJobShop",
+    "frePPLe/frepple"
+   ]
+  },
+  {
+   "sector_id": "s09",
+   "task": "把车间老机器的数据读出来",
+   "acceptable_first": [
+    "apache/plc4x",
+    "thingsboard/thingsboard"
+   ]
+  },
+  {
+   "sector_id": "s10",
+   "task": "读懂车上总线的报文",
+   "acceptable_first": [
+    "cantools/cantools"
+   ]
+  },
+  {
+   "sector_id": "s11",
+   "task": "管道和梁撞在一起了",
+   "acceptable_first": [
+    "IfcOpenShell/IfcOpenShell"
+   ]
+  },
+  {
+   "sector_id": "s12",
+   "task": "大楼夏天制冷花钱太多",
+   "acceptable_first": [
+    "NatLabRockies/EnergyPlus"
+   ]
+  },
+  {
+   "sector_id": "s15",
+   "task": "货车装不满还绕远",
+   "acceptable_first": [
+    "google/or-tools",
+    "VROOM-Project/vroom"
+   ]
+  },
+  {
+   "sector_id": "s15",
+   "task": "库房里东西总对不上数",
+   "acceptable_first": [
+    "openboxes/openboxes"
+   ]
+  },
+  {
+   "sector_id": "s13",
+   "task": "估计国庆要卖多少月饼",
+   "acceptable_first": [
+    "Nixtla/statsforecast"
+   ]
+  },
+  {
+   "sector_id": "s16",
+   "task": "高铁班次能不能再加密",
+   "acceptable_first": [
+    "OpenRailAssociation/osrd"
+   ]
+  },
+  {
+   "sector_id": "s16",
+   "task": "飞机晚点规律",
+   "acceptable_first": [
+    "xoolive/traffic"
+   ]
+  },
+  {
+   "sector_id": "s17",
+   "task": "地里杂草和庄稼怎么分",
+   "acceptable_first": [
+    "Project-AgML/AgML",
+    "danforthcenter/plantcv"
+   ]
+  },
+  {
+   "sector_id": "s18",
+   "task": "明晚会不会不够电",
+   "acceptable_first": [
+    "OpenSTEF/openstef"
+   ]
+  },
+  {
+   "sector_id": "s20",
+   "task": "从卫星图看湖面变小没有",
+   "acceptable_first": [
+    "torchgeo/torchgeo"
+   ]
+  },
+  {
+   "sector_id": "s20",
+   "task": "一件衣服从生产到丢掉排多少碳",
+   "acceptable_first": [
+    "brightway-lca/brightway25"
+   ]
+  },
+  {
+   "sector_id": "s04",
+   "task": "片子上把病灶圈出来",
+   "acceptable_first": [
+    "Project-MONAI/MONAI",
+    "MIC-DKFZ/nnUNet"
+   ]
+  },
+  {
+   "sector_id": "s05",
+   "task": "这个化合物有没有毒",
+   "acceptable_first": [
+    "chemprop/chemprop",
+    "rdkit/rdkit"
+   ]
+  },
+  {
+   "sector_id": "s21",
+   "task": "帮客户起草一份遗嘱",
+   "acceptable_first": [
+    "jhpyle/docassemble"
+   ]
+  },
+  {
+   "sector_id": "s21",
+   "task": "供应商条款跟我们模板差在哪",
+   "acceptable_first": [
+    "Open-Source-Legal/OpenContracts"
+   ]
+  },
+  {
+   "sector_id": "s22",
+   "task": "上市公司年报数字核对",
+   "acceptable_first": [
+    "Arelle/Arelle"
+   ]
+  },
+  {
+   "sector_id": "s22",
+   "task": "收据拍照后自动填表",
+   "acceptable_first": [
+    "invoice-x/invoice2data"
+   ]
+  },
+  {
+   "sector_id": "s23",
+   "task": "筛人的模型会不会歧视女性",
+   "acceptable_first": [
+    "fairlearn/fairlearn"
+   ]
+  },
+  {
+   "sector_id": "s23",
+   "task": "新人报到手续",
+   "acceptable_first": [
+    "frappe/hrms"
+   ]
+  },
+  {
+   "sector_id": "s03",
+   "task": "地震来了要赔多少",
+   "acceptable_first": [
+    "OasisLMF/OasisLMF"
+   ]
+  },
+  {
+   "sector_id": "s01",
+   "task": "新开户的人有没有政治背景",
+   "acceptable_first": [
+    "opensanctions/opensanctions"
+   ]
+  },
+  {
+   "sector_id": "s24",
+   "task": "给老板做个业绩大屏",
+   "acceptable_first": [
+    "apache/superset"
+   ]
+  },
+  {
+   "sector_id": "s25",
+   "task": "个税起征点调高影响谁",
+   "acceptable_first": [
+    "openfisca/openfisca-core"
+   ]
+  },
+  {
+   "sector_id": "s26",
+   "task": "给读者发每周邮件",
+   "acceptable_first": [
+    "TryGhost/Ghost"
+   ]
+  },
+  {
+   "sector_id": "s31",
+   "task": "自己搭个5G实验网",
+   "acceptable_first": [
+    "open5gs/open5gs"
+   ]
+  }
+ ]
+}
