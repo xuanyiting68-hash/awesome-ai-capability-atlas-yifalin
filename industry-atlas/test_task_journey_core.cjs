@@ -70,6 +70,36 @@ test("research projects that mention the task move up and say why",()=>{
  const out=C.matchTask([row("a/generic","通用框架",80),row("b/doc","合同与文档解析",75)],"审核合同文档");
  assert.equal(out[0].repo,"b/doc");assert.deepEqual(out[0].taskWords,["合同","文档"]);assert.deepEqual(out[1].taskWords,[]);
 });
+const E=require("../mission-engine.js"),src=f=>JSON.parse(read("../data/"+f));
+const main={rows:src("curated.json"),meta:src("repo_metadata.json"),briefs:src("research_briefs.json")},extra={rows:src("industry_supplement.json"),meta:src("industry_supplement_metadata.json")};
+function search(role,task,sectorId){
+ const r=C.recognize({role,task,sectorId},data),q=C.researchQuery({sector:data.sectors.find(s=>s.id===r.sectorId),role,task});
+ return C.matchTask(C.rankResearch(E,q,E.inferScenario(q,C.researchArea(r.sectorId,r.intent)),main,extra),q,r.sectorId);
+}
+test("declared directory sizes equal the data, and the three directories stay separate",()=>{
+ assert.equal(data.tools.length,C.INDUSTRY_CANDIDATES);assert.equal(main.rows.length,C.RESEARCH_PROJECTS);assert.equal(extra.rows.length,C.INDUSTRY_SUPPLEMENT);
+ const all=search("","工厂设备维修","s09");assert.equal(all.length,C.RESEARCH_PROJECTS+C.INDUSTRY_SUPPLEMENT);assert.equal(new Set(all.map(r=>r.repo.toLowerCase())).size,all.length);
+ assert.equal(all.filter(r=>r.origin==="编辑精选").length,C.RESEARCH_PROJECTS);assert.equal(all.filter(r=>r.origin==="行业补充").length,C.INDUSTRY_SUPPLEMENT);
+ const topics=new Set(extra.rows.map(r=>r.topic));assert.deepEqual([...topics].sort(),[...E.PROFILES.industry.topics].sort());
+ assert.deepEqual([...new Set(Object.values(C.TOPICS_BY_SECTOR).flat())].sort(),[...topics].sort());
+ for(const id of Object.keys(C.TOPICS_BY_SECTOR))assert.ok(data.sectors.some(s=>s.id===id));
+});
+test("field tasks in under-covered industries rank matching projects first, never finance",()=>{
+ for(const [sector,task,repo] of [["s09","根据振动数据预测设备故障并安排维修","nasa/progpy"],["s09","用视觉识别产线产品表面缺陷","open-edge-platform/anomalib"],["s09","工厂生产排程优化","PyJobShop/PyJobShop"],["s10","车辆零部件故障数据分析","cantools/cantools"],["s11","建筑设计模型碰撞检查","IfcOpenShell/IfcOpenShell"],["s12","物业报修工单","Grashjs/cmms"],["s15","物流运输线路规划","google/or-tools"],["s16","城市路网拥堵仿真","eclipse-sumo/sumo"],["s17","农业病虫害影像识别","Project-AgML/AgML"],["s18","电网负荷预测","OpenSTEF/openstef"],["s19","矿山地质建模","gempy-project/gempy"],["s20","环境遥感影像监测","torchgeo/torchgeo"],["s04","医院影像分割","Project-MONAI/MONAI"],["s05","药物分子性质预测","chemprop/chemprop"]]){
+  const top=search("",task,sector).slice(0,3);assert.ok(top.some(r=>r.repo===repo),task+": "+top.map(r=>r.repo));
+  assert.ok(top.every(r=>r.topic!=="金融量化"),task);assert.ok(top[0].sectorMatch,task);
+ }
+});
+test("covered industries and office tasks keep their editorial projects on top",()=>{
+ assert.ok(search("量化研究员","量化金融因子回测","s02").slice(0,6).every(r=>r.topic==="金融量化"));
+ assert.ok(search("教师","中小学教师备课","s06").slice(0,6).every(r=>r.topic==="知识教育"));
+ assert.equal(search("","整理设备手册知识库","s09")[0].topic,"知识教育");
+ assert.notEqual(E.inferScenario("预测工厂设备故障"),"industry");
+});
+test("unverified maintenance dates are shown as missing, not guessed",()=>{
+ const rows=search("","工厂生产排程优化","s09"),unknown=Object.values(extra.meta.repositories).filter(m=>m.last_activity===null).map(m=>m.name);
+ assert.ok(unknown.length>0);for(const n of unknown)assert.ok(rows.find(r=>r.repo===n).blockers.some(b=>b.includes("维护快照缺失")),n);
+});
 test("all 64 workflows produce a plan with four gates and measurable criteria",()=>{
  assert.equal(data.workflows.length,64);
  for(const w of data.workflows){
@@ -91,7 +121,7 @@ test("gates cannot be skipped, rejected gates stop, criteria guard the last gate
  C.setItem(p,1,"pending");assert.ok(p.items.slice(1).every(x=>x.state==="pending"));
 });
 test("export keeps the two directories apart and never invents targets",()=>{
- const p=C.buildPlan({selection:C.resolveHandoff(input,data),skillDocs:docs,research:[{repo:"a/b",url:"https://github.com/a/b",license:"MIT",blockers:["未审查"],method:"规则检索"}]}),md=C.toMarkdown(p);
- assert.match(md,/114 个行业候选/);assert.match(md,/133 个研究目录项目/);assert.match(md,/待负责人填写/);assert.match(md,/没有执行任何第三方工具/);
+ const p=C.buildPlan({selection:C.resolveHandoff(input,data),skillDocs:docs,research:[{repo:"a/b",origin:"行业补充",url:"https://github.com/a/b",license:"MIT",blockers:["未审查"],method:"规则检索"}]}),md=C.toMarkdown(p);
+ assert.match(md,/114 个行业候选/);assert.match(md,/133 个研究目录项目/);assert.match(md,/41 个行业补充项目/);assert.match(md,/来源：行业补充/);assert.match(md,/待负责人填写/);assert.match(md,/没有执行任何第三方工具/);
  assert.throws(()=>C.buildPlan({selection:C.resolveHandoff(input,data),skillDocs:docs,research:Array(4).fill({})}));
 });

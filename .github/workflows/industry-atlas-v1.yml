@@ -4,6 +4,7 @@ on:
     paths:
       - 'industry-atlas/**'
       - 'mission-engine.js'
+      - 'data/industry_supplement*.json'
       - 'semantic-core.js'
       - 'semantic-worker.js'
       - '.github/workflows/industry-atlas-v1.yml'

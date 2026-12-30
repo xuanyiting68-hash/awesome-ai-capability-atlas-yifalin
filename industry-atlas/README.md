@@ -234,3 +234,21 @@ User-facing improvements:
 - `advisor_v181_template.html`, `build_advisor_v181.py`, `advisor_v181.html`, `check_advisor_v181.py` augment the same source review page with Git tree fingerprints, selected manifest/lockfile links, two source `SECURITY.md` links, explicit 0 SBOM/0 CVE scans/0 security approvals, and "selected dependency file not observed" filter. Full scoped copy includes file URLs and SHA and never asserts vendor security or genuine license clearance. True desktop 1440px and mobile 390px Chromium tests verify the links, honest empty observation, filters, source isolation and no external egress.
 - Original `start.html` and `intelligence.html` on this research branch point to V1.8.1 while V1.8.0 and older advisors remain archived. **No catalog promotion, merge, production deployment, installed software, access to sensitive data, paid models or security claims.**
 - Next gates remain: independent complete SBOM and SCA/CVE source using pinned versions, transitive dependency license assessment, threat-model reviews for regulated sectors, upstream evidence refresh from bounded observation runs, signed human/Owner approval and authorised production release. **Draft PR / MERGE HOLD / DEPLOY HOLD / USD0.**
+
+## 行业补充项目（2026-12-30）
+
+原 133 个研究目录项目里，32 个行业只有 4 个有直接对应的项目（证券、基础教育、营销、IT），制造、能源、农业、医疗等 28 个行业没有。`data/industry_supplement.json` 补充 41 个真实开源项目，任务方案页把它们单独标为“行业补充”。
+
+| 数据 | 数量 | 变化 |
+|---|---|---|
+| 行业候选（`advisor_v16_data.json`） | 114 | 不变 |
+| 研究目录编辑精选（`data/curated.json`） | 133 | 不变 |
+| 行业补充（`data/industry_supplement.json`） | 41 | 新增 |
+
+- 分布：工业制造 8、汽车与交通 5、物流仓储 4、能源电力 4、建筑与物业 4、农业种植 3、环境与矿业 6、医疗与制药 7。
+- **为什么单独存放**：`data/curated.json` 的哈希绑定在已发布的真实模型运行记录（`data/agent_runtime_public_case_v20.json`）里。直接改它，就要重新真实运行一次，不能只改哈希。
+- 字段与 `curated.json` 相同。`score` 为 `null`，因为没有评分依据。所有项目均未做安全审计和许可证审查，也没有安装或运行。
+- `data/industry_supplement_metadata.json` 记录每个项目的核实日期和依据：GitHub 仓库页、提交记录、PyPI、npm 或项目博客。查不到维护日期的写 `null`，页面显示“维护快照缺失”。
+- 这些数字由 `scripts/test_industry_supplement.py` 和 `test_task_journey_core.cjs` 与实际数据核对。
+- 主站的方案匹配和独立语义检索页仍只使用 133 个编辑精选。
+- 仍没有对口项目的行业包括法律、人力资源、会计审计、咨询、政务、媒体和电信等。

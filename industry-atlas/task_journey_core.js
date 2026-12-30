@@ -15,7 +15,7 @@ const SECTOR_HINTS={s01:['银行','信贷','反洗钱','kYC','bank','banking','c
 const DOMAIN_HINTS={'s16-d03':['民航','飞机','机场','航空维修','机务'], 's29-d01':['中餐厅','餐厅经营','餐饮经营','订位','预订','预定'],'s02-d01':['quant research','factor research','factor backtest','quantitative research','backtest'],'s02-d03':['portfolio management','asset allocation'],'s21-d01':['contract review','contract analysis','reviewing contracts'],'s09-d02':['predictive maintenance','equipment repair'],'s06-d01':['lesson planning','prepare lessons'],'s29-d02':['hotel revenue','hotel customer service'],'s30-d01':['code review','software developer'],'s04-d01':['clinical note','medical records']};
 const NONDOMAIN=new Set(['ai','agent','自动化','数据','金融','研究','量化','培训','技术','服务','管理','领域','技能','工具','平台','审核','客户服务','运营','协同','安全','资料','信息管理']);
 /* ---- end mirror ---- */
-const INDUSTRY_CANDIDATES=114,RESEARCH_PROJECTS=133;
+const INDUSTRY_CANDIDATES=114,RESEARCH_PROJECTS=133,INDUSTRY_SUPPLEMENT=41;
 const LIMITS={task:240,role:30,tools:5,skills:3,research:3,ttlMs:10*60*1000,skewMs:5000};
 const HANDOFF_KEY="atlas_task_handoff_v1";
 const PAGES=["solution","journey"];
@@ -200,18 +200,49 @@ function resolveHandoff(p,data){
  return {role:p.role,task:p.task,domain,intent,workflow,tools,skills,sector:data.sectors.find(s=>s.id===p.sectorId)};
 }
 
-/* ---------- research directory query (133 projects, mission-engine scenario ids) ---------- */
+/* ---------- research directory query (133 editorial + 41 industry supplement, mission-engine scenario ids) ---------- */
 const AREA_BY_SECTOR={s01:"finance",s02:"finance",s03:"finance",s22:"finance",s06:"education",s07:"education",s08:"education"};
 const AREA_BY_INTENT={sales:"growth",support:"growth",content:"content",design:"content",automation:"engineering",coding:"engineering",security:"governance",risk:"governance",legal:"governance",knowledge:"education",learning:"education",documents:"education",research:"education"};
-function researchArea(sectorId,intent){return AREA_BY_SECTOR[sectorId]||AREA_BY_INTENT[intent]||"auto"}
+/* Topics of data/industry_supplement.json that belong to each industry. */
+const TOPICS_BY_SECTOR={s04:["医疗与制药"],s05:["医疗与制药"],s09:["工业制造"],s10:["汽车与交通","工业制造"],s11:["建筑与物业"],s12:["建筑与物业"],s13:["物流仓储"],s15:["物流仓储"],s16:["汽车与交通","物流仓储"],s17:["农业种植"],s18:["能源电力"],s19:["环境与矿业"],s20:["环境与矿业"]};
+const FIELD_INTENTS=new Set(["forecast","maintenance","vision","simulation","supply","geo","clinical"]),IT_SECTORS=new Set(["s30","s31"]);
+/* Shared office-type tasks keep their own direction in every industry; "research" is also the fallback for an unrecognised task. */
+function researchArea(sectorId,intent){
+ if(AREA_BY_SECTOR[sectorId])return AREA_BY_SECTOR[sectorId];
+ if(IT_SECTORS.has(sectorId)&&FIELD_INTENTS.has(intent))return "engineering";
+ if(FIELD_INTENTS.has(intent))return "industry";
+ if(TOPICS_BY_SECTOR[sectorId]&&(intent==="research"||!AREA_BY_INTENT[intent]))return "industry";
+ return AREA_BY_INTENT[intent]||"auto";
+}
 function researchQuery(x){return [x.sector.name,x.role,x.task].filter(Boolean).join("，").slice(0,280)}
 
 /* The shared engine splits on spaces, so Chinese task words rarely count there. Projects whose own
  description contains a word from the task move up; the matched words are shown as the reason. */
-function matchTask(ranked,task){
- const words=[...new Set(Object.values(TERMS).flat())].filter(w=>termPresent(task,w));
- return ranked.map((r,i)=>{const text=[r.repo,r.description,r.useCase].join(" ");return {...r,i,taskWords:words.filter(w=>termPresent(text,w))}})
-  .sort((a,b)=>(b.fit+b.taskWords.length*12)-(a.fit+a.taskWords.length*12)||a.i-b.i).map(({i,...r})=>r);
+function matchTask(ranked,task,sectorId=""){
+ const words=[...new Set(Object.values(TERMS).flat())].filter(w=>termPresent(task,w)),topics=TOPICS_BY_SECTOR[sectorId]||[];
+ return ranked.map((r,i)=>{const text=[r.repo,r.description,r.useCase].join(" "),hits=words.filter(w=>termPresent(text,w));
+   const phrases=sharedFragments(task,text).filter(f=>!hits.some(w=>w.includes(f)));
+   return {...r,i,taskWords:[...hits.filter(w=>!phrases.some(f=>f.includes(w))),...phrases],sectorMatch:topics.includes(r.topic)}})
+  .sort((a,b)=>rankScore(b)-rankScore(a)||a.i-b.i).map(({i,...r})=>r);
+}
+/* A longer shared phrase ("电网负荷预测") is stronger evidence than a two-character word; one phrase counts at most three times. */
+const wordWeight=w=>/^[\u4e00-\u9fff]+$/.test(w)?Math.min(3,Math.max(1,Math.floor(w.length/2))):1;
+const rankScore=r=>r.fit+r.taskWords.reduce((n,w)=>n+wordWeight(w)*12,0)+(r.sectorMatch?30:0);
+/* Chinese phrases of two or more characters found in both texts, longest first, so "振动" or "病虫害" count without a word list. */
+function sharedFragments(task,text){
+ const out=[];
+ for(const run of String(task).replace(/[与和及的并或]/g," ").match(/[\u4e00-\u9fff]{2,}/g)||[])for(let i=0;i<run.length-1;){
+  let n=0;while(i+n<run.length&&text.includes(run.slice(i,i+n+1)))n++;
+  if(n>=2){const f=run.slice(i,i+n);if(!out.includes(f))out.push(f);i+=n}else i++;
+ }
+ return out.filter(f=>!out.some(g=>g!==f&&g.includes(f)));
+}
+/* The two parts keep their own metadata snapshot and origin label; each is ranked against its own date. */
+function rankResearch(engine,query,scenario,main,extra){
+ const activity=Object.fromEntries(Object.entries(extra.meta.repositories).map(([k,v])=>[k,{...v,last_push:v.last_activity}]));
+ return [...engine.rank(query,scenario,main.rows,main.meta,main.briefs).map(r=>({...r,origin:"编辑精选"})),
+  ...engine.rank(query,scenario,extra.rows,{...extra.meta,repositories:activity},null).map(r=>({...r,origin:"行业补充"}))]
+  .sort((a,b)=>b.fit-a.fit||b.evidence.total-a.evidence.total||a.repo.localeCompare(b.repo));
 }
 
 /* ---------- plan ---------- */
@@ -259,7 +290,7 @@ function buildPlan({selection,research=[],skillDocs={},metadataTime=null}){
  return {version:"1.8.2",status:"PLAN_NOT_EXECUTED",task:x.task,role:x.role,sector:x.sector.name,domain:x.domain.name,intent:x.intent.name,
   workflow:{id:w.id,title:w.title,riskTier:w.risk_tier,crossIndustry:w.industry_id!==x.sector.id},items,criteria,
   industryCandidates:x.tools.map(t=>({id:t.id,name:t.name,url:t.url,type:t.type})),
-  researchProjects:research.map(r=>({repo:r.repo,url:r.url,license:r.license,blockers:r.blockers,method:r.method})),
+  researchProjects:research.map(r=>({repo:r.repo,origin:r.origin||"编辑精选",url:r.url,license:r.license,blockers:r.blockers,method:r.method})),
   skills:x.skills.map(s=>({id:s.id,name:s.name,steps:skillDocs[s.id]?.steps||[],inputs:skillDocs[s.id]?.inputs||"",deliverable:skillDocs[s.id]?.deliverable||""})),
   metadataTime,thirdPartyExecuted:false};
 }
@@ -301,11 +332,11 @@ function toMarkdown(plan){
  const cell=s=>flat(s).replace(/\|/g,"\\|");
  for(const c of plan.criteria)out.push("| "+cell(c.text)+" | "+cell(c.source)+" | "+(c.measured?cell(c.target)||"待负责人填写":"—")+" | "+(c.met?"是":"否")+" |");
  out.push("","## 行业候选工具（来自 "+INDUSTRY_CANDIDATES+" 个行业候选）","",...(plan.industryCandidates.length?plan.industryCandidates.map(t=>"- "+t.name+"（"+t.type+"）<"+t.url+">"):["- 未选择"]));
- out.push("","## 研究目录项目（来自 "+RESEARCH_PROJECTS+" 个研究目录项目）","",...(plan.researchProjects.length?plan.researchProjects.map(r=>"- "+r.repo+" <"+r.url+">；许可证快照："+r.license+"；排序方式："+r.method+"；未决事项："+r.blockers.join("、")):["- 未选择"]));
+ out.push("","## 研究目录项目（来自 "+RESEARCH_PROJECTS+" 个研究目录项目和 "+INDUSTRY_SUPPLEMENT+" 个行业补充项目）","",...(plan.researchProjects.length?plan.researchProjects.map(r=>"- "+r.repo+" <"+r.url+">；来源："+r.origin+"；许可证快照："+r.license+"；排序方式："+r.method+"；未决事项："+r.blockers.join("、")):["- 未选择"]));
  out.push("","## 第一方 Skill 模板（仅供阅读，不会自动执行）","");
  for(const s of plan.skills)out.push("- **"+s.name+"**：授权输入："+(s.inputs||"见模板")+"；交付物："+(s.deliverable||"见模板"));
  return out.join("\n")+"\n";
 }
-return {INDUSTRY_CANDIDATES,RESEARCH_PROJECTS,LIMITS,HANDOFF_KEY,SKILL_TEMPLATES,TERMS,SECTOR_HINTS,DOMAIN_HINTS,NONDOMAIN,detectIntent,rankDomains,recognize,recommendTools,recommendThirdPartySkills,recommendSkills,recommendWorkflows,
+return {INDUSTRY_CANDIDATES,RESEARCH_PROJECTS,INDUSTRY_SUPPLEMENT,TOPICS_BY_SECTOR,rankResearch,LIMITS,HANDOFF_KEY,SKILL_TEMPLATES,TERMS,SECTOR_HINTS,DOMAIN_HINTS,NONDOMAIN,detectIntent,rankDomains,recognize,recommendTools,recommendThirdPartySkills,recommendSkills,recommendWorkflows,
  screenSensitive,writeHandoff,takeHandoff,resolveHandoff,researchArea,researchQuery,matchTask,parseSkill,buildPlan,openIndex,setItem,setCriterion,criteriaReady,planState,toMarkdown};
 });

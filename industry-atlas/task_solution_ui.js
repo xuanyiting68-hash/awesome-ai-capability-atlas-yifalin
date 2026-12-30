@@ -3,7 +3,7 @@
 const C=window.AtlasTaskJourney,M=window.AtlasMissionEngine,S=window.AtlasSemantic,$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const link=(url,text)=>{const a=el("a",text);if(/^https:\/\//.test(url)){a.href=url;a.target="_blank";a.rel="noopener noreferrer"}return a};
-let handoff,x,curated,meta,briefs,ranked=[],shown=[],method="",picks=new Map(),plan=null,worker=null,runId=0;
+let handoff,x,curated,meta,briefs,extra,extraMeta,ranked=[],shown=[],method="",picks=new Map(),plan=null,worker=null,runId=0;
 const say=t=>{$("status").textContent=t};
 function fail(reason){$("emptyReason").textContent=reason;$("empty").hidden=false;$("work").hidden=true}
 
@@ -12,8 +12,8 @@ if(!handoff){fail("任务只能带入一次。直接打开或刷新本页时，�
 try{
  if(!M||!S)throw Error("检索组件缺失");
  const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error("目录读取失败（"+r.status+"）");return r.json()};
- let atlas;[atlas,curated,meta,briefs]=await Promise.all(["advisor_v16_data.json","../data/curated.json","../data/repo_metadata.json","../data/research_briefs.json"].map(get));
- if(atlas.tools.length!==C.INDUSTRY_CANDIDATES||curated.length!==C.RESEARCH_PROJECTS)throw Error("目录数量不符");
+ let atlas;[atlas,curated,meta,briefs,extra,extraMeta]=await Promise.all(["advisor_v16_data.json","../data/curated.json","../data/repo_metadata.json","../data/research_briefs.json","../data/industry_supplement.json","../data/industry_supplement_metadata.json"].map(get));
+ if(atlas.tools.length!==C.INDUSTRY_CANDIDATES||curated.length!==C.RESEARCH_PROJECTS||extra.length!==C.INDUSTRY_SUPPLEMENT)throw Error("目录数量不符");
  x=C.resolveHandoff(handoff,atlas);
 }catch(e){fail("无法继续："+e.message+"。");return}
 
@@ -33,8 +33,8 @@ function readQuery(){
 }
 function ruleSearch(){
  const q=readQuery();if(q===null)return null;
- ranked=C.matchTask(M.rank(q,M.inferScenario(q,$("area").value),curated,meta,briefs),q);
- shown=ranked.slice(0,12).map(r=>({repo:r.repo,cosine:null}));method="规则检索";render();say("已从 "+curated.length+" 个研究项目中完成规则检索，未下载模型。"+(shown.some(r=>ranked.find(y=>y.repo===r.repo).taskWords.length)?"":"没有项目的简介直接提到你的任务，以下只按业务方向排序，可以都不选。"));return q;
+ ranked=C.matchTask(C.rankResearch(M,q,M.inferScenario(q,$("area").value),{rows:curated,meta,briefs},{rows:extra,meta:extraMeta}),q,x.sector.id);
+ shown=ranked.slice(0,12).map(r=>({repo:r.repo,cosine:null}));method="规则检索";render();say("已从 "+curated.length+" 个研究目录项目和 "+extra.length+" 个行业补充项目中完成规则检索，未下载模型。"+(shown.some(r=>ranked.find(y=>y.repo===r.repo).taskWords.length)?"":"没有项目的简介直接提到你的任务，以下只按业务方向排序，可以都不选。"));return q;
 }
 function render(){
  $("method").textContent="当前排序："+(method==="规则检索"?"规则检索（默认）":"本地 E5 语义重排。相似度只表示文字接近程度，不代表质量、安全或许可。");
@@ -42,11 +42,11 @@ function render(){
  $("results").replaceChildren(...shown.map(s=>{
   const r=byRepo.get(s.repo),card=el("div",undefined,"card"),label=el("label",undefined,"pick"),box=el("input");card.dataset.repo=r.repo;
   box.type="checkbox";box.checked=picks.has(r.repo);label.append(box,el("span",r.repo));card.classList.toggle("on",box.checked);
-  card.append(label,el("p",r.description||r.useCase),el("p",s.cosine===null?(r.taskWords.length?"命中任务词："+r.taskWords.join("、")+"。":"未直接命中任务词。")+"规则匹配分 "+r.fit+"："+r.reasons.join("；"):"语义相似度 "+s.cosine.toFixed(3)),el("p","许可证快照："+r.evidence.license+"。"+r.blockers.join("；")));
+  card.append(label,el("p","来源："+r.origin+(r.sectorMatch?"，属于你的行业":"")),el("p",r.description||r.useCase),r.origin==="行业补充"?el("p","用途："+r.useCase):"",el("p",s.cosine===null?(r.taskWords.length?"命中任务词："+r.taskWords.join("、")+"。":"未直接命中任务词。")+"规则匹配分 "+r.fit+"："+r.reasons.join("；"):"语义相似度 "+s.cosine.toFixed(3)),el("p","许可证快照："+r.evidence.license+"。"+r.blockers.join("；")));
   if(industryUrls.has(norm(r.url)))card.append(el("p","你已从行业候选中选过同一项目。"));card.append(link(r.url,"查看仓库"));
   box.addEventListener("change",()=>{
    if(box.checked&&picks.size>=C.LIMITS.research){box.checked=false;say("最多选择 "+C.LIMITS.research+" 个研究项目，请先取消一个。");return}
-   box.checked?picks.set(r.repo,{repo:r.repo,url:r.url,license:r.evidence.license,blockers:r.blockers,method}):picks.delete(r.repo);
+   box.checked?picks.set(r.repo,{repo:r.repo,origin:r.origin,url:r.url,license:r.evidence.license,blockers:r.blockers,method}):picks.delete(r.repo);
    card.classList.toggle("on",box.checked);say("已选 "+picks.size+" 个研究项目"+(picks.size?"："+[...picks.keys()].join("、"):"")+"。");markStale();
   });
   return card;
@@ -104,7 +104,7 @@ function renderPlan(){
   box.type="checkbox";box.id="met-"+c.id;box.checked=c.met;box.disabled=c.measured&&!c.target.trim();box.addEventListener("change",()=>act(()=>C.setCriterion(plan,c.id,{met:box.checked}),box.id));
   label.append(box,el("span","已达标"));row.append(label);return row;
  }));
- const list=(id,rows)=>$(id).replaceChildren(...(rows.length?rows.map(r=>{const li=el("li");li.append(link(r.url,r.name||r.repo));return li}):[el("li","未选择")]));
+ const list=(id,rows)=>$(id).replaceChildren(...(rows.length?rows.map(r=>{const li=el("li");li.append(link(r.url,r.name||r.repo),r.origin?"（"+r.origin+"）":"");return li}):[el("li","未选择")]));
  list("planTools",plan.industryCandidates);list("planResearch",plan.researchProjects);
 }
 $("generate").addEventListener("click",async()=>{

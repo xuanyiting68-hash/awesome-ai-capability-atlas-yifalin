@@ -33,6 +33,13 @@ const PROFILES={
  ["验证证据","测试不可信输入、越权和隐私泄漏","负向测试记录和审计样本"],
  ["上线门禁","正式安全/许可证审查与独立签字","未完成项目清单与拒绝条件"]]}
 };
+/* Selectable only by an explicit choice: the 133 editorial records hold no matching projects, so
+ inferScenario never picks it. Used with data/industry_supplement.json by the task journey. */
+PROFILES.industry={name:"实体行业与现场",explicitOnly:true,keywords:["设备","维修","故障","产线","质检","排程","仓储","库存","物流","线路","电网","负荷","能耗","光伏","建筑","bim","物业","种植","病虫害","遥感","地质","矿山","车辆","交通","铁路","影像","病历","制药","分子","仿真"],topics:["工业制造","汽车与交通","物流仓储","能源电力","建筑与物业","农业种植","环境与矿业","医疗与制药"],types:["tool","project","framework"],stages:[
+ ["现场问题与边界","确认业务场景、数据授权和不得触碰的控制系统","问题定义与数据授权清单"],
+ ["离线数据试验","用历史或脱敏数据建立人工基线，只读不控制","基线与离线对比记录"],
+ ["专业复核","由工程师、医生等专业人员检查误报、漏报和失效场景","复核记录与失败样例"],
+ ["现场门禁","独立完成安全、许可证和停用条件审批","审批清单与回退方案"]]};
 const PRIORITY={S:9,A:5,B:2};
 function norm(s){return String(s||"").normalize("NFKC").toLowerCase().trim()}
 function tokens(s){return norm(s).split(/[\s,，。;；:：/\\|()（）\-]+/u).filter(x=>x.length>=2).slice(0,35)}
@@ -40,7 +47,7 @@ function unique(x){return [...new Set(x)]}
 function inferScenario(query,selected){
  if(selected&&selected!=="auto"&&PROFILES[selected])return selected;
  const q=norm(query),parts=tokens(q);
- const scores=Object.entries(PROFILES).map(([key,p])=>{
+ const scores=Object.entries(PROFILES).filter(([,p])=>!p.explicitOnly).map(([key,p])=>{
   const hit=p.keywords.reduce((n,word)=>n+(q.includes(norm(word))?(word.length>2?4:2):0),0);
   return {key,score:hit+parts.reduce((n,t)=>n+(p.keywords.some(word=>norm(word)===t)?2:0),0)};
  }).sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key));

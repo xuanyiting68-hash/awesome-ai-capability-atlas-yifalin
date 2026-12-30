@@ -106,6 +106,7 @@ try:
             assert NOTE in page.evaluate("localStorage.getItem('yifalin-industry-v16')")
             assert TASK in page.locator("#confirmed").inner_text() and TASK in page.locator("#query").input_value()
             assert "133 个研究目录项目" in page.locator("#work").inner_text()
+            assert "41 个行业补充项目" in page.locator("#work").inner_text()
             # Rules by default; no worker before consent plus click.
             worker=lambda:[u for u,_ in log["requests"] if u.endswith("semantic-worker.js")]
             assert "规则检索" in page.locator("#method").inner_text() and page.locator("#results .card").count()==12
@@ -167,6 +168,22 @@ try:
                 assert not body and "供应商" not in unquote(url) and "?" not in url,url
             assert not log["errors"],log["errors"]
             context.close()
+        # A manufacturing task gets supplement projects, labelled apart from the editorial ones.
+        for width,height in ((1440,900),(390,844)):
+            context,page,log=session(browser,width,height)
+            page.goto(base+"task_journey.html"); page.wait_for_selector("#analyze:enabled")
+            fill(page,"设备工程师","根据振动数据预测设备故障并安排维修","s09")
+            page.locator("#handoff").click(); page.wait_for_selector("#results .card")
+            assert page.locator("#area").input_value()=="industry"
+            first=page.locator("#results .card").first
+            assert first.get_attribute("data-repo")=="nasa/progpy"
+            assert "来源：行业补充" in first.inner_text() and "属于你的行业" in first.inner_text()
+            assert "金融" not in first.inner_text()
+            first.locator("input").check(); page.locator("#generate").click(); page.wait_for_selector("#items li")
+            assert "nasa/progpy（行业补充）" in page.locator("#planResearch").inner_text()
+            no_overflow(page,f"industry {width}"); shot(page,f"industry-{width}")
+            assert not log["errors"],log["errors"]
+            context.close()
         # Expired or tampered entries are refused and removed.
         for change in ("p.created-=11*60*1000","p.note='x'","p.toolIds=['t999']"):
             context,page,log=session(browser,1440,900)
@@ -179,4 +196,4 @@ try:
         browser.close()
 finally:
     server.shutdown()
-print("PASS task journey 1440/390: recognition, 114/133 separation, one-time same-tab handoff, clean URLs, opt-in model (stubbed), gated plan, export, 0 outbound requests")
+print("PASS task journey 1440/390: recognition, 114/133/41 separation, one-time same-tab handoff, clean URLs, opt-in model (stubbed), gated plan, export, 0 outbound requests")
