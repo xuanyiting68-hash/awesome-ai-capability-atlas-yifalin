@@ -122,6 +122,13 @@ if(returned){
   if(analyze()){sel={domainId:returned.domainId,intent:returned.intent};fillDomains(returned.sectorId);$("intent").value=returned.intent;recommend(returned);$("customize").open=true;say("已带回原任务和选择，可以直接修改。")}
  }catch(e){returnError=e.message}
 }
+/* A plan is listed here only if the user chose to keep it on this device. */
+try{
+ const kept=AtlasSavedPlan.read(localStorage);
+ if(kept){$("savedText").textContent="这台设备上有一份你保存的方案（"+new Date(kept.saved).toLocaleString("zh-CN",{dateStyle:"medium",timeStyle:"short"})+"）。";$("savedBox").hidden=false}
+}catch(e){if(e.name!=="SecurityError"){$("savedText").textContent="这台设备上保存的方案读不出来："+e.message+"。";$("resume").hidden=true;$("savedBox").hidden=false}}
+$("resume").addEventListener("click",()=>location.assign("task_solution.html"));
+$("dropSaved").addEventListener("click",()=>{try{AtlasSavedPlan.clear(localStorage);$("savedBox").hidden=true;say("已从本机清除。")}catch{say("浏览器不允许清除，请在浏览器设置里清除本站数据。")}});
 /* start.html links to an example by its fixed id; the user's own words never go into the address. */
 const example=!returned&&EXAMPLES.find(b=>"#"+b.id===location.hash);
 if(location.hash)history.replaceState(null,"",location.pathname);

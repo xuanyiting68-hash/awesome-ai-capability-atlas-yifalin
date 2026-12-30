@@ -94,8 +94,9 @@ jobs:
           python check_advisor_v180.py
           python check_advisor_v181.py
           python check_start_task_first.py
-          node --test test_task_journey_core.cjs
+          node --test test_task_journey_core.cjs test_task_saved.cjs
           python check_task_journey.py
           python check_newcomer_path.py
+          python check_saved_plan.py
           python check_news.py
           python check_intelligence_ui.py

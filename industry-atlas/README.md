@@ -262,6 +262,7 @@ User-facing improvements:
 - 工具、Skills 和工作流默认已配好，自选部分收在折叠区。研究项目先显示 3 个。原有功能、四个人工审核节点、验收条件和 E5 授权都保留。
 - `start.html` 的例子链接只带固定编号（如 `#ex-contract`），打开后立即从地址栏清除，不含用户输入。
 - `check_newcomer_path.py` 只跟着指引点击，从首页走到方案审核通过，并核对五个例子的识别结果。
+- 方案页的「保存在本机」默认关闭，用户点击后才写入 `localStorage`（`atlas_saved_plan_v1`，只留一份）：任务、所选编号、进度和目标值。沿用敏感内容拦截，恢复时按审核规则重放进度，改动过的记录不能跳过人工审核；可一键清除，30 天未更新则在下次打开时删除。逻辑在 `task_saved.js`，由 `test_task_saved.cjs` 和 `check_saved_plan.py` 核对。
 
 ## 每日行业资讯与政策（news.html）
 
