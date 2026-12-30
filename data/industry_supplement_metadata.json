@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-30T15:00:00+00:00",
-  "source": "Public GitHub repository pages (cached copies, date per record) and PyPI / npm release metadata; not the GitHub REST API",
+  "generated_at_utc": "2026-12-30T15:20:00+00:00",
+  "source": "Public GitHub repository pages (cached copies, date per record) and PyPI / npm / Packagist release metadata; not the GitHub REST API",
   "disclaimer": "last_activity is a commit, package release or project blog release date, as stated in last_activity_basis. null means not verified, not inactive. Stars are the rounded page figure. License is an indicator, not commercial clearance.",
-  "coverage_count": 41,
-  "expected_count": 41,
+  "coverage_count": 68,
+  "expected_count": 68,
   "repositories": {
     "apache/plc4x": {
       "name": "apache/plc4x",
@@ -15,6 +15,26 @@
       "last_activity": "2026-10-15",
       "last_activity_basis": "github-commit"
     },
+    "apache/superset": {
+      "name": "apache/superset",
+      "github_url": "https://github.com/apache/superset",
+      "license_spdx": "Apache-2.0",
+      "archived": false,
+      "stars_displayed": "75.4k",
+      "github_page_retrieved": "2026-11-04",
+      "last_activity": "2026-05-13",
+      "last_activity_basis": "pypi-release"
+    },
+    "arelle/arelle": {
+      "name": "Arelle/Arelle",
+      "github_url": "https://github.com/Arelle/Arelle",
+      "license_spdx": "Apache-2.0",
+      "archived": false,
+      "stars_displayed": "266",
+      "github_page_retrieved": "2026-12-10",
+      "last_activity": "2026-12-17",
+      "last_activity_basis": "pypi-release"
+    },
     "autowarefoundation/autoware": {
       "name": "autowarefoundation/autoware",
       "github_url": "https://github.com/autowarefoundation/autoware",
@@ -24,6 +44,26 @@
       "github_page_retrieved": "2026-12-21",
       "last_activity": null,
       "last_activity_basis": null
+    },
+    "beancount/beancount": {
+      "name": "beancount/beancount",
+      "github_url": "https://github.com/beancount/beancount",
+      "license_spdx": "GPL-2.0",
+      "archived": false,
+      "stars_displayed": "6.3k",
+      "github_page_retrieved": "2026-12-11",
+      "last_activity": "2026-05-05",
+      "last_activity_basis": "pypi-release"
+    },
+    "bellingcat/auto-archiver": {
+      "name": "bellingcat/auto-archiver",
+      "github_url": "https://github.com/bellingcat/auto-archiver",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "1.2k",
+      "github_page_retrieved": "2026-12-17",
+      "last_activity": "2026-12-28",
+      "last_activity_basis": "pypi-release"
     },
     "brightway-lca/brightway25": {
       "name": "brightway-lca/brightway25",
@@ -45,6 +85,16 @@
       "last_activity": "2026-12-14",
       "last_activity_basis": "pypi-release"
     },
+    "casact/chainladder-python": {
+      "name": "casact/chainladder-python",
+      "github_url": "https://github.com/casact/chainladder-python",
+      "license_spdx": "MPL-2.0",
+      "archived": null,
+      "stars_displayed": null,
+      "github_page_retrieved": null,
+      "last_activity": "2026-09-15",
+      "last_activity_basis": "pypi-release"
+    },
     "chemprop/chemprop": {
       "name": "chemprop/chemprop",
       "github_url": "https://github.com/chemprop/chemprop",
@@ -53,6 +103,16 @@
       "stars_displayed": "2.5k",
       "github_page_retrieved": "2026-10-26",
       "last_activity": "2026-08-04",
+      "last_activity_basis": "pypi-release"
+    },
+    "ckan/ckan": {
+      "name": "ckan/ckan",
+      "github_url": "https://github.com/ckan/ckan",
+      "license_spdx": "AGPL-3.0",
+      "archived": false,
+      "stars_displayed": "5.1k",
+      "github_page_retrieved": null,
+      "last_activity": "2026-12-16",
       "last_activity_basis": "pypi-release"
     },
     "climada-project/climada_python": {
@@ -105,6 +165,16 @@
       "last_activity": "2026-12-19",
       "last_activity_basis": "pypi-release"
     },
+    "fairlearn/fairlearn": {
+      "name": "fairlearn/fairlearn",
+      "github_url": "https://github.com/fairlearn/fairlearn",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "2.3k",
+      "github_page_retrieved": "2026-12-22",
+      "last_activity": "2026-12-22",
+      "last_activity_basis": "pypi-release"
+    },
     "farmos/farmos": {
       "name": "farmOS/farmOS",
       "github_url": "https://github.com/farmOS/farmOS",
@@ -113,6 +183,26 @@
       "stars_displayed": "1.4k",
       "github_page_retrieved": "2026-10-30",
       "last_activity": "2026-10-19",
+      "last_activity_basis": "github-commit"
+    },
+    "frappe/erpnext": {
+      "name": "frappe/erpnext",
+      "github_url": "https://github.com/frappe/erpnext",
+      "license_spdx": "GPL-3.0",
+      "archived": false,
+      "stars_displayed": "40.8k",
+      "github_page_retrieved": "2026-10-30",
+      "last_activity": "2026-11-02",
+      "last_activity_basis": "github-commit"
+    },
+    "frappe/hrms": {
+      "name": "frappe/hrms",
+      "github_url": "https://github.com/frappe/hrms",
+      "license_spdx": "GPL-3.0",
+      "archived": false,
+      "stars_displayed": "9.2k",
+      "github_page_retrieved": "2026-12-05",
+      "last_activity": "2026-11-10",
       "last_activity_basis": "github-commit"
     },
     "freecad/freecad": {
@@ -125,6 +215,26 @@
       "last_activity": "2026-07-23",
       "last_activity_basis": "project-blog-release"
     },
+    "freelawproject/courtlistener": {
+      "name": "freelawproject/courtlistener",
+      "github_url": "https://github.com/freelawproject/courtlistener",
+      "license_spdx": "AGPL-3.0",
+      "archived": false,
+      "stars_displayed": "1.1k",
+      "github_page_retrieved": "2026-12-04",
+      "last_activity": null,
+      "last_activity_basis": null
+    },
+    "freelawproject/eyecite": {
+      "name": "freelawproject/eyecite",
+      "github_url": "https://github.com/freelawproject/eyecite",
+      "license_spdx": "BSD-2-Clause",
+      "archived": null,
+      "stars_displayed": null,
+      "github_page_retrieved": null,
+      "last_activity": "2026-07-01",
+      "last_activity_basis": "pypi-release"
+    },
     "frepple/frepple": {
       "name": "frePPLe/frepple",
       "github_url": "https://github.com/frePPLe/frepple",
@@ -134,6 +244,16 @@
       "github_page_retrieved": "2026-10-22",
       "last_activity": null,
       "last_activity_basis": null
+    },
+    "future-house/paper-qa": {
+      "name": "Future-House/paper-qa",
+      "github_url": "https://github.com/Future-House/paper-qa",
+      "license_spdx": "Apache-2.0",
+      "archived": false,
+      "stars_displayed": "9.7k",
+      "github_page_retrieved": "2026-12-02",
+      "last_activity": "2026-08-12",
+      "last_activity_basis": "pypi-release"
     },
     "gempy-project/gempy": {
       "name": "gempy-project/gempy",
@@ -175,6 +295,26 @@
       "last_activity": "2026-10-15",
       "last_activity_basis": "pypi-release"
     },
+    "invoice-x/invoice2data": {
+      "name": "invoice-x/invoice2data",
+      "github_url": "https://github.com/invoice-x/invoice2data",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "2.3k",
+      "github_page_retrieved": "2026-11-14",
+      "last_activity": "2026-12-15",
+      "last_activity_basis": "pypi-release"
+    },
+    "jhpyle/docassemble": {
+      "name": "jhpyle/docassemble",
+      "github_url": "https://github.com/jhpyle/docassemble",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "996",
+      "github_page_retrieved": "2026-10-30",
+      "last_activity": "2026-12-28",
+      "last_activity_basis": "pypi-release"
+    },
     "materialsproject/pymatgen": {
       "name": "materialsproject/pymatgen",
       "github_url": "https://github.com/materialsproject/pymatgen",
@@ -184,6 +324,16 @@
       "github_page_retrieved": null,
       "last_activity": "2026-10-23",
       "last_activity_basis": "pypi-release"
+    },
+    "medusajs/medusa": {
+      "name": "medusajs/medusa",
+      "github_url": "https://github.com/medusajs/medusa",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "36.5k",
+      "github_page_retrieved": "2026-10-02",
+      "last_activity": "2026-12-30",
+      "last_activity_basis": "npm-release"
     },
     "mic-dkfz/nnunet": {
       "name": "MIC-DKFZ/nnUNet",
@@ -215,6 +365,16 @@
       "last_activity": null,
       "last_activity_basis": null
     },
+    "netbox-community/netbox": {
+      "name": "netbox-community/netbox",
+      "github_url": "https://github.com/netbox-community/netbox",
+      "license_spdx": "Apache-2.0",
+      "archived": false,
+      "stars_displayed": "22.2k",
+      "github_page_retrieved": "2026-12-22",
+      "last_activity": "2026-12-22",
+      "last_activity_basis": "pypi-release"
+    },
     "nixtla/statsforecast": {
       "name": "Nixtla/statsforecast",
       "github_url": "https://github.com/Nixtla/statsforecast",
@@ -223,6 +383,16 @@
       "stars_displayed": "5.0k",
       "github_page_retrieved": "2026-10-31",
       "last_activity": "2026-07-16",
+      "last_activity_basis": "pypi-release"
+    },
+    "oasislmf/oasislmf": {
+      "name": "OasisLMF/OasisLMF",
+      "github_url": "https://github.com/OasisLMF/OasisLMF",
+      "license_spdx": "BSD-3-Clause",
+      "archived": false,
+      "stars_displayed": "172",
+      "github_page_retrieved": "2026-11-13",
+      "last_activity": "2026-11-26",
       "last_activity_basis": "pypi-release"
     },
     "ohif/viewers": {
@@ -245,6 +415,26 @@
       "last_activity": "2026-12-11",
       "last_activity_basis": "pypi-release"
     },
+    "open-source-legal/opencontracts": {
+      "name": "Open-Source-Legal/OpenContracts",
+      "github_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "1.5k",
+      "github_page_retrieved": "2026-10-27",
+      "last_activity": null,
+      "last_activity_basis": null
+    },
+    "open5gs/open5gs": {
+      "name": "open5gs/open5gs",
+      "github_url": "https://github.com/open5gs/open5gs",
+      "license_spdx": "AGPL-3.0",
+      "archived": false,
+      "stars_displayed": "2.9k",
+      "github_page_retrieved": "2026-12-24",
+      "last_activity": "2026-10-21",
+      "last_activity_basis": "github-commit"
+    },
     "openboxes/openboxes": {
       "name": "openboxes/openboxes",
       "github_url": "https://github.com/openboxes/openboxes",
@@ -254,6 +444,26 @@
       "github_page_retrieved": "2026-10-31",
       "last_activity": "2026-10-01",
       "last_activity_basis": "github-commit"
+    },
+    "opencats/opencats": {
+      "name": "opencats/OpenCATS",
+      "github_url": "https://github.com/opencats/OpenCATS",
+      "license_spdx": "unknown",
+      "archived": false,
+      "stars_displayed": "782",
+      "github_page_retrieved": "2026-11-12",
+      "last_activity": null,
+      "last_activity_basis": null
+    },
+    "openfisca/openfisca-core": {
+      "name": "openfisca/openfisca-core",
+      "github_url": "https://github.com/openfisca/openfisca-core",
+      "license_spdx": "AGPL-3.0",
+      "archived": false,
+      "stars_displayed": "241",
+      "github_page_retrieved": "2026-10-07",
+      "last_activity": "2026-11-30",
+      "last_activity_basis": "pypi-release"
     },
     "openmrs/openmrs-core": {
       "name": "openmrs/openmrs-core",
@@ -275,6 +485,16 @@
       "last_activity": null,
       "last_activity_basis": null
     },
+    "opensanctions/opensanctions": {
+      "name": "opensanctions/opensanctions",
+      "github_url": "https://github.com/opensanctions/opensanctions",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "897",
+      "github_page_retrieved": "2026-12-11",
+      "last_activity": null,
+      "last_activity_basis": null
+    },
     "openstef/openstef": {
       "name": "OpenSTEF/openstef",
       "github_url": "https://github.com/OpenSTEF/openstef",
@@ -283,6 +503,16 @@
       "stars_displayed": "189",
       "github_page_retrieved": "2026-12-13",
       "last_activity": "2026-12-07",
+      "last_activity_basis": "pypi-release"
+    },
+    "process-intelligence-solutions/pm4py": {
+      "name": "process-intelligence-solutions/pm4py",
+      "github_url": "https://github.com/process-intelligence-solutions/pm4py",
+      "license_spdx": "AGPL-3.0",
+      "archived": false,
+      "stars_displayed": "1.1k",
+      "github_page_retrieved": "2026-11-03",
+      "last_activity": "2026-12-21",
       "last_activity_basis": "pypi-release"
     },
     "project-agml/agml": {
@@ -335,6 +565,16 @@
       "last_activity": "2026-10-09",
       "last_activity_basis": "pypi-release"
     },
+    "qloapps/qloapps": {
+      "name": "Qloapps/QloApps",
+      "github_url": "https://github.com/Qloapps/QloApps",
+      "license_spdx": "OSL-3.0",
+      "archived": false,
+      "stars_displayed": "14.4k",
+      "github_page_retrieved": "2026-10-21",
+      "last_activity": null,
+      "last_activity_basis": null
+    },
     "rdkit/rdkit": {
       "name": "rdkit/rdkit",
       "github_url": "https://github.com/rdkit/rdkit",
@@ -365,6 +605,26 @@
       "last_activity": "2026-06-15",
       "last_activity_basis": "npm-release"
     },
+    "srbhr/resume-matcher": {
+      "name": "srbhr/Resume-Matcher",
+      "github_url": "https://github.com/srbhr/Resume-Matcher",
+      "license_spdx": "Apache-2.0",
+      "archived": false,
+      "stars_displayed": "28.9k",
+      "github_page_retrieved": "2026-10-28",
+      "last_activity": null,
+      "last_activity_basis": null
+    },
+    "tastyigniter/tastyigniter": {
+      "name": "tastyigniter/TastyIgniter",
+      "github_url": "https://github.com/tastyigniter/TastyIgniter",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "3.8k",
+      "github_page_retrieved": "2026-11-06",
+      "last_activity": "2026-12-12",
+      "last_activity_basis": "packagist-release"
+    },
     "thingsboard/thingsboard": {
       "name": "thingsboard/thingsboard",
       "github_url": "https://github.com/thingsboard/thingsboard",
@@ -384,6 +644,16 @@
       "github_page_retrieved": "2026-10-26",
       "last_activity": "2026-09-29",
       "last_activity_basis": "pypi-release"
+    },
+    "tryghost/ghost": {
+      "name": "TryGhost/Ghost",
+      "github_url": "https://github.com/TryGhost/Ghost",
+      "license_spdx": "MIT",
+      "archived": false,
+      "stars_displayed": "55.9k",
+      "github_page_retrieved": "2026-11-23",
+      "last_activity": "2026-12-27",
+      "last_activity_basis": "npm-release"
     },
     "vroom-project/vroom": {
       "name": "VROOM-Project/vroom",

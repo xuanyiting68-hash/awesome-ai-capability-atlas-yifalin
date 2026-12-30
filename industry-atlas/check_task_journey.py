@@ -107,7 +107,7 @@ try:
             assert NOTE in page.evaluate("localStorage.getItem('yifalin-industry-v16')")
             assert TASK in page.locator("#confirmed").inner_text() and TASK in page.locator("#query").input_value()
             assert "133 个研究目录项目" in page.locator("#work").inner_text()
-            assert "41 个行业补充项目" in page.locator("#work").inner_text()
+            assert "68 个行业补充项目" in page.locator("#work").inner_text()
             # Rules by default; no worker before consent plus click.
             worker=lambda:[u for u,_ in log["requests"] if u.endswith("semantic-worker.js")]
             assert "规则检索" in page.locator("#method").inner_text() and page.locator("#results .card").count()==12
@@ -197,4 +197,4 @@ try:
         browser.close()
 finally:
     server.shutdown()
-print("PASS task journey 1440/390: recognition, 114/133/41 separation, one-time same-tab handoff, clean URLs, opt-in model (stubbed), gated plan, export, 0 outbound requests")
+print("PASS task journey 1440/390: recognition, 114/133/68 separation, one-time same-tab handoff, clean URLs, opt-in model (stubbed), gated plan, export, 0 outbound requests")

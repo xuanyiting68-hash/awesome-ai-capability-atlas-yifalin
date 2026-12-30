@@ -15,7 +15,7 @@ const SECTOR_HINTS={s01:['银行','信贷','反洗钱','kYC','bank','banking','c
 const DOMAIN_HINTS={'s16-d03':['民航','飞机','机场','航空维修','机务'], 's29-d01':['中餐厅','餐厅经营','餐饮经营','订位','预订','预定'],'s02-d01':['quant research','factor research','factor backtest','quantitative research','backtest'],'s02-d03':['portfolio management','asset allocation'],'s21-d01':['contract review','contract analysis','reviewing contracts'],'s09-d02':['predictive maintenance','equipment repair'],'s06-d01':['lesson planning','prepare lessons'],'s29-d02':['hotel revenue','hotel customer service'],'s30-d01':['code review','software developer'],'s04-d01':['clinical note','medical records']};
 const NONDOMAIN=new Set(['ai','agent','自动化','数据','金融','研究','量化','培训','技术','服务','管理','领域','技能','工具','平台','审核','客户服务','运营','协同','安全','资料','信息管理']);
 /* ---- end mirror ---- */
-const INDUSTRY_CANDIDATES=114,RESEARCH_PROJECTS=133,INDUSTRY_SUPPLEMENT=41;
+const INDUSTRY_CANDIDATES=114,RESEARCH_PROJECTS=133,INDUSTRY_SUPPLEMENT=68;
 const LIMITS={task:240,role:30,tools:5,skills:3,research:3,ttlMs:10*60*1000,skewMs:5000};
 const HANDOFF_KEY="atlas_task_handoff_v1";
 const PAGES=["solution","journey"];
@@ -200,17 +200,23 @@ function resolveHandoff(p,data){
  return {role:p.role,task:p.task,domain,intent,workflow,tools,skills,sector:data.sectors.find(s=>s.id===p.sectorId)};
 }
 
-/* ---------- research directory query (133 editorial + 41 industry supplement, mission-engine scenario ids) ---------- */
-const AREA_BY_SECTOR={s01:"finance",s02:"finance",s03:"finance",s22:"finance",s06:"education",s07:"education",s08:"education"};
+/* ---------- research directory query (133 editorial + 68 industry supplement, mission-engine scenario ids) ---------- */
+const AREA_BY_SECTOR={s02:"finance",s06:"education",s08:"education"};
 const AREA_BY_INTENT={sales:"growth",support:"growth",content:"content",design:"content",automation:"engineering",coding:"engineering",security:"governance",risk:"governance",legal:"governance",knowledge:"education",learning:"education",documents:"education",research:"education"};
 /* Topics of data/industry_supplement.json that belong to each industry. */
-const TOPICS_BY_SECTOR={s04:["医疗与制药"],s05:["医疗与制药"],s09:["工业制造"],s10:["汽车与交通","工业制造"],s11:["建筑与物业"],s12:["建筑与物业"],s13:["物流仓储"],s15:["物流仓储"],s16:["汽车与交通","物流仓储"],s17:["农业种植"],s18:["能源电力"],s19:["环境与矿业"],s20:["环境与矿业"]};
-const FIELD_INTENTS=new Set(["forecast","maintenance","vision","simulation","supply","geo","clinical"]),IT_SECTORS=new Set(["s30","s31"]);
+const TOPICS_BY_SECTOR={s01:["银行与保险"],s03:["银行与保险"],s04:["医疗与制药"],s05:["医疗与制药"],s07:["经营与科研分析"],s09:["工业制造"],s10:["汽车与交通","工业制造"],s11:["建筑与物业"],s12:["建筑与物业"],s13:["物流仓储","零售与餐旅"],s14:["零售与餐旅","物流仓储"],s15:["物流仓储"],s16:["汽车与交通","物流仓储"],s17:["农业种植"],s18:["能源电力"],s19:["环境与矿业"],s20:["环境与矿业"],s21:["法律服务"],s22:["财会与审计"],s23:["人力资源"],s24:["经营与科研分析"],s25:["政务公共"],s26:["媒体出版"],s29:["零售与餐旅"],s31:["电信网络"],s32:["财会与审计","零售与餐旅"]};
+/* Industries whose core work is itself paperwork: documents, contracts, risk and hiring there are field tasks, not generic office ones. */
+const DESK_SECTORS=new Set(["s01","s03","s21","s22","s23","s25"]),DESK_INTENTS=new Set(["documents","legal","risk","hr","analytics"]);
+const FIELD_INTENTS=new Set(["forecast","maintenance","vision","simulation","supply","geo","clinical"]),IT_SECTORS=new Set(["s30"]);
 /* Shared office-type tasks keep their own direction in every industry; "research" is also the fallback for an unrecognised task. */
-function researchArea(sectorId,intent){
+function researchArea(sectorId,intent,task=""){
  if(AREA_BY_SECTOR[sectorId])return AREA_BY_SECTOR[sectorId];
+ /* Wording that names an industry job outweighs a generic word such as "客户". */
+ if(TOPICS_BY_SECTOR[sectorId]&&task&&CONCEPTS.some(([said])=>said.some(w=>termPresent(task,w))))return "industry";
+ /* "客户" alone says who the task is for, not that it is a sales task. */
+ if(TOPICS_BY_SECTOR[sectorId]&&intent==="sales"&&task&&!/销售|获客|转化/.test(task))return "industry";
  if(IT_SECTORS.has(sectorId)&&FIELD_INTENTS.has(intent))return "engineering";
- if(FIELD_INTENTS.has(intent))return "industry";
+ if(FIELD_INTENTS.has(intent)||(DESK_SECTORS.has(sectorId)&&DESK_INTENTS.has(intent)))return "industry";
  if(TOPICS_BY_SECTOR[sectorId]&&(intent==="research"||!AREA_BY_INTENT[intent]))return "industry";
  return AREA_BY_INTENT[intent]||"auto";
 }
@@ -218,16 +224,70 @@ function researchQuery(x){return [x.sector.name,x.role,x.task].filter(Boolean).j
 
 /* The shared engine splits on spaces, so Chinese task words rarely count there. Projects whose own
  description contains a word from the task move up; the matched words are shown as the reason. */
-function matchTask(ranked,task,sectorId=""){
- const words=[...new Set(Object.values(TERMS).flat())].filter(w=>termPresent(task,w)),topics=TOPICS_BY_SECTOR[sectorId]||[];
+function matchTask(ranked,task,sectorId="",sectorName=""){
+ /* The query starts with the industry name. The industry already counts once through sectorMatch, so its words are not counted again. */
+ const own=sectorName?String(task).split(sectorName).join(" "):task;
+ const words=[...new Set(Object.values(TERMS).flat())].filter(w=>termPresent(own,w)),topics=TOPICS_BY_SECTOR[sectorId]||[];
+ const concepts=CONCEPTS.map(([said,means])=>[said.find(w=>termPresent(own,w)),means]).filter(([w])=>w);
  return ranked.map((r,i)=>{const text=[r.repo,r.description,r.useCase].join(" "),hits=words.filter(w=>termPresent(text,w));
-   const phrases=sharedFragments(task,text).filter(f=>!hits.some(w=>w.includes(f)));
-   return {...r,i,taskWords:[...hits.filter(w=>!phrases.some(f=>f.includes(w))),...phrases],sectorMatch:topics.includes(r.topic)}})
-  .sort((a,b)=>rankScore(b)-rankScore(a)||a.i-b.i).map(({i,...r})=>r);
+   const phrases=sharedFragments(own,text).filter(f=>!hits.some(w=>w.includes(f)));
+   const meant=concepts.map(([w,means])=>[w,means.find(m=>termPresent(text,m))]).filter(([,m])=>m).map(([w,m])=>w===m?w:w+"（"+m+"）");
+   const taskWords=[...hits.filter(w=>!phrases.some(f=>f.includes(w))),...phrases].filter(w=>!meant.includes(w));
+   return {...r,i,taskWords:[...meant,...taskWords],sectorMatch:topics.includes(r.topic),
+    taskScore:r.fit+meant.length*24+taskWords.reduce((n,w)=>n+wordWeight(w)*12,0)+(topics.includes(r.topic)?30:0)}})
+  .sort((a,b)=>b.taskScore-a.taskScore||a.i-b.i).map(({i,taskScore,...r})=>r);
 }
+/* Everyday wording on the left, the terms project descriptions use on the right. Order matters: the first term found is shown. */
+const CONCEPTS=[
+ [["外观","划痕","瑕疵","焊点","缺陷","次品","不良品","歪","漏装","外观检查","合格"],["缺陷","视觉质检"]],
+ [["停机","坏了","要坏","老化","寿命","磨损","故障","抖得","抖动","漏油","异响"],["剩余寿命","故障预测","维修工单"]],
+ [["声音","温度","振动","报警","预警","异常"],["异常检测","监控"]],
+ [["排产","排程","工序","订单安排","产线订单","机床","先干","交期"],["排程"]],
+ [["三维","图纸","外壳","画图","建模","cad"],["三维设计","三维参数化","建筑信息模型","三维模型","三维地质"]],
+ [["读出来","采集","联网","plc","传感器"],["采集"]],
+ [["碰撞","撞在","打架","管线","冲突"],["碰撞检查"]],
+ [["报修","维修","保养","工单","电梯"],["维修工单","维修计划"]],
+ [["配送","送货","送完","排车","路线","线路","司机排班","装车","绕远","装不满"],["线路规划"]],
+ [["补货","进货","进多少","备货","销量","客流","卖多少","卖出","来多少人"],["需求预测"]],
+ [["库存","库房","盘点","对不上数","缺货"],["库存管理","库存预测"]],
+ [["高铁","列车","铁路","地铁","班次","时刻表"],["铁路"]],
+ [["飞机","航班","机场","晚点"],["航班"]],
+ [["拥堵","太堵","堵车","红绿灯","信号灯","路口"],["拥堵"]],
+ [["病虫害","叶子","叶片","斑点","虫害","发黄","杂草","长虫"],["病虫害","叶片病害"]],
+ [["太阳能","光伏","屋顶发电"],["光伏"]],
+ [["用电高峰","用电量","负荷","变电站","不够电","缺电"],["负荷预测","潮流"]],
+ [["空调","费电","能耗","节能","电费","制冷","供暖"],["能耗"]],
+ [["台风","洪水","暴雨","灾害","巨灾","地震"],["自然灾害","巨灾"]],
+ [["碳排","排多少碳","碳足迹","碳核算","碳中和"],["碳足迹"]],
+ [["卫星","遥感","航拍"],["遥感"]],
+ [["分子","化合物","毒性","有毒","靶点"],["分子性质"]],
+ [["矿体","钻孔","勘探","地层"],["勘探"]],
+ [["结节","ct","核磁","x光","肿瘤","影像","片子","病灶"],["影像分割","医学影像"]],
+ [["脱敏","匿名","抹掉","打码","隐私"],["脱敏"]],
+ [["合同","协议","条款","模板差"],["合同审查","条款"]],
+ [["官司","判决","判例","案例","诉讼"],["判决"]],
+ [["起草","代写文书","遗嘱","申请书","起诉状"],["文书生成","法律文书草稿"]],
+ [["年报","财报","报表核对","信息披露"],["财务报告"]],
+ [["歧视","偏见","公平"],["公平性"]],
+ [["发票","票据","收据","小票"],["发票"]],
+ [["记账","对账","账目","做账"],["记账","财务核算"]],
+ [["简历","候选人","招人","招聘"],["简历","招聘"]],
+ [["请假","考勤","工资","薪酬","发薪","入职","报到","离职"],["薪酬"]],
+ [["准备金","赔款","精算"],["准备金"]],
+ [["制裁","洗钱","黑名单","政治背景","政要"],["制裁名单"]],
+ [["卡住","瓶颈","审批慢","流程诊断","返工"],["流程瓶颈"]],
+ [["看板","大屏","可视化","仪表盘"],["看板"]],
+ [["公开数据","数据公开","开放数据","数据目录"],["数据门户"]],
+ [["补贴","减税","税率","福利","个税","起征点"],["补贴"]],
+ [["取证","证据","存档","被删"],["证据留存","存档"]],
+ [["订位","订桌","点餐","点单"],["订位"]],
+ [["客房","房间","民宿","房态","订房"],["客房"]],
+ [["网店","开店","独立站"],["网店"]],
+ [["机房","ip地址","ip 地址","网络设备"],["ip 地址"]],
+ [["文献","论文","综述"],["文献"]]
+];
 /* A longer shared phrase ("电网负荷预测") is stronger evidence than a two-character word; one phrase counts at most three times. */
 const wordWeight=w=>/^[\u4e00-\u9fff]+$/.test(w)?Math.min(3,Math.max(1,Math.floor(w.length/2))):1;
-const rankScore=r=>r.fit+r.taskWords.reduce((n,w)=>n+wordWeight(w)*12,0)+(r.sectorMatch?30:0);
 /* Chinese phrases of two or more characters found in both texts, longest first, so "振动" or "病虫害" count without a word list. */
 function sharedFragments(task,text){
  const out=[];
@@ -337,6 +397,6 @@ function toMarkdown(plan){
  for(const s of plan.skills)out.push("- **"+s.name+"**：授权输入："+(s.inputs||"见模板")+"；交付物："+(s.deliverable||"见模板"));
  return out.join("\n")+"\n";
 }
-return {INDUSTRY_CANDIDATES,RESEARCH_PROJECTS,INDUSTRY_SUPPLEMENT,TOPICS_BY_SECTOR,rankResearch,LIMITS,HANDOFF_KEY,SKILL_TEMPLATES,TERMS,SECTOR_HINTS,DOMAIN_HINTS,NONDOMAIN,detectIntent,rankDomains,recognize,recommendTools,recommendThirdPartySkills,recommendSkills,recommendWorkflows,
+return {INDUSTRY_CANDIDATES,RESEARCH_PROJECTS,INDUSTRY_SUPPLEMENT,CONCEPTS,TOPICS_BY_SECTOR,rankResearch,LIMITS,HANDOFF_KEY,SKILL_TEMPLATES,TERMS,SECTOR_HINTS,DOMAIN_HINTS,NONDOMAIN,detectIntent,rankDomains,recognize,recommendTools,recommendThirdPartySkills,recommendSkills,recommendWorkflows,
  screenSensitive,writeHandoff,takeHandoff,resolveHandoff,researchArea,researchQuery,matchTask,parseSkill,buildPlan,openIndex,setItem,setCriterion,criteriaReady,planState,toMarkdown};
 });

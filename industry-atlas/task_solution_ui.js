@@ -21,7 +21,7 @@ const industryUrls=new Set(),norm=u=>u.replace(/\/+$/,"").toLowerCase();for(cons
 for(const [k,v] of [["任务",x.task],["职业",x.role||"未填写"],["行业与专业",x.sector.name+" / "+x.domain.name],["任务类型",x.intent.name],["工作流",x.workflow.title],["工具",x.tools.map(t=>t.name).join("、")||"未选择"],["Skill 模板",x.skills.map(s=>s.name).join("、")||"未选择"]])$("confirmed").append(el("dt",k),el("dd",v));
 $("query").value=C.researchQuery(x);
 for(const [id,p] of [["auto",{name:"自动识别"}],...Object.entries(M.PROFILES)]){const o=el("option",p.name);o.value=id;$("area").append(o)}
-$("area").value=C.researchArea(x.sector.id,x.intent.id);
+$("area").value=C.researchArea(x.sector.id,x.intent.id,x.task);
 $("work").hidden=false;
 
 function markStale(){if(plan)$("stale").hidden=false}
@@ -33,7 +33,7 @@ function readQuery(){
 }
 function ruleSearch(){
  const q=readQuery();if(q===null)return null;
- ranked=C.matchTask(C.rankResearch(M,q,M.inferScenario(q,$("area").value),{rows:curated,meta,briefs},{rows:extra,meta:extraMeta}),q,x.sector.id);
+ ranked=C.matchTask(C.rankResearch(M,q,M.inferScenario(q,$("area").value),{rows:curated,meta,briefs},{rows:extra,meta:extraMeta}),q,x.sector.id,x.sector.name);
  shown=ranked.slice(0,12).map(r=>({repo:r.repo,cosine:null}));method="规则检索";render();say("已从 "+curated.length+" 个研究目录项目和 "+extra.length+" 个行业补充项目中完成规则检索，未下载模型。"+(shown.some(r=>ranked.find(y=>y.repo===r.repo).taskWords.length)?"":"没有项目的简介直接提到你的任务，以下只按业务方向排序，可以都不选。"));return q;
 }
 function render(){

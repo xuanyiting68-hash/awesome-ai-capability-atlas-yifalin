@@ -74,7 +74,7 @@ const E=require("../mission-engine.js"),src=f=>JSON.parse(read("../data/"+f));
 const main={rows:src("curated.json"),meta:src("repo_metadata.json"),briefs:src("research_briefs.json")},extra={rows:src("industry_supplement.json"),meta:src("industry_supplement_metadata.json")};
 function search(role,task,sectorId){
  const r=C.recognize({role,task,sectorId},data),q=C.researchQuery({sector:data.sectors.find(s=>s.id===r.sectorId),role,task});
- return C.matchTask(C.rankResearch(E,q,E.inferScenario(q,C.researchArea(r.sectorId,r.intent)),main,extra),q,r.sectorId);
+ return C.matchTask(C.rankResearch(E,q,E.inferScenario(q,C.researchArea(r.sectorId,r.intent,task)),main,extra),q,r.sectorId,data.sectors.find(s=>s.id===r.sectorId).name);
 }
 test("declared directory sizes equal the data, and the three directories stay separate",()=>{
  assert.equal(data.tools.length,C.INDUSTRY_CANDIDATES);assert.equal(main.rows.length,C.RESEARCH_PROJECTS);assert.equal(extra.rows.length,C.INDUSTRY_SUPPLEMENT);
@@ -89,6 +89,18 @@ test("field tasks in under-covered industries rank matching projects first, neve
   const top=search("",task,sector).slice(0,3);assert.ok(top.some(r=>r.repo===repo),task+": "+top.map(r=>r.repo));
   assert.ok(top.every(r=>r.topic!=="金融量化"),task);assert.ok(top[0].sectorMatch,task);
  }
+});
+test("everyday wording ranks an acceptable project first and shows why",()=>{
+ const {cases:tasks}=JSON.parse(read("research_match_cases.json")),known=new Set(extra.rows.map(r=>r.repo));
+ for(const c of tasks){assert.ok(c.acceptable_first.every(r=>known.has(r)),c.task);const top=search("",c.task,c.sector_id)[0];assert.ok(c.acceptable_first.includes(top.repo),c.task+": "+top.repo)}
+ assert.ok(search("","焊点外观检查","s10")[0].taskWords.includes("外观（缺陷）"));
+});
+test("every synonym points at wording that really occurs in a supplement record",()=>{
+ const text=extra.rows.map(r=>r.description_zh+" "+r.use_case).join(" ").toLowerCase();
+ for(const [said,means] of C.CONCEPTS){assert.ok(said.length>0);for(const m of means)assert.ok(text.includes(m),m)}
+});
+test("bookkeeping and claims work no longer lands on trading projects",()=>{
+ for(const [s,t] of [["s22","财务凭证审计"],["s03","理赔资料审核"],["s01","反洗钱名单核查"]])assert.ok(search("",t,s).slice(0,3).every(r=>r.sectorMatch&&r.topic!=="金融量化"),t);
 });
 test("covered industries and office tasks keep their editorial projects on top",()=>{
  assert.ok(search("量化研究员","量化金融因子回测","s02").slice(0,6).every(r=>r.topic==="金融量化"));
@@ -122,6 +134,6 @@ test("gates cannot be skipped, rejected gates stop, criteria guard the last gate
 });
 test("export keeps the two directories apart and never invents targets",()=>{
  const p=C.buildPlan({selection:C.resolveHandoff(input,data),skillDocs:docs,research:[{repo:"a/b",origin:"行业补充",url:"https://github.com/a/b",license:"MIT",blockers:["未审查"],method:"规则检索"}]}),md=C.toMarkdown(p);
- assert.match(md,/114 个行业候选/);assert.match(md,/133 个研究目录项目/);assert.match(md,/41 个行业补充项目/);assert.match(md,/来源：行业补充/);assert.match(md,/待负责人填写/);assert.match(md,/没有执行任何第三方工具/);
+ assert.match(md,/114 个行业候选/);assert.match(md,/133 个研究目录项目/);assert.match(md,/68 个行业补充项目/);assert.match(md,/来源：行业补充/);assert.match(md,/待负责人填写/);assert.match(md,/没有执行任何第三方工具/);
  assert.throws(()=>C.buildPlan({selection:C.resolveHandoff(input,data),skillDocs:docs,research:Array(4).fill({})}));
 });
