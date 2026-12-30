@@ -1,6 +1,6 @@
 {
 "schema_version": 1,
-"generated_at": "2026-12-30T23:40:03+08:00",
+"generated_at": "2026-12-30T23:41:18+08:00",
 "as_of": "2026-12-30",
 "keep_days": 14,
 "sectors": [
@@ -242,9 +242,9 @@
 "id": "miit",
 "name": "工业和信息化部",
 "url": "https://www.miit.gov.cn/",
-"ok": false,
-"count": 0,
-"note": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+"ok": true,
+"count": 40,
+"note": "",
 "kind": "policy",
 "region": "cn"
 },
