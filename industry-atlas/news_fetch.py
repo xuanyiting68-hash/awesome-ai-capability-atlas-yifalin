@@ -160,6 +160,7 @@ def title_key(title): return re.sub(r"[\W_]+","",title).lower()
 def merge(old,new,sources,today):
     """New rows over still-fresh old ones; same headline from several places becomes one item."""
     oldest=(date.fromisoformat(today)-timedelta(days=KEEP_DAYS)).isoformat()
+    old=[*old,*({"date":i["date"],"excerpt":"","first_seen":i["first_seen"],**r} for i in old for r in i.get("related",[]))]
     by_url={i["url"]:i for i in old if i["source"] in sources and oldest<=i["date"]<=today}
     for row in new:
         before=by_url.get(row["url"],{})
@@ -174,11 +175,27 @@ def merge(old,new,sources,today):
         if tags is None: continue
         also=sorted({r["source"] for r in rows[1:]}-{row["source"]}|set(row.get("also",[]))-{row["source"]})
         out.append({k:row[k] for k in ("title","url","date","excerpt","source","first_seen")}|{"also":also}|tags|{k:row[k] for k in ("deadline","deadline_text") if k in row})
-    out.sort(key=lambda i:(i["date"],i["score"],i["url"]),reverse=True)
+    out=fold(out); out.sort(key=lambda i:(i["date"],i["score"],i["url"]),reverse=True)
     return out[:MAX_ITEMS]
 
+COMMENTARY=re.compile(r"解读|一图读懂|答记者问|问答|解答|负责(?:人|同志)|访谈|专家")
+def fold(items):
+    """Put explainers and follow-ups about the same 《document》 under the document itself."""
+    names=sorted({title_key(m) for i in items for m in re.findall(r"《([^》]{10,})",i["title"])},key=len,reverse=True)
+    names=[n.removeprefix("关于") for n in names]
+    groups,out={},[]
+    for item in items:
+        name=next((n for n in names if n in title_key(item["title"])),None)
+        groups.setdefault(name,[]).append(item) if name else out.append(item)
+    for rows in groups.values():
+        rows.sort(key=lambda i:(bool(COMMENTARY.search(i["title"])),i["topic"]!="policy",i["date"],i["url"]))
+        main=rows[0]; main["related"]=[{k:i[k] for k in ("title","url","source")} for i in rows[1:6]]
+        main["sectors"]=sorted({s for i in rows for s in i["sectors"]}) if main["topic"]=="policy" else main["sectors"]
+        out.append(main)
+    return out
+
 DAY=r"((?:20\d\d年)?\d{1,2}月\d{1,2}日)"
-DEADLINES=(re.compile(r"(?:截止|截至)[^。；]{0,18}?"+DAY),re.compile(DAY+r"[^。；，]{0,6}?(?:前|之前|以前|止|截止)(?=[^\d]|$)"))
+DEADLINES=(re.compile(r"截止[^。；]{0,18}?"+DAY),re.compile(DAY+r"[^。；，]{0,6}?(?:前|之前|以前|止|截止)(?=[^\d]|$)"))
 def find_deadline(text,published):
     """(ISO day, the sentence it stands in) for the first date the notice itself sets as a limit, else None."""
     text=clean(re.sub(r"(?is)<(script|style)\b.*?</\1>"," ",text)); base=date.fromisoformat(published)
@@ -209,7 +226,7 @@ def add_deadlines(items,sources,fetch=get,limit=30):
         item["deadline"],item["deadline_text"]=found or (None,"")
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--output",default=str(HERE/"news_data.json")); ap.add_argument("--previous"); ap.add_argument("--as-of"); ap.add_argument("--show",action="store_true",help="print every item"); a=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument("--output",default=str(HERE/"news_data.json")); ap.add_argument("--previous"); ap.add_argument("--as-of"); a=ap.parse_args()
     now=datetime.now(CST); today=a.as_of or now.date().isoformat()
     sources={s["id"]:s for s in json.loads((HERE/"news_sources.json").read_text(encoding="utf-8"))["sources"]}
     previous=Path(a.previous or a.output); old=json.loads(previous.read_text(encoding="utf-8"))["items"] if previous.is_file() else []
@@ -219,8 +236,6 @@ def main():
     statuses=[s for _,s in results]
     for s in statuses: print("OK  " if s["ok"] else "FAIL",s["id"],s.get("parsed","-"),s["count"],s["note"],sep="\t")
     ok=sum(s["ok"] for s in statuses); print(f"sources ok {ok}/{len(statuses)}, items {len(items)}")
-    if a.show:
-        for i in items: print("ITEM",json.dumps(i,ensure_ascii=False))
     if ok<len(statuses)/2: print("Too many sources failed; keeping the previous file.",file=sys.stderr); return 1
     for s in statuses: s.pop("parsed",None); s.update({k:sources[s["id"]][k] for k in ("kind","region")})
     sectors=[{k:s[k] for k in ("id","name","group","roles")} for s in json.loads((HERE/"data.json").read_text(encoding="utf-8"))["sectors"]]

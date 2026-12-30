@@ -17,16 +17,17 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textCont
 const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10);
 const open=item=>item.deadline&&item.deadline>=today();
+const link=(text,url)=>{const a=el("a",text);if(/^https?:\/\//.test(url)){a.href=url;a.target="_blank";a.rel="noopener noreferrer"}return a};
 function card(item){
  const li=el("li"),head=el("div");
  head.append(el("span",TOPIC[item.topic],"badge "+item.topic));
+ if(!/[\u4e00-\u9fff]/.test(item.title))head.append(el("span","英文","badge"));
  if(item.date===data.as_of)head.append(el("span","当天发布","badge new"));
  if(open(item))head.append(el("span","还有 "+days(today(),item.deadline)+" 天","badge due"));
- const h=el("h3"),a=el("a",item.title);
- if(/^https?:\/\//.test(item.url)){a.href=item.url;a.target="_blank";a.rel="noopener noreferrer"}
- h.append(a);li.append(head,h,el("p",`来源：${sourceNames[item.source]||item.source} · ${item.date}${item.also.length?" · 另有 "+item.also.length+" 个来源同题":""}`,"fact"));
+ const h=el("h3");h.append(link(item.title,item.url));li.append(head,h,el("p",`来源：${sourceNames[item.source]||item.source} · ${item.date}${item.also.length?" · 另有 "+item.also.length+" 个来源同题":""}`,"fact"));
  if(item.excerpt)li.append(el("p","原文摘录："+item.excerpt));
  if(item.deadline)li.append(el("p",`原文提到的期限：${item.deadline}（“${item.deadline_text}”）`));
+ if(item.related?.length){const d=el("details"),u=el("ul","","source-list");d.append(el("summary",`相关解读和报道 ${item.related.length} 篇`),u);for(const x of item.related){const l=el("li");l.append(link(x.title,x.url),document.createTextNode(" · "+(sourceNames[x.source]||x.source)));u.append(l)}li.append(d)}
  const r=READING[item.signal];
  if(r){const box=el("div","","reading");box.append(el("small","自动归纳，未经人工核对"),el("p","可能意味着："+r[0]),el("p","可以做："+r[1]));li.append(box)}
  return li;
@@ -36,12 +37,15 @@ function render(){
  for(const b of $("topics").children)b.setAttribute("aria-pressed",String(b.dataset.topic===topic));
  const mine=data.items.filter(i=>!sector||i.sectors.includes(sector));
  const fresh=mine.filter(i=>days(i.date,data.as_of)<=7);
- const best=[...fresh].sort((a,b)=>(b.score+3*!!open(b)-days(b.date,data.as_of)/2)-(a.score+3*!!open(a)-days(a.date,data.as_of)/2)).slice(0,3);
+ const ranked=[...fresh].sort((a,b)=>(b.score+3*!!open(b)-days(b.date,data.as_of)/2)-(a.score+3*!!open(a)-days(a.date,data.as_of)/2));
+ const from=new Set(),best=ranked.filter(i=>sector||!from.has(i.source)&&from.add(i.source)).slice(0,3);
  $("hTop").textContent=sector?names[sector]+"：先看这几条":"先看这几条";
  $("topList").replaceChildren(...best.map(card));$("top").hidden=!best.length;
  const rows=mine.filter(i=>!topic||i.topic===topic);
  $("count").textContent=rows.length?`最近 ${data.keep_days} 天共 ${rows.length} 条，按日期从新到旧。`:`最近 ${data.keep_days} 天没有收集到${sector?"“"+names[sector]+"”的":""}${topic?TOPIC[topic]:"动态"}，可以换个行业或类型看看。`;
- $("list").replaceChildren(...rows.slice(0,shown).map(card));$("more").hidden=rows.length<=shown;
+ const wide=sector&&rows.length<5&&topic!=="ai"&&topic!=="news"?data.items.filter(i=>i.topic==="policy"&&!i.sectors.length).slice(0,5):[];
+ $("list").replaceChildren(...rows.slice(0,shown).map(card));
+ $("wide").hidden=!wide.length;$("wideList").replaceChildren(...wide.map(card));$("more").hidden=rows.length<=shown;
 }
 function pick(id){sector=id;shown=PAGE;try{id?localStorage.setItem(KEY,id):localStorage.removeItem(KEY)}catch{}render()}
 fetch("news_data.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{

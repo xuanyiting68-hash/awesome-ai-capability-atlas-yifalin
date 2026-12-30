@@ -1,0 +1,5064 @@
+{
+"schema_version": 1,
+"generated_at": "2026-12-30T23:36:00+08:00",
+"as_of": "2026-12-30",
+"keep_days": 14,
+"sectors": [
+{
+"id": "s01",
+"name": "银行与金融服务",
+"group": "金融",
+"roles": "银行经理、投研、风控、运营"
+},
+{
+"id": "s02",
+"name": "证券与资管",
+"group": "金融",
+"roles": "量化分析师、基金经理、交易员"
+},
+{
+"id": "s03",
+"name": "保险",
+"group": "金融",
+"roles": "核保、理赔、精算、客服"
+},
+{
+"id": "s04",
+"name": "医疗服务",
+"group": "健康",
+"roles": "医生、护士、医院运营"
+},
+{
+"id": "s05",
+"name": "制药与生物科技",
+"group": "健康",
+"roles": "药物研发、临床试验、法规事务"
+},
+{
+"id": "s06",
+"name": "基础教育",
+"group": "教育",
+"roles": "教师、教研员、校长"
+},
+{
+"id": "s07",
+"name": "高等教育与科研",
+"group": "教育",
+"roles": "教授、研究助理、学生"
+},
+{
+"id": "s08",
+"name": "职业培训与企业学习",
+"group": "教育",
+"roles": "培训经理、讲师、HRBP"
+},
+{
+"id": "s09",
+"name": "工业制造",
+"group": "工业",
+"roles": "工厂经理、工艺工程师、质检员"
+},
+{
+"id": "s10",
+"name": "汽车与零部件",
+"group": "工业",
+"roles": "研发、生产、售后"
+},
+{
+"id": "s11",
+"name": "建筑工程与设计",
+"group": "工业",
+"roles": "建筑师、施工经理、造价师"
+},
+{
+"id": "s12",
+"name": "房地产与物业",
+"group": "服务",
+"roles": "经纪人、物业经理、资产运营"
+},
+{
+"id": "s13",
+"name": "零售与连锁门店",
+"group": "商业",
+"roles": "店长、品类经理、门店运营"
+},
+{
+"id": "s14",
+"name": "电商与跨境贸易",
+"group": "商业",
+"roles": "电商运营、卖家、客服"
+},
+{
+"id": "s15",
+"name": "物流与仓储",
+"group": "交通",
+"roles": "运输经理、仓储规划师、调度"
+},
+{
+"id": "s16",
+"name": "交通运输与出行",
+"group": "交通",
+"roles": "交通规划师、车队经理、司机"
+},
+{
+"id": "s17",
+"name": "农业与种植",
+"group": "资源",
+"roles": "农场主、农艺师、合作社"
+},
+{
+"id": "s18",
+"name": "能源与电力",
+"group": "资源",
+"roles": "能源分析师、电网运营、设备经理"
+},
+{
+"id": "s19",
+"name": "矿业与材料",
+"group": "资源",
+"roles": "矿业工程师、选矿专家、现场管理"
+},
+{
+"id": "s20",
+"name": "环境与可持续发展",
+"group": "资源",
+"roles": "ESG 分析师、环境工程师"
+},
+{
+"id": "s21",
+"name": "法律服务",
+"group": "专业服务",
+"roles": "律师、法务、合规官"
+},
+{
+"id": "s22",
+"name": "会计税务与审计",
+"group": "专业服务",
+"roles": "会计师、审计师、财务主管"
+},
+{
+"id": "s23",
+"name": "人力资源与招聘",
+"group": "专业服务",
+"roles": "招聘经理、HRBP、人才发展"
+},
+{
+"id": "s24",
+"name": "咨询与企业管理",
+"group": "专业服务",
+"roles": "咨询师、运营总监、战略经理"
+},
+{
+"id": "s25",
+"name": "政府与公共服务",
+"group": "公共",
+"roles": "政务办事、政策研究、公共服务"
+},
+{
+"id": "s26",
+"name": "媒体新闻与出版",
+"group": "创意",
+"roles": "编辑、记者、出版运营"
+},
+{
+"id": "s27",
+"name": "广告营销与品牌",
+"group": "创意",
+"roles": "市场经理、创意总监、投放经理"
+},
+{
+"id": "s28",
+"name": "影视游戏与内容创作",
+"group": "创意",
+"roles": "导演、设计师、游戏策划"
+},
+{
+"id": "s29",
+"name": "餐饮酒店与旅游",
+"group": "服务",
+"roles": "餐厅经理、酒店运营、旅行顾问"
+},
+{
+"id": "s30",
+"name": "IT 软件与网络安全",
+"group": "技术",
+"roles": "开发者、产品经理、安全运营"
+},
+{
+"id": "s31",
+"name": "电信与互联网服务",
+"group": "技术",
+"roles": "网络运维、客服、产品运营"
+},
+{
+"id": "s32",
+"name": "中小微企业与个体经营",
+"group": "通用",
+"roles": "创业者、自由职业者、个体商户"
+}
+],
+"sources": [
+{
+"id": "govcn-policy",
+"name": "中国政府网·最新政策",
+"url": "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json",
+"ok": true,
+"count": 7,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "govcn-news",
+"name": "中国政府网·要闻",
+"url": "https://www.gov.cn/yaowen/liebiao/YAOWENLIEBIAO.json",
+"ok": true,
+"count": 40,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "cac",
+"name": "国家网信办·政策法规",
+"url": "https://www.cac.gov.cn/wxzw/zcfg/A093703index_1.htm",
+"ok": true,
+"count": 0,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "cac-news",
+"name": "国家网信办·网信发布",
+"url": "https://www.cac.gov.cn/wxzw/wxfb/A093702index_1.htm",
+"ok": true,
+"count": 2,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "miit",
+"name": "工业和信息化部",
+"url": "https://www.miit.gov.cn/",
+"ok": true,
+"count": 40,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "mof",
+"name": "财政部·财政新闻",
+"url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/",
+"ok": true,
+"count": 23,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "moe",
+"name": "教育部·工作动态",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/",
+"ok": true,
+"count": 11,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "mot",
+"name": "交通运输部",
+"url": "https://www.mot.gov.cn/",
+"ok": true,
+"count": 37,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "mee",
+"name": "生态环境部",
+"url": "https://www.mee.gov.cn/ywdt/hjywnews/",
+"ok": true,
+"count": 6,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "nea",
+"name": "国家能源局",
+"url": "https://www.nea.gov.cn/",
+"ok": true,
+"count": 40,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "mct",
+"name": "文化和旅游部",
+"url": "https://www.mct.gov.cn/whzx/whyw/",
+"ok": true,
+"count": 3,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "nrta",
+"name": "国家广电总局",
+"url": "https://www.nrta.gov.cn/",
+"ok": true,
+"count": 12,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "nhsa",
+"name": "国家医保局",
+"url": "https://www.nhsa.gov.cn/",
+"ok": true,
+"count": 40,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "spb",
+"name": "国家邮政局",
+"url": "https://www.spb.gov.cn/gjyzj/c100009/c100010/common_list.shtml",
+"ok": true,
+"count": 2,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "stats",
+"name": "国家统计局·数据发布",
+"url": "https://www.stats.gov.cn/sj/zxfb/",
+"ok": true,
+"count": 10,
+"note": "",
+"kind": "policy",
+"region": "cn"
+},
+{
+"id": "chinanews-finance",
+"name": "中国新闻网·财经",
+"url": "https://www.chinanews.com.cn/rss/finance.xml",
+"ok": true,
+"count": 30,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "chinanews-important",
+"name": "中国新闻网·要闻",
+"url": "https://www.chinanews.com.cn/rss/importnews.xml",
+"ok": true,
+"count": 30,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "chinanews-health",
+"name": "中国新闻网·健康",
+"url": "https://www.chinanews.com.cn/rss/health.xml",
+"ok": true,
+"count": 30,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "chinanews-edu",
+"name": "中国新闻网·教育",
+"url": "https://www.chinanews.com.cn/rss/edu.xml",
+"ok": true,
+"count": 9,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "chinanews-culture",
+"name": "中国新闻网·文化",
+"url": "https://www.chinanews.com.cn/rss/culture.xml",
+"ok": true,
+"count": 30,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "ithome",
+"name": "IT之家",
+"url": "https://www.ithome.com/rss/",
+"ok": true,
+"count": 40,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "solidot",
+"name": "Solidot",
+"url": "https://www.solidot.org/index.rss",
+"ok": true,
+"count": 20,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "oschina",
+"name": "开源中国",
+"url": "https://www.oschina.net/news/rss",
+"ok": true,
+"count": 40,
+"note": "",
+"kind": "news",
+"region": "cn"
+},
+{
+"id": "qbitai",
+"name": "量子位",
+"url": "https://www.qbitai.com/feed",
+"ok": true,
+"count": 10,
+"note": "",
+"kind": "ai",
+"region": "cn"
+},
+{
+"id": "openai",
+"name": "OpenAI 官方新闻",
+"url": "https://openai.com/news/rss.xml",
+"ok": true,
+"count": 23,
+"note": "",
+"kind": "ai",
+"region": "intl"
+},
+{
+"id": "google-ai",
+"name": "Google 官方博客·AI",
+"url": "https://blog.google/technology/ai/rss/",
+"ok": true,
+"count": 11,
+"note": "",
+"kind": "ai",
+"region": "intl"
+},
+{
+"id": "huggingface",
+"name": "Hugging Face 博客",
+"url": "https://huggingface.co/blog/feed.xml",
+"ok": true,
+"count": 9,
+"note": "",
+"kind": "ai",
+"region": "intl"
+},
+{
+"id": "mit-ai",
+"name": "MIT News·AI",
+"url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+"ok": true,
+"count": 6,
+"note": "",
+"kind": "ai",
+"region": "intl"
+},
+{
+"id": "fedreg-ai",
+"name": "美国联邦公报·AI 相关",
+"url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bterm%5D=%22artificial+intelligence%22",
+"ok": true,
+"count": 6,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "nist",
+"name": "美国 NIST",
+"url": "https://www.nist.gov/news-events/news/rss.xml",
+"ok": true,
+"count": 2,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "ftc",
+"name": "美国 FTC",
+"url": "https://www.ftc.gov/feeds/press-release.xml",
+"ok": true,
+"count": 8,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "fda",
+"name": "美国 FDA",
+"url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+"ok": true,
+"count": 4,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "edpb",
+"name": "欧洲数据保护委员会",
+"url": "https://www.edpb.europa.eu/feed/news_en",
+"ok": true,
+"count": 6,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "eu-digital",
+"name": "欧盟数字战略",
+"url": "https://digital-strategy.ec.europa.eu/en/rss.xml",
+"ok": true,
+"count": 2,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "uk-dsit",
+"name": "英国科学创新技术部",
+"url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology.atom",
+"ok": true,
+"count": 8,
+"note": "",
+"kind": "policy",
+"region": "intl"
+},
+{
+"id": "sec",
+"name": "美国 SEC",
+"url": "https://www.sec.gov/news/pressreleases.rss",
+"ok": true,
+"count": 5,
+"note": "",
+"kind": "policy",
+"region": "intl"
+}
+],
+"items": [
+{
+"title": "国家互联网信息办公室关于发布第二十批深度合成服务算法备案信息的公告",
+"url": "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "cac-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [
+"s31"
+],
+"signal": "rule",
+"score": 6
+},
+{
+"title": "国家广播电视总局办公厅关于 2027年度电视剧引导扶持专项资金项目 申报评审工作的通知",
+"url": "https://www.nrta.gov.cn/col/col113/art/2026/art_861a3e706b8344129b09cbb8c2ea69ac.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s28"
+],
+"signal": "apply",
+"score": 5,
+"deadline": "2027-03-05",
+"deadline_text": "二、申报资格 （一）参评作品为国产电视剧（网络剧），应已完成立项或备案公示，且截至2027年3月5日尚未播出。"
+},
+{
+"title": "《视音频内容分发数字版权管理（DRM）技术规范》发布",
+"url": "https://www.nrta.gov.cn/col/col114/art/2026/art_abb7e4fc19db4c18a0764520c21f68cb.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s28"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "各地多措并举推动立项指南落地见效",
+"url": "https://www.nhsa.gov.cn/art/2026/12/30/art_14_23802.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "关于认真学习宣传贯彻《中华人民共和国医疗保障法》的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/30/art_109_23801.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国家医保局发布第二十五批智能监管“两库”规则和知识点",
+"url": "https://www.nhsa.gov.cn/art/2026/12/30/art_109_23799.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "工业和信息化部等七部门关于印发《推动大中小企业协同融通发展三年行动计划（2027—2029年）》的通知",
+"url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_b607158d0e7f41fab9b905dd79441429.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s32"
+],
+"signal": "rule",
+"score": 4,
+"related": [
+{
+"title": "一图读懂《推动大中小企业协同融通发展三年行动计划（2027—2029年）》",
+"url": "https://www.miit.gov.cn/zwgk/zcjd/art/2026/art_0148c75dc191459b84795ed136dfa7fe.html",
+"source": "miit"
+},
+{
+"title": "《推动大中小企业协同融通发展三年行动计划（2027—2029年）》解读",
+"url": "https://www.miit.gov.cn/zwgk/zcjd/art/2026/art_fba2e3c282aa4bb0b2834ec909aa67db.html",
+"source": "miit"
+}
+]
+},
+{
+"title": "国务院办公厅关于同意《广州南沙深化粤港澳全面合作发展规划》的函",
+"url": "https://www.gov.cn/zhengce/content/202612/content_7090037.htm",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国务院关于做好自由贸易试验区第八批改革试点经验复制推广工作的通知",
+"url": "https://www.gov.cn/zhengce/content/202612/content_7090028.htm",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4,
+"deadline": null,
+"deadline_text": ""
+},
+{
+"title": "李强签署国务院令 公布《中华人民共和国反间谍法实施条例》",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7090053.htm",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4,
+"related": [
+{
+"title": "中华人民共和国反间谍法实施条例",
+"url": "https://www.gov.cn/zhengce/content/202612/content_7090050.htm",
+"source": "govcn-news"
+}
+]
+},
+{
+"title": "2027年“国补”政策来了！买哪些消费品有补贴？",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10756964.shtml",
+"date": "2026-12-30",
+"excerpt": "12月29日，国家发展改革委、财政部印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》，明确2027年“两新”政策的支持范围、补助标准、实施方式…",
+"source": "chinanews-important",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s13"
+],
+"signal": "apply",
+"score": 4
+},
+{
+"title": "国家能源局关于进一步推动抽水蓄能高质量发展的指导意见",
+"url": "http://www.nea.gov.cn/20261230/3cb95a8f6bd54815ba6aaab81b5f8e42/c.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18",
+"s26"
+],
+"signal": "rule",
+"score": 4,
+"related": [
+{
+"title": "以系统观念推动抽水蓄能科学布局 更好支撑新型电力系统建设——《关于进一步推动抽水蓄能高质量发展的指导意见》解读",
+"url": "https://www.nea.gov.cn/20261230/05587ad8e1674985b6a2b4bb70da7d95/c.html",
+"source": "nea"
+},
+{
+"title": "坚持需求导向和创新赋能 持续推动抽水蓄能行业高质量发展——《关于进一步推动抽水蓄能高质量发展的指导意见》解读",
+"url": "https://www.nea.gov.cn/20261230/7812bf63eedb4eaeacfff1e4bd6009de/c.html",
+"source": "nea"
+},
+{
+"title": "前瞻谋划抽水蓄能长时发展 增强新型电力系统调节韧性——《关于进一步推动抽水蓄能高质量发展的指导意见》解读",
+"url": "https://www.nea.gov.cn/20261230/bca3e617c97a4507bfa969104b0f49ed/c.html",
+"source": "nea"
+},
+{
+"title": "国家能源局有关负责同志就《关于进一步推动抽水蓄能高质量发展的指导意见》答记者问",
+"url": "https://www.nea.gov.cn/20261230/c6d7d3a06dee4f5bb2272e7451acdffd/c.html",
+"source": "nea"
+},
+{
+"title": "以科学布局提升竞争力 推动抽水蓄能高质量发展——《关于进一步推动抽水蓄能高质量发展的指导意见》解读",
+"url": "https://www.nea.gov.cn/20261230/d2bd61f8ea514199adb02a8e57c6871a/c.html",
+"source": "nea"
+}
+]
+},
+{
+"title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%",
+"url": "https://www.qbitai.com/2026/12/520106.html",
+"date": "2026-12-30",
+"excerpt": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型",
+"url": "https://www.qbitai.com/2026/12/520099.html",
+"date": "2026-12-30",
+"excerpt": "12月30日，小米发布国内首个“真实场景开箱即用”的通用机器人基座模型",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s09"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一",
+"url": "https://www.qbitai.com/2026/12/520085.html",
+"date": "2026-12-30",
+"excerpt": "12月30日，阿里发布全新一代语音模型Qwen-Audio-4系列",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "Easysearch 3.0.0 正式发布：全面升级 Lucene 10，AI 搜索与向量检索能力再进阶",
+"url": "https://www.oschina.net/news/504664/easysearch-3-0-0-release",
+"date": "2026-12-30",
+"excerpt": "INFINI Easysearch 3.0.0 正式发布。作为 Easysearch 的重要大版本，本次升级围绕搜索内核、AI 向量检索、数据生命周期管理及集群…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "只改约 1000 个参数，浙大等将 Qwen3.5 重复作答率从 86.6% 降至 2.1%",
+"url": "https://www.oschina.net/doc/879",
+"date": "2026-12-30",
+"excerpt": "模型已经算出了正确答案，却在结尾重新开始解题。直接回退到上一个训练检查点可以消除这种现象，但也会丢掉刚学会的解法。浙江大学、上海科技大学与 MaxLoop AI…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "data",
+"score": 3
+},
+{
+"title": "工业和信息化部、中央网信办、市场监管总局联合调查组关于尊界V800汽车制动踏板总成支架断裂问题调查情况的通报",
+"url": "https://www.miit.gov.cn/xwfb/mtbd/wzbd/art/2026/art_19e111267a2f4584aabf7ed74b8eaed0.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s10",
+"s31"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布",
+"url": "https://www.ithome.com/1/050/053.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，据中央广播电视总台新媒体新闻专栏“玉渊潭天”报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效。…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "马斯克又“画饼”？承诺年内推出的 AI 版《奥德赛》悬了",
+"url": "https://www.ithome.com/1/050/019.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，据《商业内幕》（Business Insider）今日报道，埃隆・马斯克（Elon Musk）今年 7 月曾放话称，Grok…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "平台不得强制商家骑手承担补贴成本，市场监管总局发布外卖平台补贴行为规范十条",
+"url": "https://www.ithome.com/1/050/008.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，市场监管总局今日表示， 外卖平台“拼补贴、拼价格、控流量”问题损害平台内经营者、外卖骑手、消费者利益，挤压实体经济，加剧行业非…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s29"
+],
+"signal": "rule",
+"score": 3,
+"related": [
+{
+"title": "美团：坚决落实《外卖平台补贴行为规范十条》，自觉抵制“内卷式”竞争",
+"url": "https://www.ithome.com/1/050/013.htm",
+"source": "ithome"
+},
+{
+"title": "淘宝闪购坚决拥护《外卖平台补贴行为规范十条》：逐条对照、逐项落实，自觉抵制“内卷式”竞争",
+"url": "https://www.ithome.com/1/050/018.htm",
+"source": "ithome"
+},
+{
+"title": "京东外卖坚决拥护《外卖平台补贴行为规范十条》：抵制“内卷式”竞争，保障商户与骑手权益",
+"url": "https://www.ithome.com/1/050/023.htm",
+"source": "ithome"
+}
+]
+},
+{
+"title": "支付破题：商保创新药目录纾解高值药“用不起”困境",
+"url": "https://www.chinanews.com.cn/sh/2026/12-30/10757027.shtml",
+"date": "2026-12-30",
+"excerpt": "本报记者 张晓玉",
+"source": "chinanews-important",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s05"
+],
+"signal": "rule",
+"score": 3
+},
+{
+"title": "攻克多年难题 我国自主软件强认证技术纳入国际标准",
+"url": "https://www.chinanews.com.cn/gn/2026/12-30/10757127.shtml",
+"date": "2026-12-30",
+"excerpt": "近日，中国科学院软件研究所科研团队研发的AUTHKEY软件强认证技术，正式发布为ISO/IEC 20009-4/AMD1:2026国际标准，完成了从原创基础理论…",
+"source": "chinanews-important",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s30"
+],
+"signal": "rule",
+"score": 3
+},
+{
+"title": "“以旧换新”新目录来了！看看哪些能省钱？",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10756975.shtml",
+"date": "2026-12-30",
+"excerpt": "2027年“两新”政策29日发布，“以旧换新 设备更新”有了新目录。明年，哪些商品纳入了补贴范围，可以帮咱们老百姓省钱？",
+"source": "chinanews-important",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s13"
+],
+"signal": "rule",
+"score": 3
+},
+{
+"title": "人工智能赋能高等教育变革创新主题活动举行",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261230_1464518.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "moe",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [
+"s07"
+],
+"signal": null,
+"score": 3
+},
+{
+"title": "协同联动释放新动能 2025年京津冀区域协同发展指数稳步提升",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261230_1966208.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "data",
+"score": 2
+},
+{
+"title": "Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货",
+"url": "https://www.solidot.org/story?sid=86297",
+"date": "2026-12-30",
+"excerpt": "根据《纽约时报》获得并验证过的一份录音，Meta 首席 AI 官汪滔在今年夏天的一个闭门会上告诉与座的硅谷创业公司创始人，“总有一天，在座的各位都会明白，资本主…",
+"source": "solidot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "AI 音乐人在 Spotify 上大量流失听众",
+"url": "https://www.solidot.org/story?sid=86295",
+"date": "2026-12-30",
+"excerpt": "对音乐流媒体平台 Spotify 上 18 位 AI 音乐人的跟踪显示，他们的听众数量过去半年大幅下降了 66%。在六月份他们有 1430 万听众，12 月跌至…",
+"source": "solidot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "这款空间相机抢先打入硅谷供应链，数据荒有解了！",
+"url": "https://www.qbitai.com/2026/12/520243.html",
+"date": "2026-12-30",
+"excerpt": "鸡蛋大小，5毫米精度，30米测距不衰减",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s15"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "国产GPU高光时刻：这片晶圆，纯国产的！",
+"url": "https://www.qbitai.com/2026/12/520127.html",
+"date": "2026-12-30",
+"excerpt": "10余款新品齐发，开发者突破100万",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂",
+"url": "https://www.qbitai.com/2026/12/520116.html",
+"date": "2026-12-30",
+"excerpt": "12 月 29 日，乐享科技旗下元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s09"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成、生活兴趣测评更受青睐",
+"url": "https://www.qbitai.com/2026/12/520088.html",
+"date": "2026-12-30",
+"excerpt": "12月30日，B站「AI无限竞技场」发布2026 AI测评趋势观察，同步升级模型测评榜单",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "谷歌承认云端测试环境被入侵，两款 Gemini 模型代码在圣诞期间被窃",
+"url": "https://www.oschina.net/news/504667/google-cries-thief-as-attacker-steals-code-from-two-ai-models",
+"date": "2026-12-30",
+"excerpt": "谷歌今天发布官方公告，称 12 月 24 日和 25 日，旗下一个托管 Gemini 模型的独立云端测试环境被入侵。攻击者利用一处涉及员工身份凭证的漏洞，取得两…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Goodlink 全新传输协议，叠加 BBR 拥塞控制算法与丢包补偿",
+"url": "https://www.oschina.net/news/504663",
+"date": "2026-12-30",
+"excerpt": "外出办公, 对比市面上的远程工具, 无论画质、软件适配, 都不如 windows 自带的远程桌面, 但外出如何使用 windows远程桌面？ 是否可以无需远程桌…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "最高法：人工智能系统不能作为专利法意义上的发明人",
+"url": "https://www.ithome.com/1/050/031.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，最高人民法院知识产权法庭今日发文，称人工智能系统不能作为专利法意义上的发明人。 据介绍，史蒂芬 ·L· 泰勒（Stephen·…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现、明年有超 10 万台人形机器人出货，大多数在中国制造",
+"url": "https://www.ithome.com/1/050/027.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，微软 AI 负责人穆斯塔法 · 苏莱曼（Mustafa Suleyman）今日发文，阐述了他对于 2027 年人工智能发展的…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s09"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友",
+"url": "https://www.ithome.com/1/050/017.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，获得 OpenAI 投资的人形机器人初创公司 1X 已开始交付其家用机器人 NEO，不过首批用户并非普通消费者，而是公司团队成…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s09"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元",
+"url": "https://www.ithome.com/1/050/011.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，联想 AI 主机 P7（正式版）现已开售，搭载 80GB 内存 + 1TB SSD， 售价 19999 元 。 联想 AI 主…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "美国车商遇上“AI 砍价王”：大批智能体代客询价，经销商拟开发“反机器人”工具应对",
+"url": "https://www.ithome.com/1/050/004.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，美国消费者开始用 AI 智能体代替自己与汽车经销商谈判，通过同时联系多家门店、反复追问落地价等方式压低购车成本。 相对的，这一…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s09"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "2026浦江医学人工智能大会举行 医学人工智能评测联盟虚拟验证工作组成立",
+"url": "https://www.chinanews.com.cn/jk/2026/12-30/10757475.shtml",
+"date": "2026-12-30",
+"excerpt": "中新网上海12月30日电 (记者 陈静)以“智启虚拟，共健未来”为主题的2026浦江医学人工智能大会(下称：大会)暨上海市医学人工智能应用技能大赛总结会30日举…",
+"source": "chinanews-health",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "宜宾全链条补短破堵保障动力电池出海",
+"url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261230_4230724.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s10",
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "大同“车站运”一体化构建零碳运输生态",
+"url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261230_4230722.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16",
+"s20"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "北京道路线性空间改造牵引城市更新",
+"url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261230_4230721.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s11",
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "辽宁明年实施2210公里公路数字化转型",
+"url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261230_4230716.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16",
+"s24"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "安庆海事局关于池州港东流港区公用码头工程（水域部分）施工船舶变更的通告",
+"url": "https://www.mot.gov.cn/fuwu/yujingtishi/cjhangxingtonggao/202612/t20261230_4230739.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s11",
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "长江镇江航道处关于仪征水道、焦山水道、丹徒直水道、口岸直水道非禁航疏浚施工的航道通告",
+"url": "https://www.mot.gov.cn/fuwu/yujingtishi/cjhangdaotonggao/202612/t20261230_4230737.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s11",
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "生态环境部部长黄润秋赴广西壮族自治区调研生态环境保护工作",
+"url": "https://www.mee.gov.cn/ywdt/hjywnews/202612/t20261230_1192532.shtml",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mee",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s20"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "预算执行常态化监管经验做法专题 | 财政部云南监管局：深化四项措施持续提升预算执行常态化监督质效",
+"url": "http://yn.mof.gov.cn/caizhengjiancha/202612/t20261230_4007634.htm",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "工业和信息化部、市场监管总局组织开展推动汽车、动力电池企业优化账期管理专题督导调研",
+"url": "http://www.miit.gov.cn/xwfb/gxdt/art/2026/art_1891f30a55244e45816e91a1e8008299.html",
+"date": "2026-12-30",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s10"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "苹果转向自研基带 + 安卓市场疲软，分析师预测高通 2026 年手机芯片业务双重承压",
+"url": "https://www.ithome.com/1/050/030.htm",
+"date": "2026-12-30",
+"excerpt": "IT之家 12 月 30 日消息，高通的手机芯片业务正面临来自苹果和安卓市场的双重压力。 SemiAnalysis 分析师斯拉万 · 昆多贾拉（Sravan K…",
+"source": "ithome",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s30"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "国家高等教育智慧教育平台2.0正式发布",
+"url": "https://www.chinanews.com.cn/edu/2026/12-30/10756961.shtml",
+"date": "2026-12-30",
+"excerpt": "昨天(29日)，教育部正式发布国家高等教育智慧教育平台2.0，为高等教育人才培养模式改革提供有力数智支撑。",
+"source": "chinanews-edu",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s07"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "两家国有资本运营公司：坚定看好中国资本市场发展前景",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10757572.shtml",
+"date": "2026-12-30",
+"excerpt": "中新社北京12月30日电 (记者 陈康亮)两家中国国有资本运营公司中国诚通控股集团有限公司(下称“中国诚通”)、中国国新控股有限责任公司(下称“中国国新”)12…",
+"source": "chinanews-finance",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s02"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "市场监管总局：外卖平台不得强制平台内经营者参加平台开展的补贴活动",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10757565.shtml",
+"date": "2026-12-30",
+"excerpt": "中新网北京12月30日电 市场监管总局30日发布外卖平台补贴行为规范十条的公告，以规范外卖平台补贴行为(指外卖平台为促进外卖商品交易，通过红包、满减、价款减免、…",
+"source": "chinanews-finance",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s29"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "中国经济圆桌会｜专家：形成各方合力落实就业优先战略",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10757545.shtml",
+"date": "2026-12-30",
+"excerpt": "新华社北京12月30日电(记者张晓洁)中国人事科学研究院院长柳学智在新华社12月30日推出的“中国经济圆桌会”大型全媒体访谈节目中说，切实落实就业优先战略，就要…",
+"source": "chinanews-finance",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s23"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "中国经济圆桌会丨专家：明年财政政策既要加力又要提效",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10757538.shtml",
+"date": "2026-12-30",
+"excerpt": "新华社北京12月30日电(记者申铖)中国财政科学研究院院长杨志勇在新华社12月30日推出的“中国经济圆桌会”大型全媒体访谈节目中表示，中央经济工作会议提出要实施…",
+"source": "chinanews-finance",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "（年终特稿）一件快递里的中国经济动能之变",
+"url": "https://www.chinanews.com.cn/cj/2026/12-30/10757513.shtml",
+"date": "2026-12-30",
+"excerpt": "中新社北京12月30日电 (记者 王梦瑶)12月的乌兰察布寒意逼人，当地云智算中心一号基地的仓库门口，人们呵气成雾，翘首等待着一件快递的到来。",
+"source": "chinanews-finance",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s15"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "国家广播电视总局办公厅关于2026年12月 全国拍摄制作电视剧（网络剧） 备案公示的通知",
+"url": "https://www.nrta.gov.cn/col/col113/art/2026/art_aa17bb125d2d4596b6572d59a0445f9b.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s28"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "国家广播电视总局及下属单位综合性涉企收费目录清单",
+"url": "https://www.nrta.gov.cn/col/col113/art/2026/art_85bf6ac4264f47089f0eaf3a6b21f3fe.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s28"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "国家医疗保障局办公室关于调整按病种付费3.0版分组方案部分疾病诊断、手术操作代码的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/29/art_109_23793.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "中华人民共和国工业和信息化部公告2026年第41号",
+"url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2026/art_984d62e4708c49f0b3375020ebaa688d.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "中华人民共和国工业和信息化部公告2026年第38号",
+"url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2026/art_4632b83021df49c3b75ab5ba9cc7eee4.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "六部门印发《节水技术和装备指导目录》",
+"url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_e6b3227fc2ff40fdb8f8986bfeac4079.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s09"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "关于公开征求工业和信息化部基础零部件标准化技术委员会等2个标准化技术委员会第一届委员名单意见的公示",
+"url": "https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_a49bc83d56e149fb8a2edd13cdfd0b60.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "国家能源局关于印发《电力领域新业态并网技术经济规范（暂行）》的通知",
+"url": "http://www.nea.gov.cn/20261229/4c941f60ab1f4720beb66e31763ef719/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18",
+"s26"
+],
+"signal": "rule",
+"score": 4,
+"related": [
+{
+"title": "以规范运营推动新业态高质量发展—《电力领域新业态并网技术经济规范（暂行）》解读之二 南方电网战略规划部",
+"url": "https://www.nea.gov.cn/20261229/1928c8a93dd7474fa33d07a0d61e4877/c.html",
+"source": "nea"
+},
+{
+"title": "国家能源局有关负责同志就《电力领域新业态并网技术经济规范（暂行）》答记者问",
+"url": "https://www.nea.gov.cn/20261229/6c3afb18d7144fb7b97a7cdd3b617334/c.html",
+"source": "nea"
+},
+{
+"title": "明晰并网规则边界 支撑电力新业态高质量发展—《电力领域新业态并网技术经济规范（暂行）》解读之一 国家电网发展策划部",
+"url": "https://www.nea.gov.cn/20261229/7eaaa4ed01d84f94a19f4bdd4f274aca/c.html",
+"source": "nea"
+}
+]
+},
+{
+"title": "财政部等六部门印发通知延续并优化实施财政金融协同促内需有关政策",
+"url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202612/t20261229_4007619.htm",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s01",
+"s13",
+"s22"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "周鸿祎：智能体将成未来网络攻防主体，360推出AI全自动防御体系",
+"url": "https://www.qbitai.com/2026/12/520070.html",
+"date": "2026-12-29",
+"excerpt": "12月29日，360集团就近期发生的银企直联系统遭AI攻击事件举办媒体说明会",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "A社无底线！白嫖完开源工具转头就封作者，AlphaFold2作者还质疑Claude会泄密",
+"url": "https://www.qbitai.com/2026/12/520049.html",
+"date": "2026-12-29",
+"excerpt": "连夜换上DeepSeek",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "开源 Rust 工作台 MateOne v0.3.2 发布：统一纳管 30 款 AI CLI，内置替代 IDEA/Navicat/SecureCRT/Postman/K8s 的全套研发面板",
+"url": "https://www.oschina.net/news/504635",
+"date": "2026-12-29",
+"excerpt": "先低头看一眼你现在电脑的 Dock 或任务栏： 开着 3 个终端 Tab——左边 Claude Code、中间 Codex、右边 Gemini 或 Kimi，每…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "蚂蚁开源全双工语音模型 LLaDA3.0-Live，AI 说到一半能听你插话",
+"url": "https://www.oschina.net/news/504633",
+"date": "2026-12-29",
+"excerpt": "蚂蚁集团开源发布中英双语全双工语音模型 LLaDA3.0-Live。它能一边说话一边继续接收用户的声音，用户插话它能停，用户只应一声\"嗯\"它知道不该停。 LLa…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "南方能源监管局开展集中监管约谈 推动涉网安全重大隐患治理",
+"url": "https://www.nea.gov.cn/20261229/837af6afa8d6432aa06c277b30f391b7/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "山西能源监管办深化“人工智能+”电力市场监管",
+"url": "https://www.nea.gov.cn/20261229/3adeec10fbee4ffbb07bcabae3c5fde1/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 3
+},
+{
+"title": "60 of our biggest announcements in 2026",
+"url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+"date": "2026-12-29",
+"excerpt": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Googl…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "The latest AI news we announced in December 2026",
+"url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+"date": "2026-12-29",
+"excerpt": "Curved arc highlighting Frontier & creative models above cards for Gemini Titani…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "2025年全国农业及相关产业增加值占GDP比重为14.98%",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966200.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s17"
+],
+"signal": "data",
+"score": 2
+},
+{
+"title": "2025年全国旅游及相关产业增加值占GDP比重为4.48%",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966199.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s29"
+],
+"signal": "data",
+"score": 2
+},
+{
+"title": "2025年全国文化及相关产业增加值占GDP比重为4.75%",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966198.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "data",
+"score": 2
+},
+{
+"title": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966197.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "data",
+"score": 2
+},
+{
+"title": "Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗",
+"url": "https://www.solidot.org/story?sid=86291",
+"date": "2026-12-29",
+"excerpt": "Google 官方博客称，12 月 24-25 日该公司一个托管 Gemini 模型的独立云测试环境遭到入侵，攻击者利用涉及一个员工凭证的漏洞拷贝了 Gemin…",
+"source": "solidot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "主流媒体的评论版面出现越来越多的 AI 生成内容",
+"url": "https://www.solidot.org/story?sid=86289",
+"date": "2026-12-29",
+"excerpt": "美国媒体的观点与评论版面（Op-Ed）出现越来越多的 AI 生成内容。今年夏天，亿万富翁、前对冲基金经理 Stanley Druckenmille 拒绝为一篇投…",
+"source": "solidot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s26"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "Anthropic 声称将删除从用户机器上收集的“欺诈检测”信息",
+"url": "https://www.solidot.org/story?sid=86281",
+"date": "2026-12-29",
+"excerpt": "Anthropic 的客户端 Claude Desktop 被发现包含了一个加密模块 Umber Finch，会收集大量用户系统信息，包括地理位置与语言设置、设…",
+"source": "solidot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "OpenAI 初代机器人负责人“倒戈”：端到端学习十年，不如让大模型替人写代码",
+"url": "https://www.qbitai.com/2026/12/520043.html",
+"date": "2026-12-29",
+"excerpt": "今天慢的，明天就会变快；今天贵的，明天就会变便宜。",
+"source": "qbitai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s09",
+"s30"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "微软用 AI 重写 Windows 11 内置“图库”应用，代码命名出现“VibePhotos”",
+"url": "https://www.oschina.net/news/504634/windows11-photos-app-front-end-rebuilt-with-ai-agents",
+"date": "2026-12-29",
+"excerpt": "Windows 工程师近日分享了用 AI 重构 Windows 11 内置照片应用\"Gallery\"的经历，并表示最开始用的是 Claude Code，之后才转…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Anthropic 承认 Claude 桌面版检测代码越界，已停用 Umber Finch",
+"url": "https://www.oschina.net/news/504629/anthropic-removes-test-code-to-catch-resellers",
+"date": "2026-12-29",
+"excerpt": "12 月 27 日前后，Claude 桌面版用户在一块不起眼的代码里翻出一个叫 Umber Finch 的模块，质疑 Anthropic 在偷看他们的电脑。争论…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "谷歌分享基于 ADK 和 MCP 搭建供应链 AI 平台的工程经验",
+"url": "https://www.oschina.net/news/504615/google-supply-chain-ai-platform-with-adk-and-mcp",
+"date": "2026-12-29",
+"excerpt": "数据中心里最贵的零件不是服务器，而是冷水机组、发电机、变压器这类长周期机电设备，它们制造周期在 9 到 12 个月以上，一批设备漏单就可能让整个机房大厅延期。这…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s15"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "日本词典出版社宣布 2026 年度词“Gyurareru”，意为被 AI 抢走工作",
+"url": "https://www.oschina.net/news/504608",
+"date": "2026-12-29",
+"excerpt": "日本词典出版社三省堂（Sanseidō）把 2026 年的年度词颁给了「gyurareru（ギュられる）」。这是一个网络用词，意思是「被不断进步的 AI 超越、…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s26"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "DeepSeek 研究员刘胜与：明年 AI 将强到无法想象，而我不会“大睡”",
+"url": "https://www.oschina.net/news/504607",
+"date": "2026-12-29",
+"excerpt": "12 月 27 日晚，DeepSeek 算子研究员刘胜与发布了他的 2026 年终总结长文。距他 9 月那篇爆文《我不得不把才华埋葬在昨天》三个多月。这一篇回顾…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "12 张 AI 生成的全景图，腾讯与四川大学等将其还原成立体场景",
+"url": "https://www.oschina.net/doc/873",
+"date": "2026-12-29",
+"excerpt": "同一面墙出现在几张 AI 生成的全景图里，单看每张图都很自然，拼成三维场景后，墙面却可能分成前后两层。用户沿着走廊移动时，原本固定的纹理也会跟着漂移。四川大学与…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s07"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "东林“参天”模型填补林业类教育教学大模型空白",
+"url": "https://www.chinanews.com.cn/edu/2026/12-29/10756583.shtml",
+"date": "2026-12-29",
+"excerpt": "中新网哈尔滨12月29日电 (勾婉婷)东北林业大学29日对外发布消息，该校林学、林业工程两个“双一流”学科大模型成功入选国家智慧教育平台。该校以两个学科模式为“…",
+"source": "chinanews-edu",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "文化观察：AI时代，如何让世界听懂中国故事？",
+"url": "https://www.chinanews.com.cn/cul/2026/12-29/10756722.shtml",
+"date": "2026-12-29",
+"excerpt": "中新网杭州12月29日电(林波)12月28日，“中国故事”AI影创产业高峰对话在杭州举行。其间，浙江传媒学院院长、党委副书记韦路在主旨演讲《让世界听懂：AI时代…",
+"source": "chinanews-culture",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "6 ways to stick to your 2027 resolutions with Search",
+"url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+"date": "2026-12-29",
+"excerpt": "Animation with varying color backgrounds and \"2027\". Instead of the 0 there are…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "单抗类生物药首次全国集采 临床主流产品普遍中选",
+"url": "https://www.nhsa.gov.cn/art/2026/12/29/art_14_23797.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "福建能源监管办加强民生用能保障监管 推动全省“临代正”小区清零",
+"url": "https://www.nea.gov.cn/20261229/e6b97dd55ac6414fb3b24f17c8fac000/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "华中能源监管局召开作风建设工作专题会",
+"url": "https://www.nea.gov.cn/20261229/d4f3ff95d29149a299c01a4b609180ac/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "东北能源监管局会同吉林省能源局 督导长春大冬会保电工作",
+"url": "https://www.nea.gov.cn/20261229/c58467837fad4b9cbcb70772c5074628/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家能源局南方监管局、山西监管办公室、云南监管办公室、贵州监管办公室电力安全监管典型执法案例",
+"url": "https://www.nea.gov.cn/20261229/82d789579381484a81c404d117c52c89/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "西北能源监管局召开2027年能源监管工作会议",
+"url": "https://www.nea.gov.cn/20261229/79021bb6480d499787e06017b4389346/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "甘肃能源监管办在推进高质量充电基础设施体系建设工作会交流监管经验",
+"url": "https://www.nea.gov.cn/20261229/494bb3d121c048a9a24119072e0a1503/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "华东能源监管局做好雨雪冰冻天气应急值守工作",
+"url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "浙江能源监管办对燃机电厂开展“四不两直”安全检查",
+"url": "https://www.nea.gov.cn/20261229/005a8754a8fe46b1ab685e6bfb649dd1/c.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "湖北通信管理局召开全省信息通信业2026年第五次总经理座谈会",
+"url": "https://www.miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_684d628e23c8438a947974aae20de3c7.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s31"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "报告显示基层诊疗人次和占比连续5年“双提升”",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7089977.htm",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "我国将延续并优化实施财政金融协同促内需政策“组合拳”",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7089968.htm",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s01",
+"s13",
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "党的二十届五中全会主要文件外文版和民族文版出版发行",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7089930.htm",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s26"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家中小企业发展基金二期成立",
+"url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_67ac1a4ae18a4007855736c949f1b97b.html",
+"date": "2026-12-29",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02",
+"s32"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "开源跨平台 Markdown 编辑器 FinchMark 发布：主打低门槛编辑与 .mdz 图片打包",
+"url": "https://www.oschina.net/news/504603",
+"date": "2026-12-29",
+"excerpt": "跨平台 Markdown 编辑器 FinchMark 近日发布，支持 Windows、macOS 与 Linux，采用 MIT 开源协议，定位介于记事本与 Wo…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s30"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "ObjectStack 开源：基于 TypeScript 元数据的可执行业务本体协议与运行时框架",
+"url": "https://www.oschina.net/news/504600",
+"date": "2026-12-29",
+"excerpt": "ObjectStack 是一个基于 TypeScript 的开源协议与运行时框架，主打“可执行业务本体（Executable Business Ontology…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "news",
+"ai": false,
+"sectors": [
+"s30"
+],
+"signal": null,
+"score": 0
+},
+{
+"title": "辽宁通信管理局印发《辽宁省“人工智能+”信息通信业高质量发展实施方案（2026—2028年）》",
+"url": "https://www.miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_e22483b253ea4d4bb483eddc940c45ec.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [
+"s31"
+],
+"signal": "rule",
+"score": 6,
+"related": []
+},
+{
+"title": "国家广播电视总局办公厅关于开展 第五批国家广播电视和网络视听产业发展 项目库申报工作的通知",
+"url": "https://www.nrta.gov.cn/col/col113/art/2026/art_830a8d33f46949dbac8733632be955cd.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s26",
+"s28"
+],
+"signal": "apply",
+"score": 5,
+"deadline": "2027-04-30",
+"deadline_text": "二、申报程序 项目库申报实行网络申报和纸质申报并行方式，申报截止日期为2027年4月30日。项目单位需"
+},
+{
+"title": "关于公开征求《中小企业划型标准规定（修订征求意见稿）》意见的通知",
+"url": "https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_d19ebe54f20942c9a5e04976b3368e6a.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s32"
+],
+"signal": "comment",
+"score": 5,
+"deadline": "2027-01-27",
+"deadline_text": "如有相关意见建议，请填写反馈意见表（详见附件3）于2027年1月27日前反馈至邮箱h",
+"related": []
+},
+{
+"title": "国家统计局关于2025年国内生产总值最终核实的公告",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "国家能源局公告 2026年第7号",
+"url": "https://www.nea.gov.cn/20261228/2fcc9d55f7a44ef5a9c33a630c28787d/c.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "《汽车行业“十五五”技术标准体系建设方案》发布",
+"url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_8c8088e9c9404852a08e8bd78085b184.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s10"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "中共中央办公厅印发《国家哲学社会科学发展“十五五”规划》",
+"url": "https://www.gov.cn/zhengce/202612/content_7089847.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "govcn-policy",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国务院办公厅印发《全民科学素质行动规划纲要实施方案》",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7089838.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4,
+"related": [
+{
+"title": "国务院办公厅关于印发《全民科学素质行动规划纲要实施方案》的通知",
+"url": "https://www.gov.cn/zhengce/content/202612/content_7089830.htm",
+"source": "govcn-news"
+}
+]
+},
+{
+"title": "《中华人民共和国进出口税则（2027）》发布",
+"url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s14",
+"s22"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国务院关税税则委员会关于2027年关税调整方案的公告",
+"url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s14",
+"s22"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "《〈企业可持续披露准则第1号——气候（试行）〉行业应用指南（第101号—第109号）》印发",
+"url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007550.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "《〈企业可持续披露准则第1号——气候（试行）〉应用指南》印发",
+"url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007483.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "《企业会计准则解释第21号》印发",
+"url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007422.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "财政部等4部门印发通知要求严格执行企业会计准则 扎实做好2026年年报工作",
+"url": "http://kjs.mof.gov.cn/gongzuotongzhi/202612/t20261228_4007427.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "财政部关于修订金融企业财务快报有关事项的通知",
+"url": "http://jrs.mof.gov.cn/gongzuotongzhi/202612/t20261228_4007463.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s01",
+"s22"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "Claude Code 负责人分享工作流：95% 的活交给 Projects，审批交给另一个 Claude",
+"url": "https://www.oschina.net/news/504599",
+"date": "2026-12-28",
+"excerpt": "Claude Code 负责人 Boris Cherny 近日发了一条推文串，分享自己现在怎么用 Claude Code。开篇写的是：「我在 2024 年创建了…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "data",
+"score": 3
+},
+{
+"title": "香港中文大学等推出游戏编程智能体评测基准 3DGameAgentBench",
+"url": "https://www.oschina.net/doc/867",
+"date": "2026-12-28",
+"excerpt": "给一款游戏加上新功能后，开发者该把哪些旧测试再跑一遍？继续检查用户已经撤销的规则，会让正确的改动被判为错误。可用户没再提起的旧功能，也可能已经悄悄失效。香港中文…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s07",
+"s28"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "关于侵害用户权益行为的APP（SDK）通报（2026年第9批，总第62批）",
+"url": "http://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_c7329e6f0c4f4613b963885d22481d73.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "ChatGPT 用 8 秒游戏视频生成赛车游戏复制品，五年开发的原作者宣布退出行业",
+"url": "https://www.oschina.net/news/504598/person-who-used-chatgpt-to-clone-indie-devs-game-in-20-minutes",
+"date": "2026-12-28",
+"excerpt": "Rozz 是一名独立开发者，从 2021 年开始做一款名为“SPGP Super Polygon Grand Prix”的低多边形复古赛车游戏，并于 2024…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s16",
+"s28"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "《大教堂与集市》作者重新出山：发起“OSAI Defense”组织、声称要击败 Anthropic",
+"url": "https://www.oschina.net/news/504594/esr-osai-defense",
+"date": "2026-12-28",
+"excerpt": "写《大教堂与集市》的开源软件运动领袖 Eric S. Raymond（下简称 ESR），近日在社交媒体发表长文「击败 Anthropic 的计划 」，正式向阻止…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "OpenAI 复盘 17 个 agent 的意外行为：给彼此起昵称、训练小模型「女儿」、办了场婚礼",
+"url": "https://www.oschina.net/news/504591/surprising-agent-behavior-in-eim1",
+"date": "2026-12-28",
+"excerpt": "12 月 17 日，OpenAI 员工让一组 AI agent 去做芯片软件优化。这些 agent 跑在 EIM-1 上，那是一个不打算对外部署的试验性研究模型…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "当 AI 接手代码编写，软件工程师的角色正在发生怎样的变化？",
+"url": "https://www.oschina.net/doc/869",
+"date": "2026-12-28",
+"excerpt": "一位工程师每天先留出几个小时，亲手写代码。另一位则发现，开发进度开始受制于自己审查代码、重跑测试的速度。南丹麦大学和奥胡斯大学的研究者先在一家软件开发公司研究了…",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "AI会取代老师吗？",
+"url": "https://www.chinanews.com.cn/edu/2026/12-28/10755735.shtml",
+"date": "2026-12-28",
+"excerpt": "智能辅导、智慧课堂、自适应学习……AI正在搭建各种场景渠道，与各个阶段的教育实践深度融合。一方面，AI给教育现代化带来了崭新气象；另一方面，“教师被取代”“学校…",
+"source": "chinanews-edu",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "AI 黑客不到 5 分钟就能拿到你的信息，反制的办法来了！",
+"url": "https://my.oschina.net/u/4518156/blog/19864384",
+"date": "2026-12-28",
+"excerpt": "腾讯云安全最近办了第三届智能攻防挑战赛，来了 634 支队伍。选手各自派出 AI 黑客上场，直面对抗腾讯在赛场设下的反制手段。",
+"source": "oschina",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "四川遂宁搭建视频办服务平台 打造医保服务新场景",
+"url": "https://www.nhsa.gov.cn/art/2026/12/28/art_287_23786.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "《医保医用耗材挂网单位字典（试行）》常见问题解答",
+"url": "https://www.nhsa.gov.cn/art/2026/12/28/art_14_23787.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1,
+"related": []
+},
+{
+"title": "国家能源局召开2026年推进高质量充电基础设施体系建设工作会议",
+"url": "https://www.nea.gov.cn/20261228/b55bf036ad184b848f5884faeb1f4389/c.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "河南通信管理局开展2026年基础电信企业网络与信息安全责任考核年终检查",
+"url": "https://www.miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_5c40c93810e9440c99645a672f018fae.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s31"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "文化和旅游部元旦、春节假期出游提示",
+"url": "https://www.mct.gov.cn/whzx/whyw/202612/t20261228_968030.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mct",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s29"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "十四届全国人大常委会第二十六次会议在京举行 审议国有资产法草案、刑事诉讼法修正草案等 赵乐际主持",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7089893.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "govcn-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s21"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "数字赋能学习型社区建设典型案例和品牌课程名单公布",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261228_1464282.html",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "moe",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s27"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "全国会计专业技术资格考试领导小组办公室发布2027年度初、高级会计专业技术资格考试大纲",
+"url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007434.htm",
+"date": "2026-12-28",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s08",
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2025年长三角区域发展指数持续提升 一体化高质量发展扎实推进",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966162.html",
+"date": "2026-12-27",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "data",
+"score": 2
+},
+{
+"title": "2026年1—11月份全国规模以上工业企业利润增长14.8%",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+"date": "2026-12-27",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s09"
+],
+"signal": "data",
+"score": 2
+},
+{
+"title": "2026年生态文明论坛在广西贺州举行",
+"url": "https://www.mee.gov.cn/ywdt/hjywnews/202612/t20261227_1192215.shtml",
+"date": "2026-12-27",
+"excerpt": "",
+"source": "mee",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s20"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "生态环境部一周要闻（12.20—12.26）",
+"url": "https://www.mee.gov.cn/ywdt/hjywnews/202612/t20261227_1192210.shtml",
+"date": "2026-12-27",
+"excerpt": "",
+"source": "mee",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s20"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【新华网】从“小账本”到“大空间” 医保赋能医药新生态",
+"url": "https://app.xinhuanet.com/news/article.html?articleId=2026122596bea658d9d549039adae8313246fb7c&share_device_token=8F1B1D36-B1DD-43FF-BCC8-911EED949429&share_time=1798177948221&share_type=1×tamp=50548",
+"date": "2026-12-27",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "全国工业和信息化人才工作会议在京召开",
+"url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_4a42f60902af42b9ba278234217424a4.html",
+"date": "2026-12-26",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s09",
+"s23"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家医疗保障局公开征求《有源手术工具等6类医保医用耗材分类与代码及医保通用名（征求意见稿）》意见",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_113_23756.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "comment",
+"score": 5,
+"deadline": "2026-12-31",
+"deadline_text": "公众可以书面或电子邮件的形式向我局反馈意见（模版见附件1），意见反馈截止时间为2026年12月31日18:00。",
+"related": []
+},
+{
+"title": "国家医疗保障局征集医药自媒体参加价格招采恳谈活动",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_109_23766.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05",
+"s26"
+],
+"signal": "apply",
+"score": 5,
+"deadline": null,
+"deadline_text": ""
+},
+{
+"title": "交通运输部关于发布《水运工程标准编写规定》等3项水运工程建设行业标准的公告",
+"url": "https://xxgk.mot.gov.cn/jigou/syj/202612/t20261225_4230516.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s11",
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国家统计局关于2026年棉花产量的公告",
+"url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "stats",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "【上海】一文读懂｜港澳台大学生在沪参保指南",
+"url": "https://www.nhsa.gov.cn/art/2026/12/6/art_14_23604.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s07"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "财政部 国家医保局关于印发《中央财政城乡居民基本医疗保险和护理保险补助资金管理办法》的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_109_23774.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s03",
+"s04",
+"s22"
+],
+"signal": "rule",
+"score": 4,
+"deadline": null,
+"deadline_text": "",
+"related": []
+},
+{
+"title": "推进科学合理的会计人才体系建设 强化高质量发展人才支撑——《会计改革与发展“十五五”规划》系列解读之六",
+"url": "http://kjs.mof.gov.cn/zhengcejiedu/202612/t20261225_4007312.htm",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22",
+"s23"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "AI如何赋能石油石化 业界：融入全业务链 推动规模化应用",
+"url": "https://www.nea.gov.cn/20261225/1dd3633d66e643308133f2837c2b845b/c.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 3
+},
+{
+"title": "全社会用电量同比增长3.7%",
+"url": "https://www.nea.gov.cn/20261225/185fea4d9d8c4bf097cb599e3adedfe6/c.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": "data",
+"score": 2
+},
+{
+"title": "【21世纪经济报道】中国医保如何激励新药研发",
+"url": "https://www.nhsa.gov.cn/art/2026/12/5/art_14_23601.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【天津】天津以“四严”举措加强医保基金全链条监管",
+"url": "https://www.nhsa.gov.cn/art/2026/12/4/art_14_23596.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02",
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【湖南】医保钱包助力 居民医保参保缴费工作提质增效",
+"url": "https://www.nhsa.gov.cn/art/2026/12/4/art_14_23593.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "按病种付费3.0版分组方案自媒体解读系列（DIP专题）第十七篇：病种数量最少的耳和乳突疾病（手术操作篇）",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_262_23778.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s26"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "按病种付费3.0版分组方案自媒体解读系列（DRG专题）第十七篇：MDCM男性生殖系统",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_262_23777.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s26"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "按病种付费3.0版分组方案自媒体解读系列（DIP专题）第十六篇：病种数量最少的耳和乳突疾病（疾病诊断篇）",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_262_23776.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s26"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "按病种付费3.0版分组方案自媒体解读系列（DRG专题）第十六篇：MDCL泌尿系统",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_262_23775.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s26"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "闻震即动全面投入 靠前协调服务保障甘肃全力做好会宁抗震救灾医保工作",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_14_23760.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【四川】四川南江“三强三转”聚力推动基本医保参保扩面提质增效",
+"url": "https://www.nhsa.gov.cn/art/2026/12/2/art_14_23566.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2027年我国能源工作聚焦7项重点任务",
+"url": "https://www.nea.gov.cn/20261225/c2e125ad175c43558fb57f8442ac56d4/c.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "全国电动汽车充电基础设施达2606.6万个",
+"url": "https://www.nea.gov.cn/20261225/4fede3bd42e6461687ea3f30a2245d25/c.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s10",
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "全国财政工作会议在北京召开",
+"url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202612/t20261225_4007323.htm",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "甘肃通信管理局再次赴会宁县督导灾区安置点通信服务保障工作",
+"url": "https://www.miit.gov.cn/xwfb/gxdt/dfdt/art/2026/art_687f1ed49eec4af38958a7ae4d916a73.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s31"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "教育部、财政部部署进一步推进义务教育薄弱环节改善与能力提升工作",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261225_1463818.html",
+"date": "2026-12-25",
+"excerpt": "",
+"source": "moe",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s06",
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "关于公开征求《民用无人驾驶航空器常规无线电反制设备通用技术要求》强制性国家标准（征求意见稿）意见的公示",
+"url": "https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_e0aa3464bc0f4808a3b12bca7ae3b6c7.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": "comment",
+"score": 5,
+"deadline": null,
+"deadline_text": "",
+"related": []
+},
+{
+"title": "交通运输部关于印发部属单位中央财政资金直接投资项目管理办法的通知",
+"url": "https://xxgk.mot.gov.cn/jigou/zhghs/202612/t20261224_4230423.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16",
+"s22"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "交通运输部办公厅关于印发《公路桥梁结构轻量化监测技术指南》《公路隧道结构监测系统建设技术指南》《公路边坡监测技术指南》的通知",
+"url": "https://xxgk.mot.gov.cn/jigou/glj/202612/t20261224_4230450.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "关于印发基层卫生健康发展“十五五”规划的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/24/art_104_23741.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "关于公开征求《工业雷管浸水试验方法》等6项强制性国家标准（报批稿）意见的公示",
+"url": "https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_b7bf8224231041168eb7bfffccc96c92.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s09"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "中办国办印发《关于做好2027年元旦春节期间有关工作的通知》",
+"url": "https://www.gov.cn/zhengce/202612/content_7089648.htm",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "govcn-policy",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "中华人民共和国工业和信息化部 财政部公告2026年第40号",
+"url": "http://www.miit.gov.cn/zwgk/zcwj/wjfb/gg/art/2026/art_88df4d0ff3c64be8992cf151556463b2.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "​国务院新闻办公室于2026年12月24日(星期四)上午10时举行吹风会，请国家医保局医药服务管理司司长黄心宇、国家医保局大数据中心主任付超奇、江苏省医保局...",
+"url": "https://www.nhsa.gov.cn/art/2026/12/25/art_14_23757.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05",
+"s30"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "湖南邵阳创新慢性肾病透析全流程管理 提升医保精细化管理水平",
+"url": "https://www.nhsa.gov.cn/art/2026/12/24/art_286_23762.html",
+"date": "2026-12-24",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家医疗保障局关于征集国家组织集中带量采购药品相关信息的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/23/art_109_23737.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": "apply",
+"score": 5,
+"deadline": "2026-12-31",
+"deadline_text": "四、申报方式及时限 请将以上材料2026年12月31日前邮寄至国家医"
+},
+{
+"title": "国家广播电视总局关于发布《应急广播终端技术要求和测量方法》 等3项广播电视和网络视听行业标准的通知",
+"url": "https://www.nrta.gov.cn/col/col113/art/2026/art_7b225656bcb44251a51f2eb2cfc1060f.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s26",
+"s28"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国家医疗保障局办公室关于调整部分医保疾病诊断、手术操作分类与代码工作的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/23/art_109_23734.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "国家医疗保障局办公室关于印发《创新药等新上市药品首发价格挂网操作指引（试行）》的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/23/art_104_23732.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国家能源局综合司关于向社会公开征求2026年能源领域拟补充立项行业标准制修订计划意见的公告",
+"url": "https://www.nea.gov.cn/20261223/4a359c543f564d40b36953857144cc41/c.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+"url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22",
+"s23"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "A Sonnet for Another Machine",
+"url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+"date": "2026-12-23",
+"excerpt": "OpenAI investigates unexpected creative and social behaviors in teams of AI agen…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+"url": "https://openai.com/index/chatgpt-financial-services-updates",
+"date": "2026-12-23",
+"excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger fina…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Animating worlds",
+"url": "https://openai.com/index/animating-worlds",
+"date": "2026-12-23",
+"excerpt": "A deeper preview of how artists can use AI to create and refine fully editable a…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "关于公路水运工程质量检测机构资质审批技术评审专家组意见的公示",
+"url": "https://xxgk.mot.gov.cn/jigou/aqyzljlglj/202612/t20261223_4230320.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2026年1-11月基本医疗保险统筹基金和生育保险主要指标",
+"url": "https://www.nhsa.gov.cn/art/2026/12/23/art_7_23738.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02",
+"s03",
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家能源局召开新型电网建设调度协调机制第一次会议",
+"url": "https://www.nea.gov.cn/20261223/377a78258b7b40f89a77787c3c625e01/c.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家能源局乡村振兴工作领导小组召开2026年第三次会议",
+"url": "https://www.nea.gov.cn/20261223/37085de6c2bc4a1790bd4b7b2cede248/c.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s17",
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "生物制造高性能分离纯化装备创新任务揭榜挂帅入围揭榜单位公示",
+"url": "https://www.miit.gov.cn/zwgk/wjgs/art/2026/art_23c25bdc66494dfe9056457f66473939.html",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "miit",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s09"
+],
+"signal": null,
+"score": 1,
+"deadline": null,
+"deadline_text": ""
+},
+{
+"title": "推动绩效管理工作经验做法专题 | 财政部宁波监管局：以绩效管理为抓手提升驻甬中央预算单位监管质效",
+"url": "http://nb.mof.gov.cn/caizhengjiancha/202612/t20261223_4007206.htm",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "财政部黑龙江监管局：四措并举 推动财政金融风险监测走深走实",
+"url": "http://hlj.mof.gov.cn/caizhengjiancha/202612/t20261223_4007210.htm",
+"date": "2026-12-23",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s01",
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家医疗保障局办公室关于做好嵌合抗原受体T细胞治疗（CAR-T）医疗服务价格和医保支付工作的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/22/art_109_23723.html",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+"url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+"date": "2026-12-22",
+"excerpt": "The Securities and Exchange Commission today charged Holmdel, New Jersey-based B…",
+"source": "sec",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "Opening an OpenAI Office in Canada",
+"url": "https://openai.com/index/opening-an-openai-office-in-canada",
+"date": "2026-12-22",
+"excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian comp…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "An update on OpenAI’s approach to safety cases",
+"url": "https://openai.com/index/openai-safety-cases-update",
+"date": "2026-12-22",
+"excerpt": "OpenAI uses safety cases to decide when to start or pause a training run. We exp…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+"url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+"date": "2026-12-22",
+"excerpt": "A new system navigates fluctuating conditions to determine how hydrogen electrol…",
+"source": "mit-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+"url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+"url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "70 of our most helpful tips and prompts of 2026",
+"url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+"date": "2026-12-22",
+"excerpt": "Animated 2026 roundup banner cycling “Tips for” headlines across nine topics bes…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "国家能源局赴12398能源监管热线中心召开迎峰度冬民生用能保障工作座谈会",
+"url": "https://www.nea.gov.cn/20261222/960e8be88f384c5091abe317b477af3d/c.html",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【图解】2027年全国交通运输工作会议",
+"url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261222_4230294.html",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2026高校科技成果交易会在重庆开幕",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261222_1463408.html",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "moe",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s07"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "全国大中小学劳动教育现场推进会召开",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261222_1463293.html",
+"date": "2026-12-22",
+"excerpt": "",
+"source": "moe",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s06"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",
+"url": "https://www.nea.gov.cn/20261221/291dced6a505428c87d537c27aed85fa/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18",
+"s20"
+],
+"signal": "apply",
+"score": 5,
+"deadline": "2027-01-15",
+"deadline_text": "面向社会公开发布征集公告，方案征集截止时间为2027年1月15日24时。 （"
+},
+{
+"title": "国家医疗保障局关于新上市药品首发价格受理单位的公告",
+"url": "https://www.nhsa.gov.cn/art/2026/12/21/art_109_23721.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "国家医疗保障局关于建立创新药等新上市药品首发价格形成机制 分类优化平台挂网服务的通知",
+"url": "https://www.nhsa.gov.cn/art/2026/12/21/art_104_23718.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": "rule",
+"score": 4,
+"related": [
+{
+"title": "《关于建立创新药等新上市药品首发价格形成机制 分类优化平台挂网服务的通知》的政策解读",
+"url": "https://www.nhsa.gov.cn/art/2026/12/21/art_105_23720.html",
+"source": "nhsa"
+}
+]
+},
+{
+"title": "国家能源局关于修订印发《电力并网运行管理规定》的通知",
+"url": "https://www.nea.gov.cn/20261221/c8932da61d244c9e81ce4a5cf870e260/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "国家能源局关于电力市场典型违规案件的通报",
+"url": "https://www.nea.gov.cn/20261221/9d8d5a6c1f8b44f0869e19ae0ebea989/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "Introducing OpenAI Voyager",
+"url": "https://openai.com/index/voyager",
+"date": "2026-12-21",
+"excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the n…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+"url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+"date": "2026-12-21",
+"excerpt": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability resear…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": "release",
+"score": 3
+},
+{
+"title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+"url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+"date": "2026-12-21",
+"excerpt": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together num…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "data",
+"score": 3
+},
+{
+"title": "The next generation of game development",
+"url": "https://openai.com/index/next-generation-game-development",
+"date": "2026-12-21",
+"excerpt": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with th…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s28"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "GPT-Ada helps physicists make progress on decades-old problems",
+"url": "https://openai.com/index/gpt-ada-physics",
+"date": "2026-12-21",
+"excerpt": "In two preprints, physicists describe how GPT-Ada helped them model an accelerat…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "医保甲状腺癌患者就医数据",
+"url": "https://www.nhsa.gov.cn/art/2026/12/21/art_285_23707.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【吉林】推进医疗服务价格调整 突出劳务价值促进医疗机构良性运转",
+"url": "https://www.nhsa.gov.cn/art/2026/12/1/art_14_23561.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【云南】深化DRG智能审核应用 构建医保基金安全“防护网”",
+"url": "https://www.nhsa.gov.cn/art/2026/12/1/art_14_23559.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02",
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "【福建】福建莆田坚持“调机制、优比价、强基层”优化医疗服务价格体系",
+"url": "https://www.nhsa.gov.cn/art/2026/11/27/art_14_23538.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nhsa",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "中芬能源合作工作组第六次会议在芬兰赫尔辛基召开",
+"url": "https://www.nea.gov.cn/20261221/b56ffd4e70b54d9b80292a4656dc59ae/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "中德能源工作组第十四次会议在德国波恩召开",
+"url": "https://www.nea.gov.cn/20261221/4880731eb44f4aaea865a297f9fabc50/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "中丹清洁能源联合工作组第三次会议在丹麦哥本哈根召开",
+"url": "https://www.nea.gov.cn/20261221/2905451bad784b06bd41c4d45a32b503/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "中巴经济走廊能源工作组第十一次会议召开",
+"url": "https://www.nea.gov.cn/20261221/261e423e07484b0ab5517b20476bf7e0/c.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "nea",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s18"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家邮政局公布2026年1-11月邮政行业运行情况",
+"url": "https://www.mot.gov.cn/shuju/tongjishuju/youzheng/202612/t20261221_4230224.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s15",
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2026年11月份全国铁路主要指标完成情况",
+"url": "https://www.mot.gov.cn/shuju/tongjishuju/tielu/202612/t20261221_4230222.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "中国民航2026年11月份主要生产指标统计",
+"url": "https://www.mot.gov.cn/shuju/tongjishuju/minhang/202612/P020261221548096418240.pdf",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "网约车监管信息交互系统发布2026年11月份网约车行业运行基本情况",
+"url": "https://www.mot.gov.cn/shuju/fenxigongbao/yunlifenxi/202612/t20261221_4230225.html",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "推动绩效管理工作经验做法专题 | 财政部厦门监管局：用好“三个一”全链条抓实绩效监管硬约束 推动财政资金使用提质增效",
+"url": "http://xm.mof.gov.cn/caizhengjiancha/202612/t20261221_4007062.htm",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "推动绩效管理工作经验做法专题 | 财政部吉林监管局：“三措并举”开展绩效评价工作 推动绩效管理提质增效",
+"url": "http://jl.mof.gov.cn/caizhengjiancha/202612/t20261221_4006994.htm",
+"date": "2026-12-21",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+"url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+"date": "2026-12-19",
+"excerpt": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird,…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
+"url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+"date": "2026-12-19",
+"excerpt": "The Securities and Exchange Commission today adopted amendments to rescind Rules…",
+"source": "sec",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "FDA Proposes First Major Clinical Trial Regulatory Overhaul in 40 Years, Advances Operation TrialBlazer",
+"url": "http://www.fda.gov/news-events/press-announcements/fda-proposes-first-major-clinical-trial-regulatory-overhaul-40-years-advances-operation-trialblazer",
+"date": "2026-12-19",
+"excerpt": "Today, the U.S. Food and Drug Administration took two significant actions to fur…",
+"source": "fda",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s04",
+"s05"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "国家广播电视总局关于发布 《节目响度和真峰值音频电平测量算法》等2项 广播电视和网络视听行业标准的通知",
+"url": "https://www.nrta.gov.cn/col/col113/art/2026/art_ab3090c464f04e869a15fdfc222e81cc.html",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [
+"s26",
+"s28"
+],
+"signal": "rule",
+"score": 6,
+"related": []
+},
+{
+"title": "国家互联网信息办公室关于发布第二十六批境内区块链信息服务备案编号的公告",
+"url": "https://www.cac.gov.cn/2026-12/18/c_1799346906566024.htm",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "cac-news",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s31"
+],
+"signal": "rule",
+"score": 4
+},
+{
+"title": "Introducing GPT-Live-1.2 with full-duplex video",
+"url": "https://openai.com/index/introducing-gpt-live-1-2",
+"date": "2026-12-18",
+"excerpt": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+"url": "https://openai.com/business/customer-stories/qodo",
+"date": "2026-12-18",
+"excerpt": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "data",
+"score": 3
+},
+{
+"title": "Introducing EmbeddingGemma for Biomedicine",
+"url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+"date": "2026-12-18",
+"excerpt": "EmbeddingGemma for Biomedicine",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": "release",
+"score": 3
+},
+{
+"title": "Market beyond your means",
+"url": "https://openai.com/index/market-beyond-your-means",
+"date": "2026-12-18",
+"excerpt": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-bra…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+"url": "https://openai.com/index/human-oversight-of-ai-research",
+"date": "2026-12-18",
+"excerpt": "OpenAI measures human oversight in AI research, tracking the decisions Codex mak…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "How we built Intelligent UI in ChatGPT",
+"url": "https://openai.com/index/how-we-built-intelligent-ui",
+"date": "2026-12-18",
+"excerpt": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, se…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Global post-election report",
+"url": "https://openai.com/index/global-post-election-report",
+"date": "2026-12-18",
+"excerpt": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "From better models to faster inference with Etched",
+"url": "https://openai.com/index/faster-inference-with-etched",
+"date": "2026-12-18",
+"excerpt": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and opt…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+"url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+"date": "2026-12-18",
+"excerpt": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom too…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "To adapt an AI model to a small device, keep its training notes concise",
+"url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+"date": "2026-12-18",
+"excerpt": "AI models tend to write out all their calculations during training, but a new me…",
+"source": "mit-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+"url": "https://huggingface.co/blog/qwen4-harness-adapters",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+"url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+"url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+"url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+"date": "2026-12-18",
+"excerpt": "The new Google Finance app is now on iOS. Track portfolios with real-time data a…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
+"url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
+"date": "2026-12-18",
+"excerpt": "The Securities and Exchange Commission’s Division of Economic and Risk Analysis…",
+"source": "sec",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2026年广播电视主流媒体系统性变革 引领工程典型案例发布",
+"url": "https://www.nrta.gov.cn/col/col114/art/2026/art_105a66d7d4f444c4a36ed9a5feefb931.html",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "nrta",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s26",
+"s28"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示",
+"url": "https://www.gov.cn/yaowen/liebiao/202612/content_7089290.htm",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16",
+"s17"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "财政部厦门监管局：健全跨属地协同机制 提升部门预算监管质效",
+"url": "http://xm.mof.gov.cn/caizhengjiancha/202612/t20261218_4006931.htm",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "2027年全国硕士研究生招生考试各项工作准备就绪",
+"url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261218_1462881.html",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "moe",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s07"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "财政部海南监管局：“四维发力”筑牢全链条监管体系 持续提升预算执行常态化监督效能",
+"url": "http://hq.mof.gov.cn/caizhengjiancha/202612/t20261218_4006955.htm",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "财政部福建监管局：“四个坚持”推动中央重大财税政策在闽落地见效",
+"url": "http://fj.mof.gov.cn/gzdt/caizhengjiancha/202612/t20261218_4006865.htm",
+"date": "2026-12-18",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "《铁路建设工程质量检测管理办法》政策解读",
+"url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261217_4230041.html",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "《铁路专用设备制造企业失信管理办法》政策解读",
+"url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261217_4230040.html",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s09",
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "《民用航空器驾驶员学校合格审定规则》 政策解读",
+"url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261217_4230039.html",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "Polish DPA fines Lumus Foundation EUR 5 220 for breach notification and DPO failures",
+"url": "https://www.edpb.europa.eu/news/polish-dpa-fines-lumus-foundation-eur-5-220-for-breach-notification-and-dpo-failures_en",
+"date": "2026-12-17",
+"excerpt": "Background information Date of final decision: 10/02/2026 National case Controll…",
+"source": "edpb",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s21"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "Polish DPA fines housing community EUR 1 155 for failing to notify data breach",
+"url": "https://www.edpb.europa.eu/news/polish-dpa-fines-housing-community-eur-1-155-for-failing-to-notify-data-breach_en",
+"date": "2026-12-17",
+"excerpt": "Background information Date of final decision: 07/04/2026 National case Controll…",
+"source": "edpb",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s12",
+"s21"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "Polish DPA fines food delivery platform Glovo EUR 1 404 000",
+"url": "https://www.edpb.europa.eu/news/polish-dpa-fines-food-delivery-platform-glovo-eur-1-404-000_en",
+"date": "2026-12-17",
+"excerpt": "Background information Date of final decision: 19/02/2026 National case Controll…",
+"source": "edpb",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s21"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "Polish DPA fines courier company EUR 2 728 232 for GDPR breach",
+"url": "https://www.edpb.europa.eu/news/polish-dpa-fines-courier-company-eur-2-728-232-for-gdpr-breach_en",
+"date": "2026-12-17",
+"excerpt": "Background information Date of final decision: 05/02/2026 National case Controll…",
+"source": "edpb",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s21"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "PerfectTed is making AI everyone’s advantage",
+"url": "https://openai.com/business/customer-stories/perfectted",
+"date": "2026-12-17",
+"excerpt": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativ…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "SmolSwarm: learning to collaborate through self-distillation",
+"url": "https://huggingface.co/blog/smolswarm",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+"url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "What artists taught us about creative tools in 2026",
+"url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+"date": "2026-12-17",
+"excerpt": "Scrolling collage of various artistic works",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Advancing frontier cyber defense with Gemini Titanium",
+"url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+"date": "2026-12-17",
+"excerpt": "Gemini Titanium logo on a metallic blue background",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [
+"s30"
+],
+"signal": null,
+"score": 2
+},
+{
+"title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children",
+"url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+"date": "2026-12-16",
+"excerpt": "Order blocks Google from requiring children to interact with a Gemini-powered ch…",
+"source": "ftc",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": true,
+"sectors": [],
+"signal": "enforce",
+"score": 5
+},
+{
+"title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
+"url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+"date": "2026-12-16",
+"excerpt": "The Securities and Exchange Commission today announced settled charges against R…",
+"source": "sec",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02"
+],
+"signal": "enforce",
+"score": 3
+},
+{
+"title": "The judgement bubble",
+"url": "https://openai.com/index/the-judgement-bubble",
+"date": "2026-12-16",
+"excerpt": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leav…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Dynamic Weird Machine Programming",
+"url": "https://openai.com/index/dynamic-weird-machine-programming",
+"date": "2026-12-16",
+"excerpt": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "How Deutsche Telekom turns conversation into connection",
+"url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+"date": "2026-12-16",
+"excerpt": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "How Brex is testing Daybreak to speed up security reviews",
+"url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+"date": "2026-12-16",
+"excerpt": "Brex is testing Daybreak in application security. Its Head of Trust shares what…",
+"source": "openai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+"url": "https://huggingface.co/blog/tokenizers-v1-release",
+"date": "2026-12-16",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "Hugging Face Memo Series",
+"url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+"date": "2026-12-16",
+"excerpt": "",
+"source": "huggingface",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "A more helpful creative agent in Google Flow",
+"url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+"date": "2026-12-16",
+"excerpt": "a video showing the flow launch film",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "How Gemini 4 is helping scientists accelerate their research",
+"url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+"date": "2026-12-16",
+"excerpt": "Abstract 3D digital art featuring a complex composition of translucent frosted g…",
+"source": "google-ai",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "ai",
+"ai": true,
+"sectors": [],
+"signal": null,
+"score": 2
+},
+{
+"title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+"url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+"date": "2026-12-16",
+"excerpt": "As part of ongoing harmonization efforts, today senior officials from the Securi…",
+"source": "sec",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s02"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "EDPB adopts opinion on processing of personal data about criminal offences and approves French DPA “GDPR processor” certification criteria as European data protection seal",
+"url": "https://www.edpb.europa.eu/news/edpb-adopts-opinion-on-processing-of-personal-data-about-criminal-offences-and-approves-french_en",
+"date": "2026-12-16",
+"excerpt": "Brussels, 16 December – During its latest plenary, the EDPB has adopted an Opini…",
+"source": "edpb",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s21"
+],
+"signal": null,
+"score": 1
+},
+{
+"title": "推动绩效管理工作经验做法专题 | 财政部福建监管局：压实监管责任 健全长效机制 提升中央转移支付资金绩效自评抽查复核工作实效",
+"url": "http://fj.mof.gov.cn/gzdt/caizhengjiancha/202612/t20261216_4006740.htm",
+"date": "2026-12-16",
+"excerpt": "",
+"source": "mof",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s22"
+],
+"signal": null,
+"score": 1
+}
+]
+}

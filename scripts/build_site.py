@@ -26,8 +26,8 @@ DIRECTORIES = ('data', 'docs')
 EXAMPLE_SUBDIRS = ('consent_lead_triage', 'recipe_demos')
 ATLAS = 'industry-atlas'
 # Data that atlas pages fetch at runtime. Builders, templates, tests and review inputs stay unpublished.
-ATLAS_DATA = ('advisor_v16_data.json', 'discovery_seed.json')
-ATLAS_REQUIRED = ('index.html', 'start.html', 'discover.html', 'task_journey.html', 'task_solution.html')
+ATLAS_DATA = ('advisor_v16_data.json', 'discovery_seed.json', 'news_data.json')
+ATLAS_REQUIRED = ('index.html', 'start.html', 'discover.html', 'task_journey.html', 'task_solution.html', 'news.html')
 HTML_REFERENCE = re.compile(r'''(?:\b(?:href|src)=|\b(?:fetch|Worker|import|assign)\()["']([^"'<>]+)["']''')
 SCRIPT_REFERENCE = re.compile(r'''["']((?:\.{1,2}/)*[\w-][\w./-]*\.(?:html|js|css|json))["']''')
 
