@@ -14,6 +14,53 @@
 
 **务必区分：**“已被目录索引 / repository-exists / security-audited / battle-tested / licensed-for-commercial-use” 是不同的状态。本项目目前只对 133 个精选 GitHub 项目完成了存在性与未归档状态的核验。目录候选不经过人工实测。
 
+## V2.0 · 真实执行的受限 AI 研究任务 Runtime
+
+**[不用看 Actions，直接查看真实任务执行报告](runtime-evidence.html)** · [可复现的模型与 LangGraph 执行源码](scripts/agent_research_runtime.py) · [实验、审批与权限边界](docs/AGENT_RESEARCH_RUNTIME_V20_CN.md)
+
+沿用 V1.9 的真实多语言 E5 模型，在一次任务中读入**已有的真实精选仓库**，以真实 384 维嵌入向量选取有来源的候选，使用 LangGraph + SQLite checkpoint 真正暂停等待人工审批，另一个 Python 进程经一次性本地能力凭证恢复后，才执行真实**本地文件写入**。所有第三方开源候选仍需许可证、安全和实际兼容性审查，没有在该 Runtime 中运行候选仓库的代码。另有一项被拒绝的金融研究任务真实执行对照：拒绝后不会写文件。
+
+独立 Actions 检查实际模型输出、Checkpoint、审批恢复、拒绝、错误凭证、不可重放和报告来源。网站展示的是 CI 中经过真实执行的公开合成任务记录**节选**；用户仍可到 [V1.9 本地实时 AI 语义搜索](semantic-studio.html) 输入自己的目标，但不能从 Pages 网站远程触发 LangGraph Runtime。**没有真实 Owner 身份认证、生产后端、多租户 RBAC、真实业务外呼、订单或付费 API。**
+
+## V1.9 · 真正的本地神经语义检索（用户主动选择）
+
+[直接打开真实 AI 语义检索页面](semantic-studio.html) · [安全与模型方法](docs/SEMANTIC_MODEL_V19_CN.md)
+
+增加开源 **Multilingual E5 Small（384 维）** 的可选真实神经网络推理：由真实用户**主动点击**后在本地浏览器 Web Worker 加载 Transformers.js 3.8.1 和公开模型，给已有 133 个真实编辑精选项目中规则预筛的最多 32 个仓库重新计算语义相似度。保留此前的风险审核、未知许可证、维护快照和项目来源。无需付费模型 API，中文与英文目标均可使用。
+
+已增加一条**真正的上游模型测试**：GitHub Actions 在隔离 Runner 使用模型真实权重执行中文、英文向量推理；另启动真正的 Chromium 浏览器，实际点击“启用本地 AI”、加载模型、生成 18 张重新排序的真实仓库卡片。CI 的每个 HEAD 是否成功必须以实际 Actions 日志和证据为准。
+
+首次模型下载**可能超过 100MB**，不适用于所有设备与地区，失败时仍可用原规则搜索。模型没有生成式 Agent 能力，不会自动执行工作、登录账户或下单；第三方权重依赖和法律审查仍未完成；不是安全/许可认证。
+
+## V1.6 · Mission Studio：目标 → 工具证据 → 可复核实施计划
+
+[直接使用 AI 方案决策工作台](mission-studio.html) · [完整研发说明](docs/MISSION_STUDIO_V16_CN.md)
+
+用户可以输入中文/英文业务需求，从已有 **133 条编辑精选仓库** 中获得可解释的场景匹配，比较原始 Top 30 官方研究档案、GitHub 维护快照、许可证和风险门禁；最多选五个项目，编辑四阶段工作流，并导出 JSON/Markdown 实施计划。浏览器可保存本机方案，不需要 GitHub、账号或 API Key。真实 Node + Chrome 测试验证筛选、编辑、移动端和部署。
+
+**明确边界：** 这是本地规则匹配的**选型决策辅助**，不是正在运行的多 Agent 或 LLM 工作流；工具安全/商用许可/接口兼容性均未获批准，生成的每个文件都标注 `RESEARCH_PLAN_NOT_EXECUTED`。不发送任何真实客户数据、交易订单或第三方调用。下一阶段才开展经过授权的真实开源组件隔离集成。
+
+```bash
+node --check mission-engine.js
+node --test tests/mission-engine.test.cjs
+```
+
+## V1.5.1 · 三项第一方离线合成能力组合演示
+
+[进入能力组合工作台](recipes.html) · [运行脚本](examples/recipe_demos/run_demo.py) · [固定验收合同](data/recipe_demo_contract.json) · [完整实验方法](docs/RECIPE_DEMOS_V151_CN.md)
+
+原有 6 套研究组合中的 **合规获客、AI 教育、金融研究** 已提供真实可执行的第一方 Python 标准库离线合成样本，其他三套继续作为手动研究方案。获客包含同意与撤销/去重门禁（8 输入、3 待人工复核），教育展示真实片段引用和无依据弃答（3 条有据、1 条弃答），金融使用完全虚构的 20 个价格及严格样本外时间分割（9 个假设决策，**毛收益 +10.21 bps、成本后 −133.79 bps**）。**不代表盈利能力或真实行情。**
+
+复现（无需第三方模型或软件安装）：
+
+```bash
+python examples/recipe_demos/run_demo.py --scenario all
+python scripts/verify_recipe_demos.py --output-dir test-results/recipes
+python -m unittest scripts.test_recipe_demos -v
+```
+
+站点发布必须运行并与预期合同逐项核对，通过后才写入 `data/recipe_demo_results.json`，且 GitHub Actions 两轮独立重跑。**三条全部是本站第一方规则代码；没有运行 Formbricks、Docling、RAGFlow、Qlib、LEAN 等组合中列出的第三方工具，也没有连接真实客户、学生、行情或下达订单。当前第三方组合集成验证数：0。**
+
 ## V1.4.4 · 可核验发布与巡检
 
 发布产物包含源提交清单 `deployment.json`，发布前验证数据，发布后及每日通过 Chromium 巡检站点。仅打包公共页面和数据，不发布开发依赖。详见 [发布验证记录](docs/V1_4_4_RELEASE_MONITORING_CN.md)。
