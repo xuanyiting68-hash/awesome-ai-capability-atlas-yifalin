@@ -1,6 +1,6 @@
 {
 "schema_version": 1,
-"generated_at": "2026-12-30T23:36:00+08:00",
+"generated_at": "2026-12-30T23:40:03+08:00",
 "as_of": "2026-12-30",
 "keep_days": 14,
 "sectors": [
@@ -242,9 +242,9 @@
 "id": "miit",
 "name": "工业和信息化部",
 "url": "https://www.miit.gov.cn/",
-"ok": true,
-"count": 40,
-"note": "",
+"ok": false,
+"count": 0,
+"note": "URLError: <urlopen error [Errno 101] Network is unreachable>",
 "kind": "policy",
 "region": "cn"
 },
@@ -590,9 +590,7 @@
 "s28"
 ],
 "signal": "apply",
-"score": 5,
-"deadline": "2027-03-05",
-"deadline_text": "二、申报资格 （一）参评作品为国产电视剧（网络剧），应已完成立项或备案公示，且截至2027年3月5日尚未播出。"
+"score": 5
 },
 {
 "title": "《视音频内容分发数字版权管理（DRM）技术规范》发布",
@@ -2400,7 +2398,9 @@
 "excerpt": "",
 "source": "govcn-policy",
 "first_seen": "2026-12-30",
-"also": [],
+"also": [
+"govcn-news"
+],
 "topic": "policy",
 "ai": false,
 "sectors": [],
@@ -3289,7 +3289,9 @@
 "excerpt": "",
 "source": "moe",
 "first_seen": "2026-12-30",
-"also": [],
+"also": [
+"chinanews-edu"
+],
 "topic": "policy",
 "ai": false,
 "sectors": [
@@ -4719,6 +4721,40 @@
 {
 "title": "《民用航空器驾驶员学校合格审定规则》 政策解读",
 "url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261217_4230039.html",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "《商业非运输运营人运行合格审定规则》 政策解读",
+"url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261217_4230038.html",
+"date": "2026-12-17",
+"excerpt": "",
+"source": "mot",
+"first_seen": "2026-12-30",
+"also": [],
+"topic": "policy",
+"ai": false,
+"sectors": [
+"s16"
+],
+"signal": "rule",
+"score": 4,
+"related": []
+},
+{
+"title": "《小型商业运输运营人运行合格审定规则》政策解读",
+"url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261217_4230037.html",
 "date": "2026-12-17",
 "excerpt": "",
 "source": "mot",
