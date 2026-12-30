@@ -21,7 +21,7 @@ else:
     from verify_recipe_demos import verify_from_files as verify_recipe_demos
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ('index.html', 'top30.html', 'project.html', 'blueprints.html', 'network.html', 'adoption.html', 'pilot-lab.html', 'recipes.html', 'demos.html', 'mission-studio.html', 'mission-engine.js', 'semantic-studio.html', 'semantic-core.js', 'semantic-worker.js', 'runtime-evidence.html', 'README.md', 'LICENSE')
+FILES = ('index.html', '404.html', 'top30.html', 'project.html', 'blueprints.html', 'network.html', 'adoption.html', 'pilot-lab.html', 'recipes.html', 'demos.html', 'mission-studio.html', 'mission-engine.js', 'semantic-studio.html', 'semantic-core.js', 'semantic-worker.js', 'runtime-evidence.html', 'README.md', 'LICENSE')
 DIRECTORIES = ('data', 'docs')
 EXAMPLE_SUBDIRS = ('consent_lead_triage', 'recipe_demos')
 ATLAS = 'industry-atlas'

@@ -5,6 +5,8 @@ const fs=require('node:fs/promises');
 const base=process.env.ATLAS_BASE_URL;
 if(!base)throw Error('ATLAS_BASE_URL is required');
 const errors=[];
+// Cloudflare Pages redirects /page.html to /page; GitHub Pages keeps the extension. Both are the same page.
+const samePage=url=>url.replace(/\.html$/,'');
 (async()=>{
   const browser=await chromium.launch({headless:true,channel:process.env.ATLAS_BROWSER_CHANNEL||undefined});
   try{
@@ -50,6 +52,9 @@ const errors=[];
     assert.equal(manifest.agent_runtime_published_approved_sample_count,1);
     assert.equal(manifest.agent_runtime_published_denied_sample_count,1);
     assert.match(manifest.interactive_demo_runtime,/client-side first-party/);
+    // Without 404.html Cloudflare Pages answers every wrong address with the homepage and status 200.
+    for(const wrong of ['no-such-page','industry-atlas/no-such-page.html','data/no-such-file.json'])
+      assert.equal((await context.request.get(new URL(wrong,base).href)).status(),404,'Missing address must be a 404: '+wrong);
     const evidenceResponse=await context.request.get(new URL('data/recipe_demo_results.json',base).href);
     assert.equal(evidenceResponse.status(),200,'Recomputed published first-party evidence must exist');
     const demoEvidence=await evidenceResponse.json();
@@ -335,7 +340,7 @@ const errors=[];
     await page.locator('#results .tool').first().locator('button').click();
     assert.equal(await page.locator('#picks .pick').count(),1);
     await page.locator('#handoff').click();
-    await page.waitForURL(/mission-studio\.html/);
+    await page.waitForURL(/\/mission-studio(\.html)?$/);
     await page.waitForFunction(()=>document.querySelectorAll('#candidates .tool').length===18);
     assert.equal(await page.locator('#goal').inputValue(),'金融量化策略样本外成本分析与研究');
     assert.equal(await page.locator('#scenario').inputValue(),'finance');
@@ -419,7 +424,7 @@ const errors=[];
       await page.setViewportSize({width,height:844});
       await page.goto(base);
       await page.locator('#newcomer a').click();
-      assert.equal(page.url(),new URL('industry-atlas/start.html',base).href,'Homepage newcomer entry');
+      assert.equal(samePage(page.url()),samePage(new URL('industry-atlas/start.html',base).href),'Homepage newcomer entry');
       await page.locator('#openJourney').click();
       await page.waitForSelector('#analyze:enabled');
       await page.locator('#role').fill('律师');
@@ -431,7 +436,7 @@ const errors=[];
       await page.waitForFunction(()=>document.querySelector('#skills pre').textContent.includes('验收指标'));
       await page.locator('#handoff').click();
       await page.waitForSelector('#results .card');
-      assert.equal(page.url(),new URL('industry-atlas/task_solution.html',base).href,'Task text must never reach the URL');
+      assert.equal(samePage(page.url()),samePage(new URL('industry-atlas/task_solution.html',base).href),'Task text must never reach the URL');
       assert.match(await page.locator('#method').innerText(),/规则检索/,'Rules are the default, no model download');
       await page.locator('#generate').click();
       await page.waitForSelector('#items li.gate');
