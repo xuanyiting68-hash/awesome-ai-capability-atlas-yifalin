@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#08243a">
+<meta name="description" content="按 32 个行业查看 AI 新闻、行业动态和政策变动，每条都有原始来源、发布日期和链接。">
+<title>行业资讯与政策 · YIFALIN Atlas</title><link rel="stylesheet" href="task_journey.css"><link rel="stylesheet" href="news.css"></head><body>
+<header><nav aria-label="站内导航"><b>YIFALIN · AI CAPABILITY ATLAS</b><a href="start.html">任务入口</a><a href="intelligence.html">AI 工具情报</a></nav>
+<h1>你的行业，最近有什么变化？</h1><p>点一下行业，先看最值得留意的几条。每条都能打开原文。</p><p id="updated" class="updated" role="status">正在加载…</p></header>
+<main>
+<section aria-labelledby="hPick"><h2 id="hPick">你在哪个行业？</h2>
+<div id="sectors" class="sector-list" role="group" aria-labelledby="hPick"></div><button type="button" id="moreSectors" class="alt" aria-expanded="false">展开全部 32 个行业</button></section>
+<div id="stale" class="warn" role="alert" hidden></div>
+<section id="top" aria-labelledby="hTop"><h2 id="hTop">先看这几条</h2><p class="hint">优先列出还能提意见、能申报、刚出台的规定和 AI 相关内容。</p><ol id="topList" class="news"></ol></section>
+<section aria-labelledby="hAll"><h2 id="hAll">全部动态</h2>
+<div id="topics" class="row" role="group" aria-label="内容类型"><button type="button" class="alt" data-topic="">全部</button><button type="button" class="alt" data-topic="policy">政策变动</button><button type="button" class="alt" data-topic="ai">AI 新闻</button><button type="button" class="alt" data-topic="news">行业新闻</button></div>
+<p id="count" class="status" role="status"></p><ol id="list" class="news"></ol><button type="button" id="more" class="alt" hidden>再看 20 条</button></section>
+<details class="panel"><summary>这些内容从哪里来？</summary><p class="hint">标题、来源和日期取自原网站，本页不转载全文。“可能意味着”和“可以做”由固定的关键词规则生成，没有使用大模型，也没有经过人工核对，不构成法律、投资或申报建议，请以原文为准。行业归类同样由规则完成，可能有遗漏或误判。</p><ul id="sources" class="source-list"></ul></details>
+</main><footer>YIFALIN · All-Industry AI Transformation Atlas · 研究原型</footer><script src="news.js"></script></body></html>
