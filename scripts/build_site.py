@@ -2,6 +2,8 @@
 """Stage only public website assets, with a verifiable deployment manifest."""
 import csv
 import json
+import posixpath
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -22,6 +24,41 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = ('index.html', 'top30.html', 'project.html', 'blueprints.html', 'network.html', 'adoption.html', 'pilot-lab.html', 'recipes.html', 'demos.html', 'mission-studio.html', 'mission-engine.js', 'semantic-studio.html', 'semantic-core.js', 'semantic-worker.js', 'runtime-evidence.html', 'README.md', 'LICENSE')
 DIRECTORIES = ('data', 'docs')
 EXAMPLE_SUBDIRS = ('consent_lead_triage', 'recipe_demos')
+ATLAS = 'industry-atlas'
+# Data that atlas pages fetch at runtime. Builders, templates, tests and review inputs stay unpublished.
+ATLAS_DATA = ('advisor_v16_data.json', 'discovery_seed.json')
+ATLAS_REQUIRED = ('index.html', 'start.html', 'discover.html', 'task_journey.html', 'task_solution.html')
+HTML_REFERENCE = re.compile(r'''(?:\b(?:href|src)=|\b(?:fetch|Worker|import|assign)\()["']([^"'<>]+)["']''')
+SCRIPT_REFERENCE = re.compile(r'''["']((?:\.{1,2}/)*[\w-][\w./-]*\.(?:html|js|css|json))["']''')
+
+def atlas_files(source):
+    root = source / ATLAS
+    if not root.is_dir():
+        raise ValueError('Missing site asset: ' + ATLAS)
+    if root.is_symlink() or any(p.is_symlink() for p in root.rglob('*')):
+        raise ValueError('Symlinks are not published: ' + ATLAS)
+    pages = [p for p in root.glob('*.html') if not p.stem.endswith('_template')]
+    files = [*pages, *root.glob('*.css'), *root.glob('*.js'), *root.glob('skills/*/SKILL.md'),
+             *(root / name for name in ATLAS_DATA)]
+    names = {p.relative_to(source).as_posix() for p in files}
+    for name in sorted(names | {f'{ATLAS}/{n}' for n in ATLAS_REQUIRED}):
+        if not (source / name).is_file():
+            raise ValueError('Missing site asset: ' + name)
+    return sorted(names)
+
+def check_local_references(source, published):
+    """Every static local link, script and data file of a published page must itself be published."""
+    for name in sorted(published):
+        if not name.endswith('.html') and not (name.startswith(ATLAS + '/') and name.endswith('.js')):
+            continue
+        pattern = HTML_REFERENCE if name.endswith('.html') else SCRIPT_REFERENCE
+        for reference in pattern.findall((source / name).read_text(encoding='utf-8')):
+            path = re.split('[?#]', reference)[0]
+            if not path or '$' in path or re.match(r'[a-z][a-z0-9+.-]*:|//', path, re.I):
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+            if target not in published and posixpath.normpath(target + '/index.html') not in published:
+                raise ValueError(f'Published page {name} refers to unpublished {reference}')
 
 def build(destination, source=ROOT, commit=None):
     destination, source = Path(destination).resolve(), Path(source).resolve()
@@ -33,6 +70,12 @@ def build(destination, source=ROOT, commit=None):
             raise ValueError('Missing site asset: ' + name)
         if item.is_symlink() or (item.is_dir() and any(p.is_symlink() for p in item.rglob('*'))):
             raise ValueError('Symlinks are not published: ' + name)
+    atlas = atlas_files(source)
+    published = {*FILES, *atlas, *(p.relative_to(source).as_posix()
+                 for d in (*DIRECTORIES, *(f'examples/{x}' for x in EXAMPLE_SUBDIRS))
+                 for p in (source / d).rglob('*') if p.is_file()),
+                 'data/recipe_demo_results.json', 'data/pilot_lab_results.json', 'deployment.json'}
+    check_local_references(source, published)
     catalog = json.loads((source / 'data/catalog.json').read_text())
     curated = json.loads((source / 'data/curated.json').read_text())
     metadata = json.loads((source / 'data/repo_metadata.json').read_text())
@@ -142,6 +185,8 @@ def build(destination, source=ROOT, commit=None):
         'pilot_contract_cases': pilot_summary['total_cases'],
         'pilot_contract_passed': pilot_summary['passed_cases'],
         'pilot_upstream_packages_executed': pilot_summary['upstream_code_executed'],
+        'industry_atlas_pages': [n for n in atlas if n.endswith('.html')],
+        'industry_atlas_skill_templates': sum(n.endswith('/SKILL.md') for n in atlas),
         'metadata_snapshot_utc': metadata['generated_at_utc'],
         'catalog_snapshot_utc': provenance['generated_at_utc'],
     }
@@ -155,6 +200,9 @@ def build(destination, source=ROOT, commit=None):
         shutil.copytree(source / name, destination / name)
     for name in EXAMPLE_SUBDIRS:
         shutil.copytree(source / 'examples' / name, destination / 'examples' / name)
+    for name in atlas:
+        (destination / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, destination / name)
     (destination / 'data/recipe_demo_results.json').write_text(
         json.dumps(demo_results, ensure_ascii=False, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     (destination / 'data/pilot_lab_results.json').write_text(
