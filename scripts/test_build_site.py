@@ -91,7 +91,8 @@ class PublishBoundaryTests(unittest.TestCase):
             pages = {p.name for p in (ROOT / 'industry-atlas').glob('*.html') if not p.name.endswith('_template.html')}
             skills = {p.relative_to(ROOT / 'industry-atlas').as_posix() for p in (ROOT / 'industry-atlas').glob('skills/*/SKILL.md')}
             self.assertEqual(files, pages | skills | {'task_journey.css', 'task_guide.js', 'task_saved.js', 'task_journey_core.js', 'task_journey_ui.js',
-                             'task_solution_ui.js', 'advisor_v16_data.json', 'discovery_seed.json'})
+                             'task_solution_ui.js', 'advisor_v16_data.json', 'discovery_seed.json',
+                             'news.css', 'news.js', 'news_data.json'})
             self.assertEqual(set(manifest['industry_atlas_pages']), {'industry-atlas/' + p for p in pages})
             self.assertEqual(manifest['industry_atlas_skill_templates'], 14)
             for name in files:
