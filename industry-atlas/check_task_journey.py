@@ -12,7 +12,8 @@ import json
 import os
 from playwright.sync_api import expect, sync_playwright
 
-ROOT=Path(__file__).resolve().parents[1]
+# ATLAS_ROOT points the same check at a staged build, e.g. ATLAS_ROOT=_site.
+ROOT=Path(os.environ.get("ATLAS_ROOT") or Path(__file__).resolve().parents[1]).resolve()
 SHOTS=os.environ.get("ATLAS_SHOTS")
 TASK="审核供应商合同，找出与标准条款的差异，并保留人工复核"
 NOTE="绝密私人笔记ABC"
